@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Polerina Pose Editor</title>
+    
+    <link rel="stylesheet" href="../vendor/pico/pico.min.css">
+    <script defer src="../vendor/alpine/alpine.min.js"></script>
+
+    <style>
+        :root {
+            --pico-font-size: 90%;
+            --pico-border-radius: 0.5rem;
+            --pico-primary: #00ffcc;
+            --pico-primary-background: #00ffcc;
+            --pico-primary-hover: #00ccaa;
+            --pico-primary-hover-background: #00ccaa;
+            --pico-primary-inverse: #000000; 
+            --pico-background-color: transparent;
+            --pico-card-background-color: rgba(20, 20, 20, 0.95);
+            --pico-form-element-spacing-vertical: 0.5rem;
+        }
+
+        body { margin: 0; overflow: hidden; background-color: #1a1a1a; }
+        canvas { display: block; }
+
+        .overlay { position: absolute; z-index: 100; pointer-events: none; }
+        .overlay > * { pointer-events: auto; }
+
+        #mode-bar {
+            top: 15px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 10px; padding: 10px;
+            background: var(--pico-card-background-color);
+            border: 1px solid var(--pico-muted-border-color);
+            border-radius: var(--pico-border-radius);
+            box-shadow: var(--pico-card-box-shadow);
+        }
+
+        #tools-panel {
+            bottom: 20px; left: 20px; width: 340px; max-height: 85vh; overflow-y: auto;
+            background: var(--pico-card-background-color);
+            border: 1px solid var(--pico-muted-border-color);
+            border-radius: var(--pico-border-radius);
+            padding: 15px;
+            box-shadow: var(--pico-card-box-shadow);
+        }
+
+        h3 { font-size: 1rem; color: var(--pico-primary); text-transform: uppercase; border-bottom: 1px solid var(--pico-muted-border-color); padding-bottom: 5px; margin-bottom: 15px; margin-top: 10px; }
+        button { margin-bottom: 10px; font-weight: bold; }
+        button.active { background-color: var(--pico-primary); color: var(--pico-primary-inverse); border-color: var(--pico-primary); }
+        .btn-group { display: flex; gap: 5px; margin-bottom: 15px; }
+        .btn-group button { margin-bottom: 0; flex: 1; padding: 0.3rem 0.1rem; font-size: 0.75rem; }
+        .hint { font-size: 0.7rem; color: var(--pico-muted-color); display: block; margin-bottom: 5px; }
+    </style>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "../vendor/three/three.module.js",
+                "three/addons/": "../vendor/three/addons/"
+            }
+        }
+    </script>
+</head>
+<body x-data="{ 
+          mode: 'body', 
+          heels: true,
+          init() {
+              window.addEventListener('keydown', (e) => {
+                  if(e.key === '1') this.mode = 'body';
+                  if(e.key === '2') this.mode = 'arms';
+                  if(e.key === '3') this.mode = 'legs';
+              });
+              $watch('heels', value => window.dispatchEvent(new CustomEvent('heels-changed', { detail: value })));
+              $watch('mode', value => window.dispatchEvent(new CustomEvent('mode-changed', { detail: value })));
+          }
+      }">
+
+    <div class="overlay" id="mode-bar">
+        <button class="secondary" :class="mode === 'body' ? 'active' : ''" @click="mode = 'body'">Körper <small>(1)</small></button>
+        <button class="secondary" :class="mode === 'arms' ? 'active' : ''" @click="mode = 'arms'">Arme <small>(2)</small></button>
+        <button class="secondary" :class="mode === 'legs' ? 'active' : ''" @click="mode = 'legs'">Beine <small>(3)</small></button>
+    </div>
+
+    <div class="overlay" id="tools-panel">
+        
+        <details>
+            <summary>🍔 Hauptmenü & Export</summary>
+            <div>
+                <button id="btn-export">📥 In Zwischenablage kopieren</button>
+                <a href="../index.html" style="display: block; text-align: center; margin-top: 10px; font-size: 0.8rem;">Zurück zur Lobby</a>
+            </div>
+        </details>
+
+        <div x-show="mode === 'body'" x-transition>
+            <h3>Körper Werkzeuge</h3>
+            <button class="secondary outline" id="btn-reset-cam">🎥 Kamera Reset (Vorne)</button>
+            <button class="secondary outline" id="btn-save-cam">💾 Ansicht als Standard sichern</button>
+            <button class="secondary outline" id="btn-reset-pose" style="color: #ff5555; border-color: #552222;">🔄 Modell zurücksetzen</button>
+        </div>
+
+        <div x-show="mode === 'arms'" x-transition>
+            <h3>Arme & Hände</h3>
+            <span class="hint">Linke Hand:</span>
+            <div class="btn-group">
+                <button class="secondary" id="btn-hl-griff">Griff</button>
+                <button class="secondary" id="btn-hl-flach">Flach</button>
+                <button class="secondary" id="btn-hl-entspannt">Entspannt</button>
+            </div>
+            
+            <span class="hint">Rechte Hand (gespiegelt):</span>
+            <div class="btn-group">
+                <button class="secondary" id="btn-hr-griff">Griff</button>
+                <button class="secondary" id="btn-hr-flach">Flach</button>
+                <button class="secondary" id="btn-hr-entspannt">Entspannt</button>
+            </div>
+        </div>
+
+        <div x-show="mode === 'legs'" x-transition>
+            <h3>Beine & Füße</h3>
+            <label>
+                <input type="checkbox" role="switch" x-model="heels" />
+                High Heels anzeigen
+            </label>
+        </div>
+    </div>
+
+    <canvas id="main-canvas"></canvas>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

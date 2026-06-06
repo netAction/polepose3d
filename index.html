@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polerina - Start</title>
+    
+    <link rel="stylesheet" href="./vendor/pico/pico.min.css">
+    
+    <style>
+        :root { 
+            --pico-primary: #00ffcc; 
+            --pico-background-color: #141414; /* Zwingt Pico in unser dunkles Grau */
+        }
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .hero-container { text-align: center; max-width: 600px; padding: 2rem; }
+        .hero-logo { font-size: 4rem; margin-bottom: 0; line-height: 1; }
+        .grid { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        
+        article { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; height: 100%; background: #1f1f1f; }
+        article:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,255,204,0.1); border-color: var(--pico-primary); }
+        a { text-decoration: none; color: inherit; display: block; }
+    </style>
+</head>
+<body>
+
+    <main class="hero-container">
+        <div class="hero-logo">💃</div>
+        <h1>Polerina Studio</h1>
+        <p>Willkommen. Wähle einen Bereich aus, um zu starten.</p>
+
+        <div class="grid">
+            <a href="./poses/index.html">
+                <article>
+                    <h3 style="margin-bottom: 0.5rem; color: #fff;">🖼️ Galerie</h3>
+                    <p class="pico-color-zinc-400" style="font-size: 0.85rem; margin-bottom: 0;">Durchsuche und betrachte die fertige Posen-Bibliothek.</p>
+                </article>
+            </a>
+
+            <a href="./editor/index.html">
+                <article>
+                    <h3 style="margin-bottom: 0.5rem; color: #fff;">🛠️ Editor</h3>
+                    <p class="pico-color-zinc-400" style="font-size: 0.85rem; margin-bottom: 0;">Erstelle neue Posen und bearbeite Gelenk-Daten.</p>
+                </article>
+            </a>
+        </div>
+
+        <p style="margin-top: 3rem; font-size: 0.8rem; color: #666;">
+            Entwickler-Info: Der Standalone-Viewer ist unter <code>/embed/index.html?pose=Name</code> erreichbar.
+        </p>
+    </main>
+
+</body>
+</html>
