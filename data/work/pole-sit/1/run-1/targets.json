@@ -1,0 +1,464 @@
+{
+  "requirements": [
+    {
+      "id": "RIG",
+      "priority": "P0",
+      "condition": "Editorgrenzen, Korrekturen und Heels. Segmentfehler ≤0,01 mm. Exportversatz ≤1 mm. Längsdrehung Oberarm und Oberschenkel relativ zur Ruhe jeweils unter 45°."
+    },
+    {
+      "id": "FREI",
+      "priority": "P0",
+      "condition": "Keine Kollision getrennter Körperteile oder der beiden Schuhe. Ganze Figur über Bühne und unter Stangenende. Keine unzulässigen Mantelschnitte. Becken und Kleidung mindestens 5 mm frei."
+    },
+    {
+      "id": "SITZ",
+      "priority": "P1",
+      "condition": "Linke Hüfte 50–120 mm über der rechten, Schultermitte 0,38–0,58 m über und hinter dem Becken, nach rechts versetzt. Pole in den Querschnitten zwischen beiden Oberschenkeln, Becken dahinter."
+    },
+    {
+      "id": "LINIE",
+      "priority": "P1",
+      "condition": "Beine nach +Z, Knie ≤13,39° gebeugt. Linkes Knie und linkes Fußgelenk höher. Fußgelenke näher beisammen als Knie, ohne Kreuzung. Winkel zwischen den Beinachsen ≤12°."
+    },
+    {
+      "id": "GRIFF",
+      "priority": "P1",
+      "condition": "Griff links. Achse an beiden Enden des 110-mm-Bands ≤1 mm Abstand, aufwärts ≤3° gegen +Y. Daumen oben. Griffhöhe 1,70–1,84 m. Linker Ellenbogen außen, vor Schulter, unter dem Handgelenk."
+    },
+    {
+      "id": "ARM-R",
+      "priority": "P1",
+      "condition": "Rechter Arm frei nach rechts, Hand tiefer als Ellenbogen, Ellenbogen tiefer als Schulter. Beugung 8–28°."
+    },
+    {
+      "id": "L-palm",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt."
+    },
+    {
+      "id": "L-fingers",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt."
+    },
+    {
+      "id": "L-thumb",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt."
+    },
+    {
+      "id": "L-thigh",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt."
+    },
+    {
+      "id": "R-thigh",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt."
+    },
+    {
+      "id": "AUSDRUCK",
+      "priority": "P2",
+      "condition": "Gesicht bei Start sichtbar, lockere rechte Hand und lange Beinlinie. Drucktiefe im jeweiligen Zielband."
+    }
+  ],
+  "bounds": {
+    "spine006": [
+      [
+        -0.33,
+        -0.115
+      ],
+      [
+        1.46,
+        1.7
+      ],
+      [
+        -0.5,
+        -0.23
+      ]
+    ],
+    "upper_armL": [
+      [
+        -0.13,
+        0.09
+      ],
+      [
+        1.4,
+        1.59
+      ],
+      [
+        -0.47,
+        -0.21
+      ]
+    ],
+    "forearmL": [
+      [
+        0.14,
+        0.36
+      ],
+      [
+        1.45,
+        1.73
+      ],
+      [
+        -0.31,
+        -0.06
+      ]
+    ],
+    "handL": [
+      [
+        0.013,
+        0.071
+      ],
+      [
+        1.7,
+        1.84
+      ],
+      [
+        -0.068,
+        -0.006
+      ]
+    ],
+    "upper_armR": [
+      [
+        -0.43,
+        -0.2
+      ],
+      [
+        1.28,
+        1.49
+      ],
+      [
+        -0.48,
+        -0.22
+      ]
+    ],
+    "forearmR": [
+      [
+        -0.74,
+        -0.45
+      ],
+      [
+        1.14,
+        1.4
+      ],
+      [
+        -0.49,
+        -0.16
+      ]
+    ],
+    "handR": [
+      [
+        -1,
+        -0.71
+      ],
+      [
+        0.96,
+        1.27
+      ],
+      [
+        -0.47,
+        -0.06
+      ]
+    ],
+    "thighL": [
+      [
+        0.08,
+        0.15
+      ],
+      [
+        0.975,
+        1.075
+      ],
+      [
+        -0.255,
+        -0.142
+      ]
+    ],
+    "thighR": [
+      [
+        -0.16,
+        -0.08
+      ],
+      [
+        0.88,
+        0.96
+      ],
+      [
+        -0.24,
+        -0.134
+      ]
+    ],
+    "shinL": [
+      [
+        0.03,
+        0.14
+      ],
+      [
+        0.97,
+        1.11
+      ],
+      [
+        0.31,
+        0.48
+      ]
+    ],
+    "shinR": [
+      [
+        -0.17,
+        -0.03
+      ],
+      [
+        0.84,
+        0.99
+      ],
+      [
+        0.33,
+        0.49
+      ]
+    ],
+    "footL": [
+      [
+        0.005,
+        0.13
+      ],
+      [
+        0.9,
+        1.055
+      ],
+      [
+        0.75,
+        0.91
+      ]
+    ],
+    "footR": [
+      [
+        -0.135,
+        -0.005
+      ],
+      [
+        0.75,
+        0.95
+      ],
+      [
+        0.75,
+        0.935
+      ]
+    ]
+  },
+  "hints": {
+    "armL": [
+      0.42,
+      1.58,
+      -0.22
+    ],
+    "armR": [
+      -0.63,
+      1.27,
+      -0.55
+    ],
+    "legL": [
+      0.08,
+      1.3,
+      0.38
+    ],
+    "legR": [
+      -0.085,
+      1.23,
+      0.42
+    ]
+  },
+  "frame": "Welt um yawRad zurückdrehen. Links +X, nach vorne +Z, +Y oben. XYZ in m. Geschlossene Intervalle ohne Zusatzmarge. Azimute atan2(Z,X) im Zielrahmen.",
+  "yawRad": 0.57,
+  "source": "Beschreibung Revision 1, Rig-Messwerte und Kontaktprofile, L-Griff aus der Kalibrierung. Lagefenster und Twistgrenze sind modellbezogene Entwurfsentscheidungen.",
+  "variables": "Lage und Neigung des Beckens, Brustkorb, Kopf, Schultern, Ellenbogen, Handgelenke, Hüftrotation und Füße. Gekoppelte Wirbel und Schulterblätter über PoseEngine.",
+  "grip": {
+    "source": "work/calibration/a6ae9862e950fbcfefb6c4a17973fbd844690b9c39095dd02f1f76d095648914/grips/baseball-L.json",
+    "shape": {
+      "handL": {
+        "x": -0.7281615199832888,
+        "y": -2.030053099114881,
+        "z": -0.19701822468599042
+      },
+      "fingerL003": {
+        "x": -0.6943678627432357,
+        "y": 0.03,
+        "z": 0
+      },
+      "fingerL": {
+        "x": -1.906,
+        "y": 0.329,
+        "z": 0.117
+      },
+      "fingerL001": {
+        "x": 0.19,
+        "y": 0.61,
+        "z": 0.39369448497090426
+      }
+    },
+    "axisOrigin": [
+      -0.024641165981700512,
+      0.04976382937055525,
+      -0.030773504744752385
+    ],
+    "up": [
+      0.8847023358300529,
+      0.16954736403249784,
+      -0.4342297414117094
+    ],
+    "towardsPalm": [
+      0.4502331419260796,
+      -0.5521727125745499,
+      0.7017089235569361
+    ],
+    "axisWindow": [
+      -0.015,
+      0.095
+    ],
+    "patches": [
+      "L-palm",
+      "L-fingers",
+      "L-thumb"
+    ]
+  },
+  "opposed": {
+    "pair": [
+      "L-thigh",
+      "R-thigh"
+    ],
+    "direction": [
+      1,
+      0,
+      0
+    ],
+    "heights": [
+      0.948,
+      0.95,
+      0.965,
+      0.98
+    ],
+    "planeZ": 0
+  },
+  "poleContacts": [
+    {
+      "id": "L-palm",
+      "region": "palm",
+      "mesh": "Body",
+      "triangles": [
+        1443,
+        1444,
+        1449,
+        1450,
+        1392
+      ],
+      "role": "load",
+      "azimuthDeg": [
+        -55,
+        65
+      ],
+      "y": [
+        1.74,
+        1.88
+      ]
+    },
+    {
+      "id": "L-fingers",
+      "region": "fingers",
+      "mesh": "Body",
+      "triangles": [
+        1417,
+        1418,
+        1423,
+        1424,
+        1425,
+        1426,
+        1427,
+        1440,
+        1439,
+        1411,
+        1412
+      ],
+      "role": "load",
+      "azimuthDeg": [
+        48,
+        148
+      ],
+      "y": [
+        1.74,
+        1.88
+      ]
+    },
+    {
+      "id": "L-thumb",
+      "region": "thumb",
+      "mesh": "Body",
+      "triangles": [
+        1453,
+        1454,
+        1455,
+        1457,
+        1458,
+        1463,
+        1464,
+        1469,
+        1470,
+        1473,
+        1474,
+        1475,
+        1476
+      ],
+      "role": "load",
+      "azimuthDeg": [
+        -151,
+        26
+      ],
+      "y": [
+        1.74,
+        1.88
+      ]
+    },
+    {
+      "id": "L-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "clamp",
+      "triangles": [
+        99,
+        100,
+        104,
+        124
+      ],
+      "azimuthDeg": [
+        -70,
+        70
+      ],
+      "y": [
+        0.925,
+        1.09
+      ]
+    },
+    {
+      "id": "R-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "clamp",
+      "triangles": [
+        1579,
+        1582,
+        1583,
+        1983,
+        1984,
+        1987,
+        2962
+      ],
+      "azimuthDeg": [
+        110,
+        250
+      ],
+      "y": [
+        0.83,
+        0.98
+      ]
+    }
+  ],
+  "conflicts": "Bei gekreuzten Knöcheln Konflikte mit Schuhfreiheit und Drucktiefe. Ungekreuzte Variante. Finger als Gruppen."
+}

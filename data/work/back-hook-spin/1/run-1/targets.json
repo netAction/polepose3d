@@ -1,0 +1,148 @@
+{
+  "variant": "back-hook-spin",
+  "revision": 1,
+  "frame": "world",
+  "lengthUnit": "m",
+  "angleUnit": "rad",
+  "conditions": {
+    "G1": "Rechte Hand über dem Kopf. Linke Hand unter der linken Schulter. Beide Daumen nach oben.",
+    "G2": "Beide Griffachsen innerhalb 1 mm und 3 Grad. Handfläche, Finger und Daumen beidseits im Kontaktband.",
+    "E1": "Linker Ellenbogen im Höhenband ±0.015 m um thighL. Rechter Ellenbogen über Schulter und frei vom Kopf.",
+    "K1": "Pole im hinteren Winkel des linken Knies. Gegenkontakte oberhalb und unterhalb der Beuge.",
+    "K2": "Beide Knie gebeugt und geöffnet. Rechtes Bein frei. Zehenspitzen maximal 0.005 m auseinander.",
+    "F1": "Kein Boden- oder zusätzlicher Stangenkontakt. Freier Kopf, keine Kreuzung der Gliedmaßen.",
+    "A1": "Rücklage und natürlich gerichtete Gelenke. Korrekturen und Export vergleichen."
+  },
+  "poleContacts": [
+    {
+      "id": "L-palm",
+      "mesh": "Body",
+      "region": "palm",
+      "role": "load",
+      "triangles": [
+        1443,
+        1444,
+        1449,
+        1450,
+        1392
+      ]
+    },
+    {
+      "id": "L-fingers",
+      "mesh": "Body",
+      "region": "fingers",
+      "role": "load",
+      "triangles": [
+        1417,
+        1418,
+        1423,
+        1424,
+        1425,
+        1426,
+        1427,
+        1440,
+        1439,
+        1411,
+        1412
+      ]
+    },
+    {
+      "id": "L-thumb",
+      "mesh": "Body",
+      "region": "thumb",
+      "role": "load",
+      "triangles": [
+        1453,
+        1454,
+        1455,
+        1457,
+        1458,
+        1463,
+        1464,
+        1469,
+        1470,
+        1473,
+        1474,
+        1475,
+        1476
+      ]
+    },
+    {
+      "id": "R-palm",
+      "mesh": "Body",
+      "region": "palm",
+      "role": "load",
+      "triangles": [
+        2922,
+        2923,
+        2928,
+        2929,
+        2870
+      ]
+    },
+    {
+      "id": "R-fingers",
+      "mesh": "Body",
+      "region": "fingers",
+      "role": "load",
+      "triangles": [
+        2896,
+        2897,
+        2902,
+        2903,
+        2904,
+        2905,
+        2907,
+        2918,
+        2919,
+        2890,
+        2891
+      ]
+    },
+    {
+      "id": "R-thumb",
+      "mesh": "Body",
+      "region": "thumb",
+      "role": "load",
+      "triangles": [
+        2932,
+        2933,
+        2935,
+        2936,
+        2937,
+        2942,
+        2943,
+        2948,
+        2949,
+        2952,
+        2953,
+        2954,
+        2955
+      ]
+    },
+    {
+      "id": "L-knee-proximal",
+      "mesh": "Body",
+      "region": "kneeBack",
+      "role": "clamp",
+      "triangles": [
+        70,
+        71,
+        83,
+        84
+      ]
+    },
+    {
+      "id": "L-knee-distal",
+      "mesh": "Body",
+      "region": "calf",
+      "role": "clamp",
+      "triangles": [
+        144,
+        145,
+        256,
+        257
+      ]
+    }
+  ]
+}

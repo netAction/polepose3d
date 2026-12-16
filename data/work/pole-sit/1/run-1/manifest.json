@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "pole-sit",
+  "revision": 1,
+  "run": "run-1",
+  "status": "approved",
+  "scope": "Statischer Sitz mit Heels und Zweiteiler, linkes Bein höher. Beide inneren Oberschenkel tragen, linker Griff stabilisiert, rechter Arm frei. Keine Kraft- oder Gleichgewichtssimulation.",
+  "reason": "Alle Pflichtziele und die Mehransichtenprüfung bestanden. Stabile Kontaktflächen beider Oberschenkel ohne Durchdringung des Beckens.",
+  "solver": "PS 1.0, begrenzte Levenberg-Marquardt-Iteration, deterministische Startwerte, PoseEngine und aktive Kontaktflächen",
+  "randomSeed": null,
+  "units": "m, rad. Deg und Mm bezeichnen Grad und Millimeter. Gelenkpositionen und Querschnitte im Zielrahmen, Griffachse und Kameras in Weltkoordinaten.",
+  "descriptionHash": "Abschnitt einschließlich Überschrift und genau einem abschließenden LF",
+  "sha256": {
+    "description": "933d51e8d85c7a0470ae84d215e77a6f8b1c7b598aae6bb0e0116738e561a1f5",
+    "rig": "a6ae9862e950fbcfefb6c4a17973fbd844690b9c39095dd02f1f76d095648914",
+    "profiles": "710ab1a334aa7e61dc67412ec057c62f074d15ec8ff6744275aaa2e16d3c859d",
+    "baseball-L": "b2ba0ff72445afa112466c4fb0dbc7855eabb41429d77a8a4d14d7d6e869b210",
+    "start": "53f6b363ff0529b508f5cbde76f7bd06a372ed6b4089be0df94d1cc644ac9f3a",
+    "targets": "4a59b186197eca357e1459656d5f44c23f9134e95839f90c44dd901f735c7859",
+    "ik": "caa344850c1732aa7c3fea2ec272147d58140db4e65a91159d6c6fb20c928877",
+    "candidate": "7f2cae30f15489c8b942b8e0d921974746972c4813c7a57ad508e3e444024725",
+    "checks": "2e9d44c41b41aaee1ad86d04c7947c92b3f7fd55ba031336e35c77c37569e287",
+    "views/cameras": "f30ae5e2de9a917b4ff415ae64b094becf2a8ce4f39ce460fd8b3f4b59699344"
+  }
+}

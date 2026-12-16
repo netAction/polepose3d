@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "forearm-stand",
+  "revision": 1,
+  "run": "run-1",
+  "status": "approved",
+  "scope": "Statischer Unterarmstand mit Heels im Zweiteiler. Beide Waden führen an der Pole, beide Unterarme stützen auf der Bühne. Keine Kraft- oder Gleichgewichtssimulation.",
+  "reason": "Alle Pflichtziele und die Mehransichtenprüfung bestanden. Symmetrische Variante mit zusätzlicher Haarform für freie Arme.",
+  "solver": "FS 1.0, begrenzte Levenberg-Marquardt-Iteration, deterministische Schulterzweige, PoseEngine und aktive Kontaktflächen",
+  "randomSeed": null,
+  "units": "m, rad. Deg und Mm bezeichnen Grad und Millimeter. Gelenkpositionen in ik.json im Zielrahmen, Kameras in Weltkoordinaten.",
+  "descriptionHash": "Abschnitt einschließlich Überschrift und genau einem abschließenden LF",
+  "sha256": {
+    "description": "a82b7eb9e34e78497adb7ebcc5cdb04524fe08355b09ba30c37d3fc93adafdd7",
+    "rig": "a6ae9862e950fbcfefb6c4a17973fbd844690b9c39095dd02f1f76d095648914",
+    "profiles": "710ab1a334aa7e61dc67412ec057c62f074d15ec8ff6744275aaa2e16d3c859d",
+    "shape": "ff801bb276bca783c2db7155732c8474e3f74e0be7d3d41bc25d0fb07b6420fd",
+    "stage": "e10bb456dd868fe0d3e92b7a1cd088f50dfee0b7537ab6f79a61bb8c9efaef0c",
+    "targets": "466f73a89de992553f65dfb4a13246f9cba1c382d76da3bba336d39fa13bd620",
+    "ik": "acccad79a68eaaf07b3caa396098a552b4ffda48cf3db5bfab07665f6d7c9303",
+    "candidate": "e87e71816d727b3f96ef477fdeb27570419727f4ccdd277033ba19ca9f9c59c8",
+    "checks": "5b2b2ae73e8ebda63c0ca9401ec623e133dcf6a6afeb925d5c89e8a722db1b0b",
+    "views/cameras": "85470cfa26146349ed62b49869a270cd58342d1ab37e1db76b51eec830865033"
+  }
+}

@@ -1,0 +1,1007 @@
+{
+  "candidateSha256": "7f2cae30f15489c8b942b8e0d921974746972c4813c7a57ad508e3e444024725",
+  "units": "m, rad. Deg und Mm bezeichnen Grad und Millimeter. Gelenkpositionen und Querschnitte im Zielrahmen, Griffachse und Kameras in Weltkoordinaten.",
+  "depthCheckPassed": true,
+  "contacts": [
+    {
+      "id": "L-palm",
+      "mesh": "Body",
+      "region": "palm",
+      "role": "load",
+      "targetMm": [
+        1,
+        3
+      ],
+      "maxMm": 4,
+      "minGapMm": -1.289372268892204,
+      "triangle": 1449,
+      "targetErrorMm": 0,
+      "status": "ok"
+    },
+    {
+      "id": "L-fingers",
+      "mesh": "Body",
+      "region": "fingers",
+      "role": "load",
+      "targetMm": [
+        1,
+        2
+      ],
+      "maxMm": 3,
+      "minGapMm": -1.0261912137613065,
+      "triangle": 1426,
+      "targetErrorMm": 0,
+      "status": "ok"
+    },
+    {
+      "id": "L-thumb",
+      "mesh": "Body",
+      "region": "thumb",
+      "role": "load",
+      "targetMm": [
+        1,
+        2
+      ],
+      "maxMm": 3,
+      "minGapMm": -1.335829605725182,
+      "triangle": 1454,
+      "targetErrorMm": 0,
+      "status": "ok"
+    },
+    {
+      "id": "L-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "clamp",
+      "targetMm": [
+        4,
+        8
+      ],
+      "maxMm": 12,
+      "minGapMm": -7.929796954431363,
+      "triangle": 99,
+      "targetErrorMm": 0,
+      "status": "ok"
+    },
+    {
+      "id": "R-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "clamp",
+      "targetMm": [
+        4,
+        8
+      ],
+      "maxMm": 12,
+      "minGapMm": -7.919567239899653,
+      "triangle": 1582,
+      "targetErrorMm": 0,
+      "status": "ok"
+    }
+  ],
+  "violations": [],
+  "samples": {
+    "L-palm": {
+      "separated": 93,
+      "total": 1668,
+      "azimuthRange": [
+        -17.39847514748829,
+        38.281651103604815
+      ],
+      "yRange": [
+        1.7926209381069662,
+        1.8147745505452493
+      ],
+      "evidence": [
+        {
+          "t": 1444,
+          "bary": [
+            0,
+            0.6428571428571429,
+            0.35714285714285715
+          ],
+          "cos": 0.8895654907867835,
+          "gapMm": -1.289361732637582,
+          "azimuthDeg": 10.745412994771852,
+          "local": [
+            0.020347484005644983,
+            1.7981310387751759,
+            0.0038614028644468248
+          ],
+          "world": [
+            0.019214303365179836,
+            1.7981310387751759,
+            -0.007729235643475713
+          ],
+          "normalLocal": [
+            -0.888945663307587,
+            -0.4496879446225404,
+            -0.08692732681837784
+          ]
+        },
+        {
+          "t": 1449,
+          "bary": [
+            0.5833333333333333,
+            0.4166666666666667,
+            0
+          ],
+          "cos": 0.8780041724521263,
+          "gapMm": 0.7962937483320075,
+          "azimuthDeg": -13.896742049035323,
+          "local": [
+            0.022129049418355293,
+            1.7964140216663145,
+            -0.005475050730379599
+          ],
+          "world": [
+            0.015675955442170198,
+            1.7964140216663145,
+            -0.01655099482313179
+          ],
+          "normalLocal": [
+            -0.9581946384814726,
+            0.18634835766980562,
+            -0.21711131794341404
+          ]
+        },
+        {
+          "t": 1444,
+          "bary": [
+            0.1428571428571429,
+            0.4142857142857143,
+            0.44285714285714284
+          ],
+          "cos": 0.8565360291583914,
+          "gapMm": 1.9692176742827847,
+          "azimuthDeg": -10.885152403267064,
+          "local": [
+            0.023537955883216118,
+            1.79344550192869,
+            -0.004526370373370034
+          ],
+          "world": [
+            0.0173740534934957,
+            1.79344550192869,
+            -0.01651259098755553
+          ],
+          "normalLocal": [
+            -0.888945663307587,
+            -0.4496879446225404,
+            -0.08692732681837784
+          ]
+        }
+      ]
+    },
+    "L-fingers": {
+      "separated": 58,
+      "total": 1354,
+      "azimuthRange": [
+        68.09331108647297,
+        119.75100055954769
+      ],
+      "yRange": [
+        1.8387519675432775,
+        1.8537545023765107
+      ],
+      "evidence": [
+        {
+          "t": 1426,
+          "bary": [
+            0,
+            0.7538461538461538,
+            0.24615384615384617
+          ],
+          "cos": 0.9657403825950807,
+          "gapMm": -1.026001965178068,
+          "azimuthDeg": 95.01746961635324,
+          "local": [
+            -0.0018343749778121188,
+            1.8508861689459644,
+            0.020893627306082855
+          ],
+          "world": [
+            0.009730508826032205,
+            1.8508861689459644,
+            0.018580252731091245
+          ],
+          "normalLocal": [
+            -0.01705823265657422,
+            -0.2386618472591453,
+            -0.9709529027514603
+          ]
+        },
+        {
+          "t": 1426,
+          "bary": [
+            0.19999999999999996,
+            0.7076923076923077,
+            0.09230769230769231
+          ],
+          "cos": 0.9560214994663798,
+          "gapMm": 0.9115208411676832,
+          "azimuthDeg": 99.10433820308685,
+          "local": [
+            -0.003625354776648527,
+            1.8439790338430462,
+            0.022622877579978475
+          ],
+          "world": [
+            0.00915584005497198,
+            1.8439790338430462,
+            0.02100258032107083
+          ],
+          "normalLocal": [
+            -0.01705823265657422,
+            -0.2386618472591453,
+            -0.9709529027514603
+          ]
+        },
+        {
+          "t": 1424,
+          "bary": [
+            0.7837837837837838,
+            0.08108108108108109,
+            0.13513513513513514
+          ],
+          "cos": 0.3323467433820026,
+          "gapMm": 1.9709937934313526,
+          "azimuthDeg": 112.71366014920025,
+          "local": [
+            -0.00925582341937579,
+            1.8537545023765107,
+            0.02211194872176713
+          ],
+          "world": [
+            0.004139829427525426,
+            1.8537545023765107,
+            0.02361081014611144
+          ],
+          "normalLocal": [
+            -0.10700172960534533,
+            0.907999004374798,
+            -0.40507831084352075
+          ]
+        }
+      ]
+    },
+    "L-thumb": {
+      "separated": 97,
+      "total": 2614,
+      "azimuthRange": [
+        -130.75947900240786,
+        2.9040240306547456
+      ],
+      "yRange": [
+        1.8216562149505517,
+        1.8340984843076313
+      ],
+      "evidence": [
+        {
+          "t": 1454,
+          "bary": [
+            0,
+            0.5641025641025641,
+            0.4358974358974359
+          ],
+          "cos": 0.7495404763484075,
+          "gapMm": -1.335815112322135,
+          "azimuthDeg": -68.98081963402768,
+          "local": [
+            0.00741183924484717,
+            1.824967775272044,
+            -0.01928919843022715
+          ],
+          "world": [
+            -0.004169034979356733,
+            1.824967775272044,
+            -0.020239260965090454
+          ],
+          "normalLocal": [
+            -0.21157454797860814,
+            0.6591091217740859,
+            0.7216726240074794
+          ]
+        },
+        {
+          "t": 1476,
+          "bary": [
+            0.8333333333333334,
+            0.16666666666666666,
+            0
+          ],
+          "cos": 0.6517836539986083,
+          "gapMm": 0.8190043830667293,
+          "azimuthDeg": -95.83832812046529,
+          "local": [
+            -0.002321190242515205,
+            1.8252467458938857,
+            -0.022700639570119405
+          ],
+          "world": [
+            -0.014204204967505638,
+            1.8252467458938857,
+            -0.017859101944820932
+          ],
+          "normalLocal": [
+            -0.09275996120625109,
+            -0.7413590739906593,
+            0.66466706929765
+          ]
+        },
+        {
+          "t": 1473,
+          "bary": [
+            0.09523809523809523,
+            0.19047619047619047,
+            0.7142857142857143
+          ],
+          "cos": 0.8429139597868388,
+          "gapMm": 1.9967270915132311,
+          "azimuthDeg": -122.2471075577705,
+          "local": [
+            -0.012803977364153448,
+            1.8337862009325052,
+            -0.020295346135575296
+          ],
+          "world": [
+            -0.021731700243741946,
+            1.8337862009325052,
+            -0.010177235165835132
+          ],
+          "normalLocal": [
+            0.3363350579752485,
+            0.5210680014714264,
+            0.7844532278086183
+          ]
+        }
+      ]
+    },
+    "L-thigh": {
+      "separated": 937,
+      "total": 16907,
+      "azimuthRange": [
+        -46.17842384353173,
+        61.2028164415493
+      ],
+      "yRange": [
+        0.9473655094756694,
+        1.059728219970204
+      ],
+      "evidence": [
+        {
+          "t": 99,
+          "bary": [
+            0.503448275862069,
+            0,
+            0.496551724137931
+          ],
+          "cos": 0.9999955896255975,
+          "gapMm": -7.929740487427809,
+          "azimuthDeg": 7.699511289679974,
+          "local": [
+            0.013943406872263472,
+            1.0062671949774498,
+            0.0018851014682621185
+          ],
+          "world": [
+            0.012756229010232597,
+            1.0062671949774498,
+            -0.0059372404524011425
+          ],
+          "normalLocal": [
+            -0.990582218446186,
+            -0.00008330193325559418,
+            -0.13691917893056632
+          ]
+        },
+        {
+          "t": 99,
+          "bary": [
+            0.07586206896551728,
+            0.15172413793103448,
+            0.7724137931034483
+          ],
+          "cos": 0.7845863081856027,
+          "gapMm": -4.062894230594863,
+          "azimuthDeg": 46.18717815809512,
+          "local": [
+            0.012417942170536454,
+            0.970131926865302,
+            0.012943510946881426
+          ],
+          "world": [
+            0.017439410952959485,
+            0.970131926865302,
+            0.004196034913656434
+          ],
+          "normalLocal": [
+            -0.990582218446186,
+            -0.00008330193325559418,
+            -0.13691917893056632
+          ]
+        },
+        {
+          "t": 99,
+          "bary": [
+            0.6551724137931034,
+            0.2,
+            0.14482758620689656
+          ],
+          "cos": 0.5871067854725984,
+          "gapMm": 1.9641948142759305,
+          "azimuthDeg": -46.17842384353173,
+          "local": [
+            0.01659316607412055,
+            1.0141430459392091,
+            -0.01729015537041886
+          ],
+          "world": [
+            0.004639480733363796,
+            1.0141430459392091,
+            -0.023510802870623442
+          ],
+          "normalLocal": [
+            -0.990582218446186,
+            -0.00008330193325559418,
+            -0.13691917893056632
+          ]
+        }
+      ]
+    },
+    "R-thigh": {
+      "separated": 723,
+      "total": 10600,
+      "azimuthRange": [
+        131.15256605847335,
+        238.12597640264516
+      ],
+      "yRange": [
+        0.8625921656193484,
+        0.9510413839556576
+      ],
+      "evidence": [
+        {
+          "t": 1582,
+          "bary": [
+            0.7377049180327868,
+            0,
+            0.26229508196721313
+          ],
+          "cos": 0.9996542930922331,
+          "gapMm": -7.919021905445318,
+          "azimuthDeg": 184.33847877503885,
+          "local": [
+            -0.014040629816997524,
+            0.9200595135645998,
+            -0.0010652034741629752
+          ],
+          "world": [
+            -0.01239563786790375,
+            0.9200595135645998,
+            0.0066799779900175845
+          ],
+          "normalLocal": [
+            0.9949822833815287,
+            0.01097103606435936,
+            0.09944793675362995
+          ]
+        },
+        {
+          "t": 1583,
+          "bary": [
+            0.06976744186046513,
+            0.46511627906976744,
+            0.46511627906976744
+          ],
+          "cos": 0.8646701147119438,
+          "gapMm": -3.6360934459800274,
+          "azimuthDeg": 212.00778307268092,
+          "local": [
+            -0.015572153933347942,
+            0.870905897341431,
+            -0.009733503264544266
+          ],
+          "world": [
+            -0.018362721889867394,
+            0.870905897341431,
+            0.00020858744008834217
+          ],
+          "normalLocal": [
+            0.9987529581574307,
+            -0.037025265996192144,
+            0.033491166741289526
+          ]
+        },
+        {
+          "t": 2962,
+          "bary": [
+            0.256,
+            0.584,
+            0.16
+          ],
+          "cos": 0.3584015885937903,
+          "gapMm": 1.9788034933076668,
+          "azimuthDeg": 156.4352206762524,
+          "local": [
+            -0.0219791788826054,
+            0.866645408456428,
+            0.009586381622755106
+          ],
+          "world": [
+            -0.013331173379498422,
+            0.866645408456428,
+            0.01993145336638592
+          ],
+          "normalLocal": [
+            0.4706808350601112,
+            -0.8631868290077801,
+            0.18266923587350387
+          ]
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "RIG",
+      "priority": "P0",
+      "condition": "Editorgrenzen, Korrekturen und Heels. Segmentfehler ≤0,01 mm. Exportversatz ≤1 mm. Längsdrehung Oberarm und Oberschenkel relativ zur Ruhe jeweils unter 45°.",
+      "actual": {
+        "joints": [],
+        "twistDeg": {
+          "armL": -14.4,
+          "legL": -1.1,
+          "armR": -14.3,
+          "legR": 18.2
+        },
+        "maxLengthErrorMm": 0.000010156536500716129,
+        "heels": true
+      },
+      "result": "pass"
+    },
+    {
+      "id": "FREI",
+      "priority": "P0",
+      "condition": "Keine Kollision getrennter Körperteile oder der beiden Schuhe. Ganze Figur über Bühne und unter Stangenende. Keine unzulässigen Mantelschnitte. Becken und Kleidung mindestens 5 mm frei.",
+      "actual": {
+        "height": [
+          0.6866620567422399,
+          1.9279597935809492
+        ],
+        "mantleMm": {
+          "Body": 3.5643540113551966,
+          "Bottom": 24.420659899280903,
+          "Cylinder015": 301.7839647884902,
+          "Cylinder015_1": 324.0626344529217,
+          "Hair": 258.2256120203094,
+          "Shoes": 796.2306572253675,
+          "Top": 105.27831815529112,
+          "pelvis": 40.63988948925943,
+          "spine": 45.38289691707023,
+          "handR": 863.5871566761525,
+          "forearmR": 670.1112298429833,
+          "upper_armL": 203.83033947432523,
+          "shin": 328.486076495566,
+          "toe": 889.1187841111422,
+          "fingerR": 893.2292966264899,
+          "foot": 784.18070311804,
+          "forearmL": 16.346159846045065
+        },
+        "details": "collisions.current"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "SITZ",
+      "priority": "P1",
+      "condition": "Linke Hüfte 50–120 mm über der rechten, Schultermitte 0,38–0,58 m über und hinter dem Becken, nach rechts versetzt. Pole in den Querschnitten zwischen beiden Oberschenkeln, Becken dahinter.",
+      "actual": {
+        "rise": 0.4621017556053635,
+        "behind": 0.18890276206310933,
+        "toRight": 0.17068051663154393,
+        "hipDeltaMm": 74.50622383665274,
+        "cuts": [
+          {
+            "y": 0.948,
+            "x": [
+              [
+                0.023615304917475877,
+                0.16066611733476865
+              ],
+              [
+                -0.20187015531865826,
+                -0.02139599543306958
+              ]
+            ]
+          },
+          {
+            "y": 0.95,
+            "x": [
+              [
+                0.021887067833536222,
+                0.16177974261249517
+              ],
+              [
+                -0.2022805623813044,
+                -0.023134207535564888
+              ]
+            ]
+          },
+          {
+            "y": 0.965,
+            "x": [
+              [
+                0.014207437638702192,
+                0.17013193219544387
+              ],
+              [
+                -0.19346829356865416,
+                -0.03617079830427944
+              ]
+            ]
+          },
+          {
+            "y": 0.98,
+            "x": [
+              [
+                0.014206176230032064,
+                0.17848412177839246
+              ],
+              [
+                -0.18150246739976314,
+                -0.04918727891455743
+              ]
+            ]
+          }
+        ]
+      },
+      "result": "pass"
+    },
+    {
+      "id": "LINIE",
+      "priority": "P1",
+      "condition": "Beine nach +Z, Knie ≤13,39° gebeugt. Linkes Knie und linkes Fußgelenk höher. Fußgelenke näher beisammen als Knie, ohne Kreuzung. Winkel zwischen den Beinachsen ≤12°.",
+      "actual": {
+        "kneesDeg": [
+          10.4,
+          10.4
+        ],
+        "ankles": [
+          [
+            0.07854647398338645,
+            0.9589520992428219,
+            0.8294649802335408
+          ],
+          [
+            -0.06104364852070214,
+            0.826360847001123,
+            0.8479129001270186
+          ]
+        ],
+        "axesDeg": 6.7,
+        "kneeSpanMm": 224.42418253607147,
+        "ankleSpanMm": 193.40674295412882
+      },
+      "result": "pass"
+    },
+    {
+      "id": "GRIFF",
+      "priority": "P1",
+      "condition": "Griff links. Achse an beiden Enden des 110-mm-Bands ≤1 mm Abstand, aufwärts ≤3° gegen +Y. Daumen oben. Griffhöhe 1,70–1,84 m. Linker Ellenbogen außen, vor Schulter, unter dem Handgelenk.",
+      "actual": {
+        "origin": [
+          -2.2110280525552972e-7,
+          1.7862151478458308,
+          1.4110772647568659e-8
+        ],
+        "up": [
+          -2.3603496684954095e-7,
+          1.000000005365732,
+          -1.6148086917633364e-7
+        ],
+        "axisErrorDeg": 0.000016378218265868204,
+        "axisErrorMm": [
+          0.00021818956350389863,
+          0.00024352923286904244
+        ],
+        "thumbSideUp": true,
+        "palmDirection": [
+          0.9681036548148892,
+          3.966730832694054e-8,
+          -0.25055005318525436
+        ],
+        "elbowDeg": 90.4,
+        "elbow": [
+          0.23796385379201765,
+          1.6398590350799676,
+          -0.2123708770184469
+        ]
+      },
+      "result": "pass"
+    },
+    {
+      "id": "ARM-R",
+      "priority": "P1",
+      "condition": "Rechter Arm frei nach rechts, Hand tiefer als Ellenbogen, Ellenbogen tiefer als Schulter. Beugung 8–28°.",
+      "actual": {
+        "elbowDeg": 16,
+        "elbow": [
+          -0.6258771617141303,
+          1.223748819357511,
+          -0.36729515861705886
+        ],
+        "wrist": [
+          -0.8756946959831775,
+          1.092917238964443,
+          -0.2800438489967505
+        ]
+      },
+      "result": "pass"
+    },
+    {
+      "id": "L-palm",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt.",
+      "actual": {
+        "gapMm": -1.289372268892204,
+        "points": 93,
+        "triangle": 1449
+      },
+      "result": "pass"
+    },
+    {
+      "id": "L-fingers",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt.",
+      "actual": {
+        "gapMm": -1.0261912137613065,
+        "points": 58,
+        "triangle": 1426
+      },
+      "result": "pass"
+    },
+    {
+      "id": "L-thumb",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt.",
+      "actual": {
+        "gapMm": -1.335829605725182,
+        "points": 97,
+        "triangle": 1454
+      },
+      "result": "pass"
+    },
+    {
+      "id": "L-thigh",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt.",
+      "actual": {
+        "gapMm": -7.929796954431363,
+        "points": 937,
+        "triangle": 99
+      },
+      "result": "pass"
+    },
+    {
+      "id": "R-thigh",
+      "priority": "P1",
+      "condition": "Kontakt nach poleContacts, mindestens 3 gerichtete Messpunkte im Fenster, je mindestens 2 mm getrennt.",
+      "actual": {
+        "gapMm": -7.919567239899653,
+        "points": 723,
+        "triangle": 1582
+      },
+      "result": "pass"
+    },
+    {
+      "id": "AUSDRUCK",
+      "priority": "P2",
+      "condition": "Gesicht bei Start sichtbar, lockere rechte Hand und lange Beinlinie. Drucktiefe im jeweiligen Zielband.",
+      "actual": "Offener Blick zur freien Seite. Griff und Beine im Zielband. Siehe views/ansichten.png und views/haltepunkte.png.",
+      "result": "pass"
+    }
+  ],
+  "method": "Editor-Kopplung, Gelenkgrenzen, Kettenlängen und IK-Zweig. Längsrotation um die lokale Kindachse relativ zur GLB-Ruhe. Dreiecksprüfung am Stangenmantel. Vier Querschnitte entlang X bei Z=0, Werte je Seite sortiert. Kontaktproben baryzentrisch in Schritten bis 0,68 mm, Normalen zur Gegenfläche. Getrennte Messpunkte mindestens 2 mm auseinander. Griffachse aus der lokalen Kalibrierung, Fingerschluss neu am verformten Mesh geprüft. Kollisionstest über nicht benachbarte Dreieckskanten in beide Richtungen mit Vergleich zum Reset und Sichtprüfung.",
+  "collisions": {
+    "reset": {
+      "Body/Top": 334,
+      "Body/Bottom": 312,
+      "Body/Hair": 252,
+      "Shoes/Shoes": 14,
+      "Body/Shoes": 568,
+      "Body/Cylinder015": 108,
+      "Body/Body": 49,
+      "Body/Cylinder015_1": 98,
+      "Hair/Hair": 8
+    },
+    "current": {
+      "totals": {
+        "Body/Hair": 251,
+        "Body/Top": 328,
+        "Body/Cylinder015": 108,
+        "Body/Body": 59,
+        "Body/Cylinder015_1": 93,
+        "Hair/Hair": 8,
+        "Body/Bottom": 439,
+        "Top/Top": 2,
+        "Body/Shoes": 570,
+        "Shoes/Shoes": 14
+      },
+      "bodyPairsBeyondReset": {
+        "spine004 spine006": [
+          [
+            1888,
+            2276
+          ],
+          [
+            1889,
+            2277
+          ],
+          [
+            1886,
+            2281
+          ],
+          [
+            1886,
+            2280
+          ],
+          [
+            1887,
+            2275
+          ],
+          [
+            1887,
+            2274
+          ],
+          [
+            1882,
+            2273
+          ],
+          [
+            1882,
+            2513
+          ],
+          [
+            404,
+            1035
+          ],
+          [
+            422,
+            788
+          ],
+          [
+            408,
+            797
+          ],
+          [
+            410,
+            791
+          ],
+          [
+            407,
+            792
+          ]
+        ],
+        "spine005 spine006": [
+          [
+            1032,
+            1884
+          ],
+          [
+            1885,
+            2280
+          ],
+          [
+            1885,
+            2511
+          ],
+          [
+            1032,
+            1885
+          ],
+          [
+            1033,
+            1885
+          ],
+          [
+            405,
+            795
+          ],
+          [
+            405,
+            801
+          ],
+          [
+            405,
+            802
+          ],
+          [
+            405,
+            798
+          ]
+        ],
+        "forearmL upper_armL": [
+          [
+            296,
+            305
+          ],
+          [
+            296,
+            306
+          ],
+          [
+            306,
+            314
+          ],
+          [
+            296,
+            300
+          ],
+          [
+            209,
+            314
+          ],
+          [
+            212,
+            314
+          ],
+          [
+            213,
+            314
+          ]
+        ],
+        "upper_armL upper_armL": [
+          [
+            284,
+            300
+          ],
+          [
+            222,
+            284
+          ]
+        ],
+        "thighL thighL": [
+          [
+            20,
+            173
+          ],
+          [
+            20,
+            172
+          ]
+        ]
+      },
+      "shoeOrHairWithBody": {
+        "spine006": 251,
+        "shinR": 61,
+        "footR": 163,
+        "heel02R": 16,
+        "toeR": 42,
+        "footL": 167,
+        "shinL": 62,
+        "heel02L": 16,
+        "toeL": 43
+      }
+    },
+    "crossShoePairs": []
+  },
+  "views": {
+    "cameras": "views/cameras.json",
+    "ansichten": "Vorne und hinten relativ zur Brust, beide Profile, von oben und ohne Bühne von unten. Unten Startansicht und zwei schräge Perspektiven. Beinlinien versetzt und Arm frei.",
+    "haltepunkte": "Oben Hand seitlich, von vorne und axial. Mitte beide Innenseiten und Verlauf der Stange. Unten linker Ellenbogen, freie Hand und getrennte Heels."
+  },
+  "scope": "Statischer Sitz mit Heels und Zweiteiler, linkes Bein höher. Beide inneren Oberschenkel tragen, linker Griff stabilisiert, rechter Arm frei. Keine Kraft- oder Gleichgewichtssimulation.",
+  "limitations": "An Ellenbogen, Oberarm, Nacken und Hüftbeuge bleiben lokale Modellfalten. Konstruktive Überlagerungen von Haut, Kleidung und Schuhteilen. Keine Schnitte getrennter Gliedmaßen gefunden. Keine vollständige Volumenprüfung geschlossener oder koplanarer Flächen. Der alternative Bodysuit wird separat auf Bindung und Stangenabstand geprüft.",
+  "exported": {
+    "meshPoints": 3852,
+    "maxDeltaMm": 0,
+    "poseName": "Pole Sit",
+    "unchangedOthers": [
+      "Back Hook Spin",
+      "Hello Boys (Wrist Sit)",
+      "Bird of Paradise",
+      "Forearm Stand"
+    ]
+  }
+}

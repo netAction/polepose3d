@@ -1,0 +1,964 @@
+{
+  "candidateSha256": "02b25adb75612a1bf30ff9fffd84059159db27e79ad4ce9d5ae6a4ed3207bcec",
+  "units": "m, Winkel in Grad, soweit nicht anders benannt",
+  "depthCheckPassed": true,
+  "contacts": [
+    {
+      "id": "L-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "clamp",
+      "targetMm": [
+        4,
+        8
+      ],
+      "maxMm": 12,
+      "minGapMm": -5.499931536200413,
+      "triangle": 100,
+      "targetErrorMm": 0,
+      "status": "ok"
+    },
+    {
+      "id": "R-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "clamp",
+      "targetMm": [
+        4,
+        8
+      ],
+      "maxMm": 12,
+      "minGapMm": -5.500115927393634,
+      "triangle": 1579,
+      "targetErrorMm": 0,
+      "status": "ok"
+    }
+  ],
+  "violations": [],
+  "samples": {
+    "L-thigh": {
+      "count": 240,
+      "near": {
+        "triangle": 100,
+        "world": [
+          0.009970177531368158,
+          1.0886601870763368,
+          -0.013147177168967548
+        ],
+        "gapMm": -5.4999179541670165,
+        "azimuthDeg": 2.751810743481793,
+        "normalDotInward": 0.913388208242121
+      },
+      "points": [
+        {
+          "triangle": 99,
+          "world": [
+            0.00011914641082282681,
+            1.0764324394126,
+            -0.023995760989432496
+          ],
+          "gapMm": 1.9960567870886334,
+          "azimuthDeg": -34.13860485833305,
+          "normalDotInward": 0.8001040887184542
+        },
+        {
+          "triangle": 99,
+          "world": [
+            0.0018211362992466076,
+            1.0750682821887225,
+            -0.023727870852151174
+          ],
+          "gapMm": 1.7976551911485368,
+          "azimuthDeg": -30.034193572382673,
+          "normalDotInward": 0.8298656980319525
+        },
+        {
+          "triangle": 99,
+          "world": [
+            0.0035231261876703876,
+            1.0737041249648451,
+            -0.02345998071486985
+          ],
+          "gapMm": 1.7230502523666626,
+          "azimuthDeg": -25.88246606269255,
+          "normalDotInward": 0.8556392246801217
+        },
+        {
+          "triangle": 99,
+          "world": [
+            0.0052251160760941676,
+            1.0723399677409675,
+            -0.023192090577588524
+          ],
+          "gapMm": 1.7734074833148026,
+          "azimuthDeg": -21.726496556499423,
+          "normalDotInward": 0.8769414703328031
+        },
+        {
+          "triangle": 99,
+          "world": [
+            0.0069271059645179475,
+            1.0709758105170901,
+            -0.022924200440307203
+          ],
+          "gapMm": 1.9479385933537339,
+          "azimuthDeg": -17.609622212878765,
+          "normalDotInward": 0.8934965912863057
+        },
+        {
+          "triangle": 100,
+          "world": [
+            -0.0038292275785203746,
+            1.0818330253719113,
+            -0.023584111342066238
+          ],
+          "gapMm": 1.8929548537446155,
+          "azimuthDeg": -43.645428257278695,
+          "normalDotInward": 0.7388586535244959
+        }
+      ]
+    },
+    "R-thigh": {
+      "count": 554,
+      "near": {
+        "triangle": 1582,
+        "world": [
+          -0.011984761447344026,
+          0.9365426267699203,
+          0.011342579968222237
+        ],
+        "gapMm": -5.498829517720263,
+        "azimuthDeg": 192.15381097573493,
+        "normalDotInward": 0.9960492625796561
+      },
+      "points": [
+        {
+          "triangle": 1570,
+          "world": [
+            -0.011549738132403897,
+            0.9365823377895534,
+            0.011813883843683759
+          ],
+          "gapMm": -5.478368652001801,
+          "azimuthDeg": 189.92915597755834,
+          "normalDotInward": 0.9945807067930699
+        },
+        {
+          "triangle": 1570,
+          "world": [
+            -0.010534812567845366,
+            0.9351873465249874,
+            0.012855922425080747
+          ],
+          "gapMm": -5.379018764244792,
+          "azimuthDeg": 184.90988270558788,
+          "normalDotInward": 0.9958633578573465
+        },
+        {
+          "triangle": 1570,
+          "world": [
+            -0.009519887003286832,
+            0.9337923552604214,
+            0.013897961006477735
+          ],
+          "gapMm": -5.1541824569739205,
+          "azimuthDeg": 179.98744261448147,
+          "normalDotInward": 0.9897030252522107
+        },
+        {
+          "triangle": 1570,
+          "world": [
+            -0.008504961438728299,
+            0.9323973639958554,
+            0.014939999587874724
+          ],
+          "gapMm": -4.808782568999012,
+          "azimuthDeg": 175.22866386768777,
+          "normalDotInward": 0.9768061542723704
+        },
+        {
+          "triangle": 1570,
+          "world": [
+            -0.007490035874169767,
+            0.9310023727312895,
+            0.01598203816927171
+          ],
+          "gapMm": -4.349895710211566,
+          "azimuthDeg": 170.68720121092215,
+          "normalDotInward": 0.9582162863863443
+        },
+        {
+          "triangle": 1570,
+          "world": [
+            -0.006475110309611234,
+            0.9296073814667235,
+            0.0170240767506687
+          ],
+          "gapMm": -3.7860975424185326,
+          "azimuthDeg": 166.4012262698077,
+          "normalDotInward": 0.9351509281120305
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "y": 0.98,
+      "hits": [
+        {
+          "triangle": 103,
+          "offset": 0.11529847306561403
+        },
+        {
+          "triangle": 1578,
+          "offset": -0.052075667629749745
+        },
+        {
+          "triangle": 2959,
+          "offset": 0.1256618488787603
+        }
+      ]
+    },
+    {
+      "y": 0.99,
+      "hits": [
+        {
+          "triangle": 104,
+          "offset": 0.08797648196872321
+        },
+        {
+          "triangle": 1578,
+          "offset": -0.060221719452555555
+        }
+      ]
+    },
+    {
+      "y": 1,
+      "hits": [
+        {
+          "triangle": 104,
+          "offset": 0.06668756787215047
+        },
+        {
+          "triangle": 1578,
+          "offset": -0.06836777127536131
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "RIG: editor / viewer mm",
+      "value": 1.1644117316690923e-12,
+      "range": [
+        0,
+        1
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "FREI: Deck in m",
+      "value": 0.14946390112370664,
+      "range": [
+        0.005,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "FREI: Bottom",
+      "value": 0.0549135286220405,
+      "range": [
+        0.005,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "FREI: Cylinder015",
+      "value": 0.3679566563303189,
+      "range": [
+        0.005,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "FREI: Cylinder015_1",
+      "value": 0.4017357816693423,
+      "range": [
+        0.005,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "FREI: Hair",
+      "value": 0.03561557393194096,
+      "range": [
+        0.005,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "FREI: Shoes",
+      "value": 0.05040020369906651,
+      "range": [
+        0.005,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RIG: verletzte Achsen",
+      "value": 0,
+      "range": [
+        0,
+        0
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RIG: armL mm",
+      "value": 0.000005694705207393014,
+      "range": [
+        0,
+        0.01
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "LINIE: armL Grad",
+      "value": 11.466103119757133,
+      "range": [
+        5,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RIG: armL Zielabweichung",
+      "value": 0.04604650134613397,
+      "range": [
+        0,
+        0.1
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RIG: armR mm",
+      "value": 0.000005665696634071793,
+      "range": [
+        0,
+        0.01
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "LINIE: armR Grad",
+      "value": 13.181393851857658,
+      "range": [
+        4,
+        26
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RIG: armR Zielabweichung",
+      "value": 0.038018187237357726,
+      "range": [
+        0,
+        0.1
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RIG: legL mm",
+      "value": 0.000004345017123874584,
+      "range": [
+        0,
+        0.01
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "LINIE: legL Grad",
+      "value": 10.387395120167799,
+      "range": [
+        10.38,
+        13.4
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RIG: legL Zielabweichung",
+      "value": 0.08956550965409062,
+      "range": [
+        0,
+        0.1
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RIG: legR mm",
+      "value": 0.00035699119782517386,
+      "range": [
+        0,
+        0.01
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "LINIE: legR Grad",
+      "value": 111.83938394019714,
+      "range": [
+        100,
+        125
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RIG: legR Zielabweichung",
+      "value": 0.035454020075873935,
+      "range": [
+        0,
+        0.1
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "SITZ",
+      "value": 0.12738284013225842,
+      "range": [
+        0.045,
+        0.14
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "FLÜGEL",
+      "value": 1.3097535859652358,
+      "range": [
+        1.23,
+        1.64
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "LINIE",
+      "value": 0.357755683058387,
+      "range": [
+        0.24,
+        0.46
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RÜCKEN: shoulderDepth",
+      "value": 0.19756068404780977,
+      "range": [
+        0.16,
+        0.245
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RÜCKEN: headDepth",
+      "value": 0.2790456284659709,
+      "range": [
+        0.18,
+        0.38
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RÜCKEN: lateral",
+      "value": 0.12062106983117604,
+      "range": [
+        0.05,
+        0.155
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RÜCKEN: backGap",
+      "value": 0.017365461036809048,
+      "range": [
+        0.005,
+        0.03
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "RÜCKEN: topGap",
+      "value": 0.0017852166357891115,
+      "range": [
+        0,
+        0.005
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "L-thigh Stichproben",
+      "value": 240,
+      "range": [
+        3,
+        100000
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "L-thigh Y",
+      "value": 1.0886601870763368,
+      "range": [
+        1.01,
+        1.15
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "L-thigh Azimut",
+      "value": 2.751810743481793,
+      "range": [
+        -60,
+        60
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "R-thigh Stichproben",
+      "value": 554,
+      "range": [
+        3,
+        100000
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "R-thigh Y",
+      "value": 0.9365426267699203,
+      "range": [
+        0.83,
+        1
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "R-thigh Azimut",
+      "value": 192.15381097573493,
+      "range": [
+        120,
+        240
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "Zwischen 0.98",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "Zwischen 0.99",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "Zwischen 1",
+      "value": 1,
+      "range": [
+        1,
+        1
+      ],
+      "status": "pass"
+    }
+  ],
+  "method": "Dreiecksabstand zur Pole, zusätzlich baryzentrisches Raster mit 128 Schritten je Kante, Mindestabstand 2 mm, nach innen gerichtete Oberflächennormalen. Querschnitt vor Ansichtsrotation. Brustkorbtiefe im horizontalen Schulterrahmen.",
+  "collisions": {
+    "method": "AABB-Sweep und gerichtete Kanten gegen Dreiecke beidseitig, gemeinsame Eckpunkte ausgenommen.",
+    "reset": {
+      "Body/Top": 334,
+      "Body/Bottom": 312,
+      "Body/Hair": 252,
+      "Shoes/Shoes": 14,
+      "Body/Shoes": 568,
+      "Body/Cylinder015": 108,
+      "Body/Body": 49,
+      "Body/Cylinder015_1": 98,
+      "Hair/Hair": 8
+    },
+    "current": {
+      "Body/Bottom": 411,
+      "Body/Top": 349,
+      "Body/Body": 76,
+      "Body/Hair": 250,
+      "Body/Cylinder015": 108,
+      "Body/Cylinder015_1": 98,
+      "Body/Shoes": 570,
+      "Shoes/Shoes": 14,
+      "Hair/Hair": 8
+    },
+    "newPairsByBone": {
+      "Body.pelvisR Bottom.pelvisR": 61,
+      "Body.spine001 Bottom.pelvisR": 3,
+      "Body.pelvisR Bottom.spine001": 2,
+      "Body.spine001 Bottom.spine001": 22,
+      "Body.thighR Bottom.pelvisR": 61,
+      "Body.breastR Top.breastR": 12,
+      "Body.pelvisR Bottom.spine": 2,
+      "Body.upper_armR Top.shoulderR": 1,
+      "Body.spine001 Bottom.spine": 5,
+      "Body.spine Bottom.spine": 11,
+      "Body.pelvisL Bottom.spine": 2,
+      "Body.spine001 Bottom.pelvisL": 1,
+      "Body.pelvisL Bottom.spine001": 4,
+      "Body.pelvisL Bottom.pelvisL": 59,
+      "Body.spine Bottom.pelvisR": 1,
+      "Body.breastR Top.spine002": 1,
+      "Body.spine002 Top.spine002": 2,
+      "Body.shoulderR Top.shoulderR": 3,
+      "Body.breastR Top.shoulderR": 1,
+      "Body.pelvisR Bottom.pelvisL": 3,
+      "Body.breastL Top.breastR": 2,
+      "Body.spine003 Top.spine003": 2,
+      "Body.spine002 Top.breastL": 8,
+      "Body.pelvisR Body.pelvisR": 3,
+      "Body.pelvisR Body.thighR": 8,
+      "Body.thighR Body.thighR": 3,
+      "Body.spine002 Top.breastR": 2,
+      "Body.breastL Body.pelvisL": 2,
+      "Body.breastL Top.breastL": 23,
+      "Body.thighL Bottom.pelvisL": 58,
+      "Body.pelvisL Body.pelvisL": 1,
+      "Body.spine004 Body.spine006": 8,
+      "Body.spine004 Top.spine004": 1,
+      "Body.spine006 Body.spine006": 8,
+      "Body.pelvisL Body.thighL": 1,
+      "Body.shoulderL Top.shoulderL": 2,
+      "Body.spine006 Cylinder015_1.spine006": 44,
+      "Body.shinR Body.thighR": 13,
+      "Body.upper_armL Top.shoulderL": 1,
+      "Body.footR Shoes.footR": 9,
+      "Body.footR Shoes.shinR": 1,
+      "Body.shinR Shoes.shinR": 3,
+      "Body.heel02R Shoes.shinR": 1,
+      "Body.heel02R Shoes.footR": 1,
+      "Body.footL Shoes.footL": 8,
+      "Body.heel02L Shoes.footL": 1,
+      "Body.heel02L Shoes.shinL": 1,
+      "Body.shinL Shoes.shinL": 3,
+      "Body.footL Shoes.shinL": 1
+    },
+    "folds": {
+      "Body.pelvisR Body.pelvisR": [
+        [
+          1753,
+          1499
+        ],
+        [
+          1972,
+          1499
+        ],
+        [
+          1752,
+          1499
+        ]
+      ],
+      "Body.pelvisR Body.thighR": [
+        [
+          1753,
+          1652
+        ],
+        [
+          1972,
+          1652
+        ],
+        [
+          1973,
+          1499
+        ],
+        [
+          1752,
+          1650
+        ],
+        [
+          1752,
+          1651
+        ],
+        [
+          1752,
+          1652
+        ],
+        [
+          1650,
+          1500
+        ],
+        [
+          1500,
+          1652
+        ]
+      ],
+      "Body.thighR Body.thighR": [
+        [
+          1973,
+          1652
+        ],
+        [
+          1645,
+          1650
+        ],
+        [
+          1645,
+          1652
+        ]
+      ],
+      "Body.breastL Body.pelvisL": [
+        [
+          48,
+          32
+        ],
+        [
+          32,
+          31
+        ]
+      ],
+      "Body.pelvisL Body.pelvisL": [
+        [
+          27,
+          20
+        ]
+      ],
+      "Body.spine004 Body.spine006": [
+        [
+          1887,
+          2270
+        ],
+        [
+          1887,
+          2275
+        ],
+        [
+          1883,
+          1035
+        ],
+        [
+          403,
+          788
+        ],
+        [
+          787,
+          421
+        ],
+        [
+          421,
+          790
+        ],
+        [
+          421,
+          791
+        ],
+        [
+          792,
+          407
+        ]
+      ],
+      "Body.spine006 Body.spine006": [
+        [
+          1900,
+          2266
+        ],
+        [
+          2509,
+          1884
+        ],
+        [
+          2510,
+          1884
+        ],
+        [
+          405,
+          795
+        ],
+        [
+          406,
+          1030
+        ],
+        [
+          1884,
+          1031
+        ],
+        [
+          1884,
+          1030
+        ],
+        [
+          791,
+          410
+        ]
+      ],
+      "Body.pelvisL Body.thighL": [
+        [
+          173,
+          20
+        ]
+      ],
+      "Body.shinR Body.thighR": [
+        [
+          1549,
+          1625
+        ],
+        [
+          1549,
+          1736
+        ],
+        [
+          1549,
+          1626
+        ],
+        [
+          1563,
+          1736
+        ],
+        [
+          1552,
+          1624
+        ],
+        [
+          1562,
+          1735
+        ],
+        [
+          1562,
+          1736
+        ],
+        [
+          1562,
+          1624
+        ],
+        [
+          1551,
+          1624
+        ],
+        [
+          1626,
+          1877
+        ],
+        [
+          1624,
+          1875
+        ],
+        [
+          1595,
+          1877
+        ],
+        [
+          1597,
+          1875
+        ]
+      ]
+    },
+    "controls": [
+      {
+        "pattern": "/^shinR/",
+        "hits": {
+          "Body.shinR Body.thighR": 13,
+          "Body.spine Bottom.spine": 2,
+          "Body.spine002 Top.spine002": 1,
+          "Body.spine001 Bottom.spine001": 1,
+          "Body.spine004 Body.spine006": 1,
+          "Body.spine004 Top.spine004": 1,
+          "Body.spine003 Top.spine003": 1
+        }
+      },
+      {
+        "pattern": "/^spine00[36]/",
+        "hits": {
+          "Body.pelvisR Bottom.pelvisR": 2,
+          "Body.breastR Top.breastR": 8,
+          "Body.spine Bottom.spine": 1,
+          "Body.spine Bottom.pelvisR": 1,
+          "Body.breastR Top.spine002": 1,
+          "Body.spine001 Bottom.spine001": 1,
+          "Body.spine002 Top.spine002": 3,
+          "Body.pelvisL Bottom.pelvisL": 5,
+          "Body.shoulderR Top.shoulderR": 1,
+          "Body.breastL Top.breastR": 2,
+          "Body.spine002 Top.breastL": 2,
+          "Body.spine003 Top.spine003": 3,
+          "Body.breastL Top.breastL": 4,
+          "Body.pelvisR Bottom.pelvisL": 1,
+          "Body.spine004 Body.spine006": 8,
+          "Body.spine006 Body.spine006": 8,
+          "Body.spine006 Cylinder015_1.spine006": 44,
+          "Body.shoulderL Top.shoulderL": 2
+        }
+      },
+      {
+        "pattern": "/^(thigh|shin)/",
+        "hits": {
+          "Body.pelvisR Bottom.pelvisR": 59,
+          "Body.pelvisR Bottom.spine001": 2,
+          "Body.spine001 Bottom.spine001": 22,
+          "Body.thighR Bottom.pelvisR": 61,
+          "Body.spine001 Bottom.pelvisR": 1,
+          "Body.pelvisR Bottom.spine": 2,
+          "Body.spine001 Bottom.spine": 5,
+          "Body.spine Bottom.spine": 11,
+          "Body.pelvisL Bottom.spine": 2,
+          "Body.spine001 Bottom.pelvisL": 1,
+          "Body.pelvisL Bottom.spine001": 4,
+          "Body.pelvisL Bottom.pelvisL": 56,
+          "Body.spine Bottom.pelvisR": 1,
+          "Body.spine002 Top.spine002": 1,
+          "Body.pelvisR Bottom.pelvisL": 3,
+          "Body.pelvisR Body.pelvisR": 3,
+          "Body.pelvisR Body.thighR": 8,
+          "Body.thighR Body.thighR": 3,
+          "Body.spine004 Body.spine006": 1,
+          "Body.thighL Bottom.pelvisL": 56,
+          "Body.pelvisL Body.pelvisL": 1,
+          "Body.spine002 Top.breastR": 3,
+          "Body.breastR Top.spine002": 1,
+          "Body.spine004 Top.spine004": 1,
+          "Body.breastR Top.breastR": 2,
+          "Body.pelvisL Body.thighL": 1,
+          "Body.breastL Top.breastL": 3,
+          "Body.spine002 Top.breastL": 2,
+          "Body.spine003 Top.spine003": 1,
+          "Body.shinR Body.thighR": 13
+        }
+      }
+    ],
+    "review": "Keine Schnittpaare zwischen getrennten Extremitäten oder mit dem Kopf. Falten an der rechten Kniekehle, an Hüfte und Hals. Die Dreiecke 31 und 48 falten sich gegen 32 an der seitlichen Taille. Im Ausgangsmodell sind Augen und Haare am Kopf, Kleidung am Körper und Schuhe am eigenen Fuß überlappend modelliert."
+  },
+  "views": {
+    "file": "views/cameras.json",
+    "status": "pass",
+    "scope": "Sechs orthografische Ganzkörperansichten im Zweiteiler mit Heels, dazu drei Detailrichtungen pro Kontaktgruppe. Die letzte Spalte beschränkt die Höhe auf den Kontaktbereich.",
+    "review": "Die Pole läuft hinter dem linken Rückenband, im Profil hinter Kopf und Schulter. Becken und Taille führen seitlich um die Stange. Beide Beine klemmen am inneren Oberschenkel. Hände, Ellenbogen und Schuhe frei."
+  },
+  "limitations": "Lokale Modellfalten und Übergänge der Kleidung können sichtbar bleiben. Diskrete Kontaktstichproben und Kantenprüfung, kein lückenloser Nachweis für koplanare oder vollständig eingeschlossene Geometrie. Keine Kräfte- oder Reibungssimulation.",
+  "footwear": {
+    "shaft": "Overknees",
+    "minGapMm": 59.69
+  },
+  "outfitGapsMm": {
+    "LongSleeve": 15.704,
+    "MetallicWine": 15.704,
+    "Top": 1.785
+  },
+  "exported": {
+    "title": "Peter Pan",
+    "mode": "viewer",
+    "source": "candidate.json",
+    "precision": "Float64"
+  }
+}

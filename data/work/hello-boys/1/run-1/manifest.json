@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "hello-boys",
+  "revision": 1,
+  "run": "run-1",
+  "status": "approved",
+  "scope": "Statische GLB-Ansicht mit den dokumentierten Modellfalten und der kalibrierten Griffvorlage. Sämtliche Pflichtziele erfüllt.",
+  "solver": "Lokale gedämpfte nichtlineare Ausgleichsrechnung mit Achsgrenzen, Version 1. Deterministische Verfeinerung. Eingabe zur Wiedergabe in ik.json.",
+  "units": "Welt XYZ in m, Winkel rad. Mm und Deg bezeichnen mm und Grad. Reihenfolge bei paarigen Messungen L, R.",
+  "descriptionHash": "Abschnitt einschließlich Überschrift und genau einem abschließenden LF",
+  "sha256": {
+    "description": "aec6196756768c33dc956cea328d0cc64aecf66faf806ecff72645d810bcf3a9",
+    "rig": "5cd5b9c1143c457c016988a4312b4f8cad0f0213103a25cdfef3a064feed4e6c",
+    "profiles": "710ab1a334aa7e61dc67412ec057c62f074d15ec8ff6744275aaa2e16d3c859d",
+    "targets": "ed42c391193af558abf9a19ef98eba8a60a71657ff5bcfff93a505a961cc9177",
+    "ik": "afa0f1126956ed3fe9853906450c18930ad13b34bbfc6ed3aa135e53c7dcf3be",
+    "candidate": "95e9701bd4006ebc96d1a63dabc4f00d56ed835c9f3a7122f79d1da58535c860",
+    "checks": "c57dba33b18e51ab9e98074ec146041da45c5fc9828aa2f73a309eb2560b9da9",
+    "baseball-L": "2eea022a2bbdc89841e9753bb1e0eb1c5c1a821684339ebc52b530dbcb4c9630",
+    "baseball-R": "e92f0b32107a761404342082145490611522eff455e3043c5deea74907d7efa5"
+  }
+}

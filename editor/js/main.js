@@ -1,8 +1,9 @@
 import * as THREE from 'three';
+import { setupWardrobe } from '../../assets/models/outfits/wardrobe.js?v=3';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { boneConfig } from '../bone_config.js';
 import { handPoses } from '../hand_poses.js';
-import { createViewport } from './viewport.js';
+import { createViewport } from './viewport.js?v=stage2';
 import { PoseEngine } from './state.js';
 import { GizmoManager } from './gizmos.js';
 
@@ -10,6 +11,7 @@ const { scene, camera, renderer, orbitControls, characterGroup, rotationGroup, d
 const engine = new PoseEngine();
 const gizmos = new GizmoManager(camera, renderer.domElement, orbitControls, scene, engine);
 
+const outfit = document.querySelector('#outfit');
 let leftStub, rightStub;
 let heelsMeshes = [];
 let currentMode = 'body';
@@ -43,6 +45,7 @@ new GLTFLoader().load('../assets/models/Female_Character.glb', (gltf) => {
         }
     });
 
+    setupWardrobe(modelScene, outfit);
     gizmos.createBoneGizmos();
     gizmos.syncMode(currentMode, engine.heelsActive, characterGroup, rotationGroup);
 });
@@ -100,7 +103,7 @@ document.getElementById('btn-hr-entspannt').onclick = () => applyHandPose('Entsp
 
 document.getElementById('btn-export').onclick = () => {
     const poseExport = {
-        meta: { heelsActive: engine.heelsActive, exportTime: new Date().toISOString() },
+        meta: { heelsActive: engine.heelsActive, outfit: outfit.value, exportTime: new Date().toISOString() },
         globalPosition: { x: parseFloat(characterGroup.position.x.toFixed(3)), y: parseFloat(characterGroup.position.y.toFixed(3)), z: parseFloat(characterGroup.position.z.toFixed(3)) },
         globalRotation: { x: parseFloat(rotationGroup.rotation.x.toFixed(3)), y: parseFloat(rotationGroup.rotation.y.toFixed(3)), z: parseFloat(rotationGroup.rotation.z.toFixed(3)) },
         bones: {}

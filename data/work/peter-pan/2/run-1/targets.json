@@ -1,0 +1,236 @@
+{
+  "frame": "Welt nach Abzug von yawRad um Y. Meter, Radiant. Y ist die Höhe. Positionen in den Ketten mit komponentenweiser Toleranz 0,10 m. Winkel in Grad bei Suffix Deg.",
+  "yawRad": 0.97,
+  "source": "pose-descriptions.md, Peter Pan, Revision 2",
+  "variables": [
+    "globalPosition",
+    "globalRotation",
+    "spine003",
+    "spine006",
+    "upper_arm",
+    "forearm.x",
+    "hand",
+    "thigh",
+    "shin.x"
+  ],
+  "chains": [
+    [
+      "upper_armL",
+      "forearmL",
+      "handL",
+      [
+        0.163,
+        1.501,
+        0.3
+      ],
+      [
+        0.417,
+        1.609,
+        0.502
+      ],
+      "seitlich nach links oben"
+    ],
+    [
+      "upper_armR",
+      "forearmR",
+      "handR",
+      [
+        -0.65,
+        1.32,
+        -0.21
+      ],
+      [
+        -0.929,
+        1.19,
+        -0.306
+      ],
+      "seitlich nach rechts unten"
+    ],
+    [
+      "thighL",
+      "shinL",
+      "footL",
+      [
+        0.11,
+        1.09,
+        0.41
+      ],
+      [
+        0.08,
+        1.14,
+        0.84
+      ],
+      "vorwärts und leicht aufwärts"
+    ],
+    [
+      "thighR",
+      "shinR",
+      "footR",
+      [
+        -0.108,
+        0.88,
+        0.36
+      ],
+      [
+        0.045,
+        0.54,
+        0.16
+      ],
+      "Knie vor, Fuß tief zurück"
+    ]
+  ],
+  "positionTolerance": 0.1,
+  "priorities": {
+    "P0": [
+      "RIG",
+      "FREI"
+    ],
+    "P1": [
+      "SITZ",
+      "LINIE",
+      "FLÜGEL",
+      "RÜCKEN"
+    ]
+  },
+  "bounds": {
+    "lengthErrorMm": 0.01,
+    "freeMm": 5,
+    "contactGapMm": 2,
+    "samples": 3,
+    "spacingMm": 2,
+    "kneeLDeg": [
+      10.38,
+      13.4
+    ],
+    "kneeRDeg": [
+      100,
+      125
+    ],
+    "elbowLDeg": [
+      5,
+      24
+    ],
+    "elbowRDeg": [
+      4,
+      26
+    ],
+    "hipRise": [
+      0.045,
+      0.14
+    ],
+    "wingSpanX": [
+      1.23,
+      1.64
+    ],
+    "footDropR": [
+      0.24,
+      0.46
+    ],
+    "back": {
+      "shoulderDepth": [
+        0.16,
+        0.245
+      ],
+      "headDepth": [
+        0.18,
+        0.38
+      ],
+      "lateral": [
+        0.05,
+        0.155
+      ],
+      "backGap": [
+        0.005,
+        0.03
+      ],
+      "topGap": [
+        0,
+        0.005
+      ]
+    }
+  },
+  "opposed": {
+    "pair": [
+      "L-thigh",
+      "R-thigh"
+    ],
+    "axis": [
+      1,
+      0,
+      0
+    ],
+    "heights": [
+      0.98,
+      0.99,
+      1
+    ]
+  },
+  "poleContacts": [
+    {
+      "id": "L-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "clamp",
+      "triangles": [
+        99,
+        100,
+        124
+      ]
+    },
+    {
+      "id": "R-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "clamp",
+      "triangles": [
+        1570,
+        1571,
+        1575,
+        1578,
+        1579,
+        1582,
+        1588
+      ]
+    }
+  ],
+  "contactWindows": {
+    "L-thigh": [
+      1.01,
+      1.15
+    ],
+    "R-thigh": [
+      0.83,
+      1
+    ]
+  },
+  "azimuthDeg": {
+    "L-thigh": [
+      -60,
+      60
+    ],
+    "R-thigh": [
+      120,
+      240
+    ]
+  },
+  "grip": null,
+  "footwear": "Beide Heels und Schäfte frei.",
+  "conflicts": [],
+  "back": {
+    "frame": "Horizontale Achse von der rechten zur linken Schulter × Welt-Oben. Positive Tiefe vor der Pole. Lateral positiv zur linken Schulter.",
+    "bodyTriangles": [
+      0,
+      1,
+      42,
+      43,
+      1289
+    ],
+    "topTriangles": [
+      3,
+      12,
+      168,
+      169
+    ],
+    "role": "Hinteres Band nahe der Pole, kein tragender Kontakt."
+  }
+}

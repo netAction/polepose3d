@@ -1,0 +1,700 @@
+{
+  "requirements": [
+    {
+      "id": "RIG",
+      "priority": "P0",
+      "condition": "Editorgrenzen und Korrekturen, Segmentfehler ≤0,01 mm, Exportversatz ≤1 mm, Heels aktiv. Schultertwist im Modell <125°, Oberschenkel <25°."
+    },
+    {
+      "id": "FREI",
+      "priority": "P0",
+      "condition": "Keine Durchdringung von Deck, Ring oder fremden Gliedmaßen. Kopf und Haar mindestens 10 mm über Deck, freie Teile ≥5 mm vor dem Mantel."
+    },
+    {
+      "id": "BOGEN",
+      "priority": "P1",
+      "condition": "Becken mindestens 0,38 m höher und 0,10 m weiter vorn als Schultermitte, Knie wieder mindestens 0,16 m zurück. Verteilte Rumpfstreckung 22–45 Grad gegenüber Reset, Kopf unter Schultern."
+    },
+    {
+      "id": "LINIE",
+      "priority": "P1",
+      "condition": "Kniebeugung ≤16°, Knöchel über Knien und hinter Z=0, Höhendifferenz der Schuhe ≤30 mm. Beinachsen gleichgerichtet."
+    },
+    {
+      "id": "STUETZE-L",
+      "priority": "P1",
+      "condition": "Oberarm ≤18° zur Vertikalen, Ellenbogen 75–110° gebeugt. Proximaler und distaler Unterarm auf dem Deck, je 0 bis 2 mm Spalt, Stützlänge ≥200 mm."
+    },
+    {
+      "id": "HAND-L",
+      "priority": "P1",
+      "condition": "Ballen und Finger je 0 bis 2 mm zum Deck, Handfläche abwärts, Daumen einwärts. Kein Griff."
+    },
+    {
+      "id": "WADE-L",
+      "priority": "P1",
+      "condition": "Wadeninnenseite am Mantel. Messfenster gemäß poleContacts, Gegenkontakt WADE-R, Höhendifferenz ≤35 mm."
+    },
+    {
+      "id": "STUETZE-R",
+      "priority": "P1",
+      "condition": "Oberarm ≤18° zur Vertikalen, Ellenbogen 75–110° gebeugt. Proximaler und distaler Unterarm auf dem Deck, je 0 bis 2 mm Spalt, Stützlänge ≥200 mm."
+    },
+    {
+      "id": "HAND-R",
+      "priority": "P1",
+      "condition": "Ballen und Finger je 0 bis 2 mm zum Deck, Handfläche abwärts, Daumen einwärts. Kein Griff."
+    },
+    {
+      "id": "WADE-R",
+      "priority": "P1",
+      "condition": "Wadeninnenseite am Mantel. Messfenster gemäß poleContacts, Gegenkontakt WADE-L, Höhendifferenz ≤35 mm."
+    },
+    {
+      "id": "RUHE",
+      "priority": "P2",
+      "condition": "Möglichst gleiche Höhe beider Schultern, Ellenbogen und Knöchel (≤10 mm Differenz), symmetrisches Profil."
+    }
+  ],
+  "bounds": {
+    "spine006": [
+      [
+        -0.04,
+        0.04
+      ],
+      [
+        0.32,
+        0.49
+      ],
+      [
+        0.26,
+        0.52
+      ]
+    ],
+    "upper_armL": [
+      [
+        -0.205,
+        -0.13
+      ],
+      [
+        0.48,
+        0.57
+      ],
+      [
+        0.36,
+        0.56
+      ]
+    ],
+    "forearmL": [
+      [
+        -0.24,
+        -0.135
+      ],
+      [
+        0.17,
+        0.23
+      ],
+      [
+        0.36,
+        0.58
+      ]
+    ],
+    "handL": [
+      [
+        -0.24,
+        -0.13
+      ],
+      [
+        0.155,
+        0.205
+      ],
+      [
+        0.055,
+        0.3
+      ]
+    ],
+    "thighL": [
+      [
+        -0.15,
+        -0.1
+      ],
+      [
+        0.9,
+        1.14
+      ],
+      [
+        0.48,
+        0.77
+      ]
+    ],
+    "shinL": [
+      [
+        -0.129,
+        -0.062
+      ],
+      [
+        1.28,
+        1.69
+      ],
+      [
+        0.09,
+        0.36
+      ]
+    ],
+    "footL": [
+      [
+        -0.126,
+        -0.043
+      ],
+      [
+        1.61,
+        2.1
+      ],
+      [
+        -0.24,
+        -0.018
+      ]
+    ],
+    "upper_armR": [
+      [
+        0.13,
+        0.205
+      ],
+      [
+        0.48,
+        0.57
+      ],
+      [
+        0.36,
+        0.56
+      ]
+    ],
+    "forearmR": [
+      [
+        0.135,
+        0.24
+      ],
+      [
+        0.17,
+        0.23
+      ],
+      [
+        0.36,
+        0.58
+      ]
+    ],
+    "handR": [
+      [
+        0.13,
+        0.24
+      ],
+      [
+        0.155,
+        0.205
+      ],
+      [
+        0.055,
+        0.3
+      ]
+    ],
+    "thighR": [
+      [
+        0.1,
+        0.15
+      ],
+      [
+        0.9,
+        1.14
+      ],
+      [
+        0.48,
+        0.77
+      ]
+    ],
+    "shinR": [
+      [
+        0.062,
+        0.129
+      ],
+      [
+        1.28,
+        1.69
+      ],
+      [
+        0.09,
+        0.36
+      ]
+    ],
+    "footR": [
+      [
+        0.043,
+        0.126
+      ],
+      [
+        1.61,
+        2.1
+      ],
+      [
+        -0.24,
+        -0.018
+      ]
+    ]
+  },
+  "hints": {
+    "armL": [
+      -0.19,
+      0.12,
+      0.59
+    ],
+    "legL": [
+      -0.1,
+      1.6,
+      0.53
+    ],
+    "armR": [
+      0.19,
+      0.12,
+      0.59
+    ],
+    "legR": [
+      0.1,
+      1.6,
+      0.53
+    ]
+  },
+  "frame": "Zielrahmen um Y um yawRad gegen die Welt gedreht. Von Weltkoordinaten zuerst yawRad um Y zurückdrehen. +Y oben, +Z von der Pole zur Bauchseite, links -X. Einheiten m. Bounds sind geschlossene Zielintervalle ohne Zusatzmarge. Azimute ebenfalls im Zielrahmen.",
+  "source": "Beschreibung Revision 1, gemessene Rig-Längen, Grenzen aus data/README.md. Fenster und Beugehinweise sind Entwurfsentscheidungen.",
+  "variables": "Globale Lage, Rumpf- und Kopfneigung, beide Schulter-, Ellenbogen-, Hand-, Finger-, Hüft-, Knie- und Fußstellungen. Schulterblatt und Wirbel folgen PoseEngine.",
+  "deck": {
+    "y": 0.15,
+    "apothem": 0.7335603488139617,
+    "ringRadius": 0.065,
+    "gapMm": [
+      0,
+      2
+    ],
+    "minSamples": 3,
+    "separationMm": 2,
+    "normal": "+Y",
+    "patches": {
+      "L": {
+        "prox": {
+          "vertices": [
+            177,
+            178,
+            180,
+            184,
+            185,
+            186,
+            187,
+            190
+          ],
+          "triangles": [
+            281,
+            282,
+            292,
+            303,
+            304,
+            1477,
+            1478
+          ]
+        },
+        "dist": {
+          "vertices": [
+            192,
+            197,
+            198,
+            199,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231
+          ],
+          "triangles": [
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            303,
+            304,
+            319,
+            1477,
+            1478
+          ]
+        },
+        "palm": {
+          "vertices": [
+            200,
+            201,
+            202,
+            206,
+            207,
+            208,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            907,
+            193,
+            194,
+            195,
+            196,
+            203,
+            204,
+            205,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            906
+          ],
+          "triangles": [
+            184,
+            185,
+            186,
+            219,
+            220,
+            316,
+            319,
+            320,
+            1444,
+            1449,
+            1450,
+            1455,
+            1456,
+            1459
+          ]
+        },
+        "finger": {
+          "vertices": [
+            871,
+            872,
+            873,
+            874,
+            875,
+            876,
+            877,
+            878,
+            879,
+            880,
+            881,
+            882,
+            883,
+            884,
+            885,
+            886,
+            887,
+            888,
+            889,
+            890,
+            891,
+            892,
+            893,
+            894,
+            895,
+            896,
+            897,
+            898,
+            899,
+            900,
+            901,
+            902,
+            903,
+            904,
+            905,
+            910
+          ],
+          "triangles": [
+            1399,
+            1417,
+            1418,
+            1423,
+            1424,
+            1425,
+            1426,
+            1427,
+            1428,
+            1440
+          ]
+        },
+        "thumb": {
+          "vertices": [
+            908,
+            909,
+            911,
+            912,
+            913,
+            914,
+            915,
+            916,
+            917,
+            918,
+            919,
+            920,
+            921,
+            922,
+            923,
+            924,
+            925,
+            926,
+            927,
+            928
+          ],
+          "triangles": [
+            1455,
+            1456,
+            1459,
+            1463,
+            1464,
+            1467,
+            1468,
+            1471,
+            1472,
+            1476
+          ]
+        }
+      },
+      "R": {
+        "prox": {
+          "vertices": [
+            1079,
+            1080,
+            1082,
+            1086,
+            1087,
+            1088,
+            1089,
+            1092
+          ],
+          "triangles": [
+            1760,
+            1761,
+            1770,
+            1782,
+            1783,
+            2956,
+            2957
+          ]
+        },
+        "dist": {
+          "vertices": [
+            1094,
+            1099,
+            1100,
+            1101,
+            1126,
+            1127,
+            1128,
+            1129,
+            1130,
+            1131,
+            1132,
+            1133
+          ],
+          "triangles": [
+            1660,
+            1661,
+            1662,
+            1663,
+            1664,
+            1665,
+            1782,
+            1783,
+            1799,
+            2956,
+            2957
+          ]
+        },
+        "palm": {
+          "vertices": [
+            1102,
+            1103,
+            1104,
+            1108,
+            1109,
+            1110,
+            1117,
+            1118,
+            1119,
+            1120,
+            1121,
+            1122,
+            1123,
+            1124,
+            1125,
+            1749,
+            1095,
+            1096,
+            1097,
+            1098,
+            1105,
+            1106,
+            1107,
+            1111,
+            1112,
+            1113,
+            1114,
+            1115,
+            1116,
+            1748
+          ],
+          "triangles": [
+            1662,
+            1664,
+            1665,
+            1698,
+            1699,
+            1795,
+            1798,
+            1799,
+            2922,
+            2928,
+            2929
+          ]
+        },
+        "finger": {
+          "vertices": [
+            1713,
+            1714,
+            1715,
+            1716,
+            1717,
+            1718,
+            1719,
+            1720,
+            1721,
+            1722,
+            1723,
+            1724,
+            1725,
+            1726,
+            1727,
+            1728,
+            1729,
+            1730,
+            1731,
+            1732,
+            1733,
+            1734,
+            1735,
+            1736,
+            1737,
+            1738,
+            1739,
+            1740,
+            1741,
+            1742,
+            1743,
+            1744,
+            1745,
+            1746,
+            1747,
+            1752
+          ],
+          "triangles": [
+            2879,
+            2896,
+            2897,
+            2902,
+            2903,
+            2904,
+            2905,
+            2906,
+            2907,
+            2918
+          ]
+        },
+        "thumb": {
+          "vertices": [
+            1750,
+            1751,
+            1753,
+            1754,
+            1755,
+            1756,
+            1757,
+            1758,
+            1759,
+            1760,
+            1761,
+            1762,
+            1763,
+            1764,
+            1765,
+            1766,
+            1767,
+            1768,
+            1769,
+            1770
+          ],
+          "triangles": [
+            2942,
+            2943,
+            2947,
+            2948,
+            2949,
+            2950,
+            2951,
+            2954,
+            2955
+          ]
+        }
+      }
+    }
+  },
+  "poleContacts": [
+    {
+      "id": "WADE-L",
+      "mesh": "Body",
+      "region": "calf",
+      "role": "guide",
+      "azimuthDeg": [
+        138,
+        222
+      ],
+      "y": [
+        1.42,
+        1.93
+      ],
+      "triangles": [
+        337,
+        338,
+        343
+      ]
+    },
+    {
+      "id": "WADE-R",
+      "mesh": "Body",
+      "region": "calf",
+      "role": "guide",
+      "azimuthDeg": [
+        -42,
+        42
+      ],
+      "y": [
+        1.42,
+        1.93
+      ],
+      "triangles": [
+        1816,
+        1817,
+        1823
+      ]
+    }
+  ],
+  "conflicts": "Keine Einzelsteuerung der vier langen Finger. Keine Verzahnung vorgesehen.",
+  "yawRad": 1.21
+}

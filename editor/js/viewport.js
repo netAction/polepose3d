@@ -1,3 +1,4 @@
+import { createStage, stageHeight } from '../../assets/stage.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
@@ -27,16 +28,7 @@ export function createViewport(canvas) {
     scene.add(camera);
 
     // Studio & Boden
-    const stageHeight = 0.15;
-    scene.add(new THREE.Mesh(
-        new THREE.CylinderGeometry(1.2, 1.3, stageHeight, 32),
-        new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8 })
-    )).position.y = stageHeight / 2;
-
-    const grid = new THREE.GridHelper(2.4, 24, 0x00ffcc, 0x333333);
-    grid.position.y = stageHeight + 0.001;
-    grid.material.opacity = 0.4; grid.material.transparent = true;
-    scene.add(grid);
+    scene.add(createStage({ grid: true }));
 
     const pole = new THREE.Mesh(
         new THREE.CylinderGeometry(0.022, 0.022, 4, 32),
@@ -47,7 +39,7 @@ export function createViewport(canvas) {
 
     // Gruppen
     const characterGroup = new THREE.Group();
-    characterGroup.position.set(0, 0.15, 0);
+    characterGroup.position.set(0, stageHeight, 0);
     scene.add(characterGroup);
 
     const rotationGroup = new THREE.Group();

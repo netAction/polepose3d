@@ -1,0 +1,238 @@
+{
+  "source": "pose-descriptions.md, Revision 3, Titelbild Chloé Uchida. Tiefen und Toleranzen am Modell festgelegt.",
+  "frame": "Welt, Kamera auf +Z. Positionen in m, Winkel in rad oder mit Suffix Deg in Grad.",
+  "yawRad": 0,
+  "variables": [
+    "globalPosition",
+    "globalRotation",
+    "spine003",
+    "spine006",
+    "upper_armL",
+    "forearmL",
+    "handL",
+    "upper_armR",
+    "forearmR",
+    "thighL",
+    "thighR",
+    "shinR"
+  ],
+  "positionTolerance": 0.09,
+  "chains": [
+    [
+      "upper_armL",
+      "forearmL",
+      "handL",
+      [
+        0,
+        1.958,
+        0.113
+      ],
+      [
+        -0.03,
+        2.24,
+        0.05
+      ]
+    ],
+    [
+      "upper_armR",
+      "forearmR",
+      "handR",
+      [
+        -0.5,
+        1.23,
+        0.04
+      ],
+      [
+        -0.77,
+        1.095,
+        0.055
+      ]
+    ],
+    [
+      "thighL",
+      "shinL",
+      "footL",
+      [
+        0.77,
+        0.96,
+        0.2
+      ],
+      [
+        1.18,
+        0.82,
+        0.22
+      ]
+    ],
+    [
+      "thighR",
+      "shinR",
+      "footR",
+      [
+        -0.185,
+        0.754,
+        -0.27
+      ],
+      [
+        0.227,
+        0.72,
+        -0.2
+      ]
+    ]
+  ],
+  "bounds": {
+    "elbowLDeg": [
+      3.9,
+      8
+    ],
+    "elbowRDeg": [
+      5,
+      20
+    ],
+    "kneeLDeg": [
+      10.38,
+      13.4
+    ],
+    "kneeRDeg": [
+      116,
+      132
+    ],
+    "shoulderDepth": [
+      0.16,
+      0.27
+    ],
+    "headDepth": [
+      0.2,
+      0.39
+    ],
+    "pelvisZ": [
+      0.07,
+      0.15
+    ],
+    "calfSlopeMax": 0.075
+  },
+  "goals": {
+    "P0": "Rig-Grenzen, freie Gliedmaßen und alle Stangentiefen prüfen. Keine Durchdringung der Pole außerhalb der Patches.",
+    "P1": {
+      "GRIFF": "Griff links über Kopf, Achsabstand maximal 1 mm an beiden Enden, Abweichung bis 3 Grad. Rechts frei.",
+      "RÜCKEN": "Brusttiefe im Schulterrahmen und Becken-Z, Taille und Rückenband bis 2 mm Spalt.",
+      "BEIN": "Kontakt rechts bis 2 mm. Hinter der Pole gefaltetes Bein. Höhendifferenz Knie und Knöchel bis 75 mm.",
+      "LINIE": "Kettenziele komponentenweise mit positionTolerance und Beugeintervallen in bounds."
+    },
+    "P2": "Kontaktbeginn an der Beininnenseite ohne zusätzlichen Druck nahe der geschützten Beckenzone."
+  },
+  "grip": {
+    "axisOrigin": [
+      -0.024641165981700512,
+      0.04976382937055525,
+      -0.030773504744752385
+    ],
+    "localDirection": [
+      0.8847023358300529,
+      0.16954736403249784,
+      -0.4342297414117094
+    ],
+    "worldDirection": [
+      0,
+      1,
+      0
+    ],
+    "halfLength": 0.05,
+    "source": "pole-sit/1/run-1/targets.json, Handform aus ik.json neu vermessen"
+  },
+  "poleContacts": [
+    {
+      "id": "L-palm",
+      "region": "palm",
+      "mesh": "Body",
+      "triangles": [
+        1443,
+        1444,
+        1449,
+        1450,
+        1392
+      ],
+      "role": "load"
+    },
+    {
+      "id": "L-fingers",
+      "region": "fingers",
+      "mesh": "Body",
+      "triangles": [
+        1417,
+        1418,
+        1423,
+        1424,
+        1425,
+        1426,
+        1427,
+        1440,
+        1439,
+        1411,
+        1412
+      ],
+      "role": "load"
+    },
+    {
+      "id": "L-thumb",
+      "region": "thumb",
+      "mesh": "Body",
+      "triangles": [
+        1453,
+        1454,
+        1455,
+        1457,
+        1458,
+        1463,
+        1464,
+        1469,
+        1470,
+        1473,
+        1474,
+        1475,
+        1476
+      ],
+      "role": "load"
+    },
+    {
+      "id": "R-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "load",
+      "triangles": [
+        1578,
+        1579,
+        1604,
+        1983,
+        1993
+      ]
+    },
+    {
+      "id": "waist",
+      "mesh": "Body",
+      "region": "abdomen",
+      "role": "guide",
+      "triangles": [
+        1509,
+        1510,
+        1511,
+        1512,
+        1513,
+        1525,
+        1526,
+        1528
+      ]
+    },
+    {
+      "id": "back-band",
+      "mesh": "Top",
+      "region": "rigid",
+      "role": "touch",
+      "triangles": [
+        95,
+        96,
+        98,
+        414
+      ]
+    }
+  ]
+}

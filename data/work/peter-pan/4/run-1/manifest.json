@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "peter-pan",
+  "revision": 4,
+  "run": "run-1",
+  "status": "approved",
+  "solver": "Begrenzte Levenberg-Marquardt-Schritte auf dem Editor-Rig, Bildziele mit Tiefenbedingungen, dann Annäherung an die Oberflächen.",
+  "randomSeed": null,
+  "units": "m, rad, Suffix Mm oder Deg für mm oder Grad",
+  "descriptionHash": "Abschnitt einschließlich Titel mit einem abschließenden LF",
+  "sha256": {
+    "description": "821b31f6b3c94d704f1860edcbe08900b8a0f52e1cbd4c64d716b3cd5cdac758",
+    "rig": "ba5251e16b3509c86fd9c89aeb52639340734133c0ad1fd0b17049bccb0769fe",
+    "profiles": "710ab1a334aa7e61dc67412ec057c62f074d15ec8ff6744275aaa2e16d3c859d",
+    "start": "b4d5d45bfd09547b5cdd854eeec47fe893fc992478eef1aeb0000a07aab41406",
+    "hand": "caa344850c1732aa7c3fea2ec272147d58140db4e65a91159d6c6fb20c928877",
+    "grip": "4a59b186197eca357e1459656d5f44c23f9134e95839f90c44dd901f735c7859",
+    "targets": "c63b388c75a9de245a5e7f5a37976f27c4638f91ad925ff554a8fa247b66397d",
+    "ik": "3a10c2acf1cf330a34f43965f559085fee59ca79da6cf760c7a7440c300bde73",
+    "candidate": "87d568d1dbc19e0eb622b1eceffbec96e633cf0dff88ba0234d4fe03232535c7",
+    "checks": "77e9c696df7caf555e3533206723295d4f1df5e818d22b1e76749fc0c3c6f21e",
+    "views/cameras": "a0e95e7c9cc45982937d8737a5a3d930023b4fea9b4c4109f28d4051805065c0"
+  },
+  "reason": "Bildvergleich, zwölf Ansichten, zwölf Details, Kontakt- und Outfitprüfungen bestanden. Lokale Modellfalten siehe checks.json."
+}

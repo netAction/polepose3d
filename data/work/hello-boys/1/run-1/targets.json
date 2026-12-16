@@ -1,0 +1,456 @@
+{
+  "id": "hello-boys",
+  "revision": 1,
+  "frame": "Welt in m, +Y oben, +Z zur Frontkamera, +X zur linken Seite der Figur. Winkel rad, außer Deg. Griffazimut atan2(z,x).",
+  "source": "pose-descriptions.md#hello-boys. Intervalle sind Vorgaben für die GLB-Darstellung, keine aus Fotos gemessenen Maße.",
+  "poleContacts": [
+    {
+      "id": "L-palm",
+      "mesh": "Body",
+      "region": "palm",
+      "role": "load",
+      "triangles": [
+        1443,
+        1444,
+        1449,
+        1450,
+        1392
+      ]
+    },
+    {
+      "id": "L-fingers",
+      "mesh": "Body",
+      "region": "fingers",
+      "role": "load",
+      "triangles": [
+        1417,
+        1418,
+        1423,
+        1424,
+        1425,
+        1426,
+        1427,
+        1440,
+        1439,
+        1411,
+        1412
+      ]
+    },
+    {
+      "id": "L-thumb",
+      "mesh": "Body",
+      "region": "thumb",
+      "role": "load",
+      "triangles": [
+        1453,
+        1454,
+        1455,
+        1457,
+        1458,
+        1463,
+        1464,
+        1469,
+        1470,
+        1473,
+        1474,
+        1475,
+        1476
+      ]
+    },
+    {
+      "id": "R-palm",
+      "mesh": "Body",
+      "region": "palm",
+      "role": "load",
+      "triangles": [
+        2922,
+        2923,
+        2928,
+        2929,
+        2870
+      ]
+    },
+    {
+      "id": "R-fingers",
+      "mesh": "Body",
+      "region": "fingers",
+      "role": "load",
+      "triangles": [
+        2896,
+        2897,
+        2902,
+        2903,
+        2904,
+        2905,
+        2907,
+        2918,
+        2919,
+        2890,
+        2891
+      ]
+    },
+    {
+      "id": "R-thumb",
+      "mesh": "Body",
+      "region": "thumb",
+      "role": "load",
+      "triangles": [
+        2932,
+        2933,
+        2935,
+        2936,
+        2937,
+        2942,
+        2943,
+        2948,
+        2949,
+        2952,
+        2953,
+        2954,
+        2955
+      ]
+    },
+    {
+      "id": "L-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "load",
+      "triangles": [
+        91,
+        109
+      ]
+    }
+  ],
+  "landmarks": {
+    "armL": {
+      "box": [
+        [
+          0.18,
+          0.36
+        ],
+        [
+          0.57,
+          0.74
+        ],
+        [
+          -0.34,
+          -0.14
+        ]
+      ],
+      "end": [
+        [
+          0.025,
+          0.082
+        ],
+        [
+          0.57,
+          0.73
+        ],
+        [
+          -0.065,
+          0.01
+        ]
+      ],
+      "hint": "Ellenbogen links außen und hinter dem linken Bein, Unterarm nach vorn zur Stange."
+    },
+    "armR": {
+      "box": [
+        [
+          -0.23,
+          -0.04
+        ],
+        [
+          1.22,
+          1.52
+        ],
+        [
+          -0.39,
+          -0.13
+        ]
+      ],
+      "end": [
+        [
+          -0.08,
+          -0.02
+        ],
+        [
+          1.38,
+          1.59
+        ],
+        [
+          -0.07,
+          0
+        ]
+      ],
+      "hint": "Ellenbogen rechts, tiefer und weiter hinten als die Hand, frei vom Kopf."
+    },
+    "legL": {
+      "box": [
+        [
+          0.22,
+          0.44
+        ],
+        [
+          0.68,
+          0.88
+        ],
+        [
+          0.06,
+          0.27
+        ]
+      ],
+      "end": [
+        [
+          0.46,
+          0.75
+        ],
+        [
+          0.62,
+          0.9
+        ],
+        [
+          0.35,
+          0.67
+        ]
+      ],
+      "hint": "Knie nach vorn, Schienbein in Fortsetzung nach links, Beugung nur im Kniegelenk."
+    },
+    "legR": {
+      "box": [
+        [
+          -0.62,
+          -0.36
+        ],
+        [
+          1.15,
+          1.42
+        ],
+        [
+          -0.08,
+          0.18
+        ]
+      ],
+      "end": [
+        [
+          -0.89,
+          -0.64
+        ],
+        [
+          1.39,
+          1.69
+        ],
+        [
+          0.2,
+          0.5
+        ]
+      ],
+      "hint": "Knie rechts oben, Knöchel höher, Knie zur Vorderseite."
+    }
+  },
+  "contactPairs": {
+    "H1": {
+      "axis": "+Y",
+      "offsets": [
+        -0.05,
+        0.05
+      ],
+      "slideY": {
+        "L": [
+          0.57,
+          0.73
+        ],
+        "R": [
+          1.38,
+          1.59
+        ]
+      },
+      "wristAzimuthRad": {
+        "L": [
+          -1,
+          0.25
+        ],
+        "R": [
+          -3.14,
+          -1.85
+        ]
+      },
+      "grips": [
+        "work/calibration/5cd5b9c1143c457c016988a4312b4f8cad0f0213103a25cdfef3a064feed4e6c/grips/baseball-L.json",
+        "work/calibration/5cd5b9c1143c457c016988a4312b4f8cad0f0213103a25cdfef3a064feed4e6c/grips/baseball-R.json"
+      ]
+    },
+    "H2": {
+      "mesh": "Body",
+      "wrist": [
+        224,
+        230,
+        231
+      ],
+      "underside": [
+        94,
+        110
+      ],
+      "normal": "nach unten zum Handgelenk",
+      "polePatch": "L-thigh",
+      "poleHeight": [
+        0.67,
+        0.85
+      ],
+      "poleAzimuthRad": [
+        -1.6,
+        -0.15
+      ],
+      "surface": "Zusammenhängende Flächen 91/109 an der proximalen Innenseite links, vom hinteren Rand zur Unterseite. Abstand zur Stange und zur Auflage separat messen."
+    }
+  },
+  "requirements": {
+    "A1": {
+      "priority": "P0",
+      "source": "README.md, rig-reference.json, Editor",
+      "vary": "unabhängige Achsen aller vier Ketten und Rumpf",
+      "limits": {
+        "segmentErrorMm": [
+          0,
+          0.01
+        ],
+        "upperArmOrThighTwistAbsDeg": [
+          0,
+          90
+        ],
+        "unexplainedCuts": 0
+      },
+      "tolerance": "Grenzen inklusive. Referenzlängen auf 1e-8 m gerundet."
+    },
+    "A2": {
+      "priority": "P0",
+      "source": "README.md und pole-contacts.mjs",
+      "vary": "Gesamtlage und alle Ketten",
+      "limits": {
+        "violations": 0,
+        "maxVertexDeltaMm": [
+          0,
+          1
+        ]
+      }
+    },
+    "H1": {
+      "priority": "P1",
+      "source": "PolePedia, Simply Pole, Griffkalibrierungen",
+      "vary": "Schultern, Ellenbogen, Handgelenke, Rumpf",
+      "limits": {
+        "axisErrorMm": [
+          0,
+          1
+        ],
+        "axisErrorDeg": [
+          0,
+          3
+        ],
+        "minSamples": 3,
+        "minSeparationMm": 2,
+        "maxGapMm": 2,
+        "minAzimuthSpreadDeg": 90,
+        "upperGripAboveHeadOrigin": [
+          0.03,
+          0.39
+        ]
+      }
+    },
+    "H2": {
+      "priority": "P1",
+      "source": "PolePedia, Simply Pole, GLB",
+      "vary": "Gesamtlage, linke Hüfte, linker Arm",
+      "limits": {
+        "wristToLegMm": [
+          0,
+          2
+        ],
+        "minSamples": 3,
+        "minSeparationMm": 2,
+        "maxGapMm": 2,
+        "minThighSpanMm": 10
+      }
+    },
+    "E1": {
+      "priority": "P1",
+      "source": "Variantenwahl und Ketten der Rig-Referenz",
+      "vary": "beide Arme",
+      "limits": {
+        "elbowFlexDeg": [
+          45,
+          115
+        ],
+        "LbelowHip": [
+          0.01,
+          0.22
+        ],
+        "RaboveShoulder": [
+          0.025,
+          0.23
+        ],
+        "RbelowHand": [
+          0.02,
+          0.23
+        ]
+      }
+    },
+    "B1": {
+      "priority": "P1",
+      "source": "PolePedia und GLB-Streckgrenze",
+      "vary": "Hüften, Knie, Füße",
+      "limits": {
+        "extraKneeBendDeg": [
+          -0.001,
+          3
+        ],
+        "leftElevationDeg": [
+          -10,
+          10
+        ],
+        "rightElevationDeg": [
+          25,
+          60
+        ],
+        "VangleDeg": [
+          68,
+          135
+        ],
+        "rightLegClearanceMm": 5,
+        "footDeviationDeg": [
+          0,
+          30
+        ]
+      }
+    },
+    "R1": {
+      "priority": "P1",
+      "source": "Variantenwahl",
+      "vary": "Rumpf, Kopf, globale Lage",
+      "limits": {
+        "leftLeanDeg": [
+          20,
+          65
+        ],
+        "rightShoulderAboveLeft": [
+          0.1,
+          0.38
+        ],
+        "hipCenterZ": [
+          -0.44,
+          -0.15
+        ],
+        "headCenterOriginX": [
+          0.17,
+          0.57
+        ],
+        "floorGap": [
+          0.25,
+          1.2
+        ]
+      }
+    }
+  },
+  "tolerance": "Grenzen einschließlich der angegebenen Toleranzen, keine zusätzliche Lockerung. XYZ-Boxen box für Gelenkmitte und end für Kettenende.",
+  "openConflicts": [],
+  "presetNote": "Der Daumenansatz folgt der gespiegelten Editorvorlage. Reglerlimits für fingerR sind damit unvereinbar."
+}

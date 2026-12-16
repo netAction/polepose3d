@@ -1,0 +1,288 @@
+{
+  "source": "pose-descriptions.md, Revision 5, Titelbild Chloé Uchida. Tiefen und Toleranzen am Modell festgelegt.",
+  "frame": "Welt, Kamera auf +Z. Positionen in m, Winkel in rad oder mit Suffix Deg in Grad.",
+  "yawRad": 0,
+  "variables": [
+    "globalPosition",
+    "globalRotation",
+    "spine003",
+    "spine006",
+    "upper_armL",
+    "forearmL",
+    "handL",
+    "upper_armR",
+    "forearmR",
+    "thighL",
+    "thighR",
+    "shinR"
+  ],
+  "positionTolerance": 0.09,
+  "chains": [
+    [
+      "upper_armL",
+      "forearmL",
+      "handL",
+      [
+        0,
+        1.98,
+        0.08
+      ],
+      [
+        0,
+        2.28,
+        0.06
+      ]
+    ],
+    [
+      "upper_armR",
+      "forearmR",
+      "handR",
+      [
+        -0.52,
+        1.26,
+        0.04
+      ],
+      [
+        -0.76,
+        1.09,
+        0.06
+      ]
+    ],
+    [
+      "thighL",
+      "shinL",
+      "footL",
+      [
+        0.78,
+        0.96,
+        0.26
+      ],
+      [
+        1.21,
+        0.8,
+        0.24
+      ]
+    ],
+    [
+      "thighR",
+      "shinR",
+      "footR",
+      [
+        -0.23,
+        0.61,
+        -0.08
+      ],
+      [
+        0.21,
+        0.6,
+        -0.08
+      ]
+    ]
+  ],
+  "bounds": {
+    "elbowLDeg": [
+      3.9,
+      8
+    ],
+    "elbowRDeg": [
+      5,
+      20
+    ],
+    "kneeLDeg": [
+      10.38,
+      13.4
+    ],
+    "kneeRDeg": [
+      116,
+      132
+    ],
+    "armTiltDegMax": 8,
+    "waistDepthMm": [
+      2,
+      5
+    ],
+    "backGapMm": [
+      0,
+      0.5
+    ],
+    "waistBackSeparationMin": 0.12,
+    "shoulderDepth": [
+      0.085,
+      0.16
+    ],
+    "headDepth": [
+      0.13,
+      0.25
+    ],
+    "pelvisZ": [
+      0.15,
+      0.25
+    ],
+    "twistDegMax": 12,
+    "axisAngleDegMax": 15,
+    "calfDepthMm": [
+      1,
+      6
+    ],
+    "handAboveHeadMin": 0.45,
+    "calfSlopeMax": 0.075
+  },
+  "goals": {
+    "P0": "Rig-Grenzen, freie Gliedmaßen und alle Stangentiefen prüfen. Keine Durchdringung der Pole außerhalb der Patches.",
+    "P1": {
+      "GRIFF": "Griff links über Kopf, Achsabstand maximal 1 mm an beiden Enden, Abweichung bis 3 Grad. Arm maximal 8° zur Senkrechten. Rechts frei.",
+      "RÜCKEN": "Rücken auf Körperdreiecken bis 0,5 mm Spalt. Das Rückenband separat prüfen. Schulter- und Beckenbereich nach vorn versetzt.",
+      "TAILLE": "Rechte hintere Taille mit 2–5 mm Druck, mindestens 12 cm unter der Rückenberührung.",
+      "AUSRICHTUNG": "Winkel der Linksachsen in 3D und projiziert senkrecht zur Rumpfachse.",
+      "WADE": "Rechte Wade 1–6 mm Kompression. Kontaktstelle hinter der Pole. Stiefelschaft nur über der Wade im Kontakt.",
+      "BEIN": "Pole zwischen rechtem Oberschenkel und Wade. Höhendifferenz Knie und Knöchel bis 75 mm.",
+      "LINIE": "Kettenziele komponentenweise mit positionTolerance und Beugeintervallen in bounds."
+    },
+    "P2": "Leichter Druck am rechten Oberschenkel und an der Wade. Schaftabschluss frei. Die beiden Rückenbänder liegen ohne Eindringen auf. Am Bodysuit nur auf den benannten Flächen den tatsächlichen Hautabstand des Stoffs berücksichtigen."
+  },
+  "grip": {
+    "axisOrigin": [
+      -0.024641165981700512,
+      0.04976382937055525,
+      -0.030773504744752385
+    ],
+    "localDirection": [
+      0.8847023358300529,
+      0.16954736403249784,
+      -0.4342297414117094
+    ],
+    "worldDirection": [
+      0,
+      1,
+      0
+    ],
+    "halfLength": 0.05,
+    "source": "pole-sit/1/run-1/targets.json, Handform aus ik.json neu vermessen"
+  },
+  "poleContacts": [
+    {
+      "id": "L-palm",
+      "region": "palm",
+      "mesh": "Body",
+      "triangles": [
+        1443,
+        1444,
+        1449,
+        1450,
+        1392
+      ],
+      "role": "load"
+    },
+    {
+      "id": "L-fingers",
+      "region": "fingers",
+      "mesh": "Body",
+      "triangles": [
+        1417,
+        1418,
+        1423,
+        1424,
+        1425,
+        1426,
+        1427,
+        1440,
+        1439,
+        1411,
+        1412
+      ],
+      "role": "load"
+    },
+    {
+      "id": "L-thumb",
+      "region": "thumb",
+      "mesh": "Body",
+      "triangles": [
+        1453,
+        1454,
+        1455,
+        1457,
+        1458,
+        1463,
+        1464,
+        1469,
+        1470,
+        1473,
+        1474,
+        1475,
+        1476
+      ],
+      "role": "load"
+    },
+    {
+      "id": "R-thigh",
+      "mesh": "Body",
+      "region": "thighMedial",
+      "role": "load",
+      "triangles": [
+        1572,
+        1573,
+        1589
+      ]
+    },
+    {
+      "id": "R-calf",
+      "mesh": "Body",
+      "region": "calf",
+      "role": "load",
+      "triangles": [
+        1810,
+        1815,
+        1816,
+        1817,
+        1822,
+        1823
+      ]
+    },
+    {
+      "id": "waist",
+      "mesh": "Body",
+      "region": "abdomen",
+      "role": "load",
+      "triangles": [
+        1513,
+        1514,
+        1524,
+        1722,
+        1723,
+        1726,
+        1727
+      ]
+    },
+    {
+      "id": "back",
+      "mesh": "Body",
+      "region": "rigid",
+      "role": "touch",
+      "triangles": [
+        10,
+        245,
+        254,
+        255,
+        1724,
+        1725,
+        1733,
+        1734
+      ]
+    },
+    {
+      "id": "back-band",
+      "mesh": "Top",
+      "region": "rigid",
+      "role": "touch",
+      "triangles": [
+        21,
+        22,
+        344,
+        98,
+        99,
+        418,
+        419
+      ]
+    }
+  ]
+}

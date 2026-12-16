@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "hello-boys",
+  "revision": 2,
+  "run": "run-1",
+  "status": "approved",
+  "scope": "Statische GLB-Ansicht mit den dokumentierten Modellfalten und der kalibrierten Griffvorlage. Sämtliche Pflichtziele erfüllt.",
+  "solver": "Übernommene IK aus Revision 1. PoseEngine mit Heels neu ausgewertet.",
+  "units": "Welt XYZ in m, Winkel rad. Mm und Deg bezeichnen mm und Grad. Reihenfolge bei paarigen Messungen L, R.",
+  "descriptionHash": "Abschnitt einschließlich Überschrift und genau einem abschließenden LF",
+  "sha256": {
+    "previousCandidate": "95e9701bd4006ebc96d1a63dabc4f00d56ed835c9f3a7122f79d1da58535c860",
+    "description": "42b1a1f5fb3599ce8dcf8e35aed2d05f54e5e532f8672debab65b72f7151291d",
+    "rig": "5cd5b9c1143c457c016988a4312b4f8cad0f0213103a25cdfef3a064feed4e6c",
+    "profiles": "710ab1a334aa7e61dc67412ec057c62f074d15ec8ff6744275aaa2e16d3c859d",
+    "targets": "1c4264082f9ed4db8d7f7108fa1ad234319ad5628d3d9bca2afb256cde5d95fc",
+    "ik": "53f6b363ff0529b508f5cbde76f7bd06a372ed6b4089be0df94d1cc644ac9f3a",
+    "candidate": "041fc6f15fd84e723cb856c17b18d0bde7f59a96dcf087bacf0eca9a52799ac7",
+    "checks": "85432dce92a4073a30446a6bd758306ec2d4b21cb6d2c9758eae56b891557f5f",
+    "baseball-L": "2eea022a2bbdc89841e9753bb1e0eb1c5c1a821684339ebc52b530dbcb4c9630",
+    "baseball-R": "e92f0b32107a761404342082145490611522eff455e3043c5deea74907d7efa5"
+  }
+}

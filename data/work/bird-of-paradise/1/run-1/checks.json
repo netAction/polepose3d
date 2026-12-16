@@ -1,0 +1,1157 @@
+{
+  "candidateSha256": "c71f71f143a12f3c3993a51f9e5575043aba27f90f95d334dc334cd68074c344",
+  "units": "Welt XYZ in m. Rad, Deg und Mm bezeichnen Radiant, Grad und Millimeter.",
+  "depthCheckPassed": true,
+  "contacts": [
+    {
+      "id": "BEIN",
+      "mesh": "Body",
+      "region": "rigid",
+      "role": "load",
+      "targetMm": [
+        0,
+        0
+      ],
+      "maxMm": 0,
+      "minGapMm": 0.5787590882064888,
+      "triangle": 1548,
+      "targetErrorMm": 0.5787590882064888,
+      "status": "ok"
+    },
+    {
+      "id": "SEITE",
+      "mesh": "Top",
+      "region": "rigid",
+      "role": "load",
+      "targetMm": [
+        0,
+        0
+      ],
+      "maxMm": 0,
+      "minGapMm": 0.5755381339827177,
+      "triangle": 170,
+      "targetErrorMm": 0.5755381339827177,
+      "status": "ok"
+    },
+    {
+      "id": "RUECKEN",
+      "mesh": "Body",
+      "region": "rigid",
+      "role": "load",
+      "targetMm": [
+        0,
+        0
+      ],
+      "maxMm": 0,
+      "minGapMm": 1.72322015268616,
+      "triangle": 1493,
+      "targetErrorMm": 1.72322015268616,
+      "status": "ok"
+    },
+    {
+      "id": "ARM",
+      "mesh": "Body",
+      "region": "rigid",
+      "role": "load",
+      "targetMm": [
+        0,
+        0
+      ],
+      "maxMm": 0,
+      "minGapMm": 0.6888237142380661,
+      "triangle": 300,
+      "targetErrorMm": 0.6888237142380661,
+      "status": "ok"
+    },
+    {
+      "id": "BEUGE",
+      "mesh": "Body",
+      "region": "rigid",
+      "role": "load",
+      "targetMm": [
+        0,
+        0
+      ],
+      "maxMm": 0,
+      "minGapMm": 0.5809826141205225,
+      "triangle": 314,
+      "targetErrorMm": 0.5809826141205225,
+      "status": "ok"
+    }
+  ],
+  "violations": [],
+  "samples": {
+    "BEIN": {
+      "total": 3132,
+      "separatedInWindow": 84,
+      "evidence": [
+        {
+          "t": 1548,
+          "bary": [
+            0,
+            0.2138728323699422,
+            0.7861271676300579
+          ],
+          "world": [
+            -0.010754704497745043,
+            0.9456218647488648,
+            -0.019852898930704445
+          ],
+          "normal": [
+            -0.06576430259344163,
+            -0.42216851033881153,
+            0.9041287548699616
+          ],
+          "cos": 0.7636507309834026,
+          "gapMm": 0.5787790809552683,
+          "azimuthDeg": -118.44527350599121
+        },
+        {
+          "t": 1551,
+          "bary": [
+            0.8414985590778098,
+            0.10662824207492795,
+            0.05187319884726225
+          ],
+          "world": [
+            -0.01594764954873261,
+            0.9568741454610621,
+            -0.01726498983738271
+          ],
+          "normal": [
+            0.5225040151581333,
+            0.045315850183243425,
+            0.8514317517369193
+          ],
+          "cos": 0.9799740349518307,
+          "gapMm": 1.5033487021343315,
+          "azimuthDeg": -132.7286209022734
+        },
+        {
+          "t": 1552,
+          "bary": [
+            0.8530259365994236,
+            0.12680115273775217,
+            0.020172910662824207
+          ],
+          "world": [
+            -0.01638507669635151,
+            0.9661556309539421,
+            -0.017500743907630376
+          ],
+          "normal": [
+            0.5250972400886015,
+            0.049920596153977856,
+            0.8495768491025193
+          ],
+          "cos": 0.9790650662780709,
+          "gapMm": 1.9738769427429734,
+          "azimuthDeg": -133.11425727086055
+        }
+      ]
+    },
+    "SEITE": {
+      "total": 1554,
+      "separatedInWindow": 35,
+      "evidence": [
+        {
+          "t": 170,
+          "bary": [
+            0,
+            0.5992217898832685,
+            0.40077821011673154
+          ],
+          "world": [
+            -0.006268083748773636,
+            1.0121322602807616,
+            0.021687994531549355
+          ],
+          "normal": [
+            0.1734063257258589,
+            -0.13060256862740618,
+            -0.9761522500441111
+          ],
+          "cos": 0.9859186129970782,
+          "gapMm": 0.5756058763027421,
+          "azimuthDeg": 106.11991153994855
+        },
+        {
+          "t": 170,
+          "bary": [
+            0.03891050583657585,
+            0.5447470817120622,
+            0.4163424124513619
+          ],
+          "world": [
+            -0.009535971032594877,
+            1.0097972535601416,
+            0.021419886302237134
+          ],
+          "normal": [
+            0.1734063257258589,
+            -0.13060256862740618,
+            -0.9761522500441111
+          ],
+          "cos": 0.9622973824276709,
+          "gapMm": 1.446668691634099,
+          "azimuthDeg": 113.99826590616038
+        },
+        {
+          "t": 446,
+          "bary": [
+            0.2649572649572649,
+            0.7350427350427351,
+            0
+          ],
+          "world": [
+            -0.014043706614805479,
+            1.018450503051761,
+            0.0194613737083792
+          ],
+          "normal": [
+            0.5365389752691548,
+            0.7766312810769561,
+            0.3301057122648612
+          ],
+          "cos": 0.04627972986804497,
+          "gapMm": 1.9993908693517575,
+          "azimuthDeg": 125.81495076614127
+        }
+      ]
+    },
+    "RUECKEN": {
+      "total": 316,
+      "separatedInWindow": 11,
+      "evidence": [
+        {
+          "t": 1493,
+          "bary": [
+            0,
+            0.9724770642201835,
+            0.027522935779816515
+          ],
+          "world": [
+            -0.0073688428651550565,
+            0.8715727425599509,
+            0.022550029361146973
+          ],
+          "normal": [
+            0.32608473161703216,
+            -0.014952537839491832,
+            -0.945222285718236
+          ],
+          "cos": 0.9997544181941674,
+          "gapMm": 1.7234834996873345,
+          "azimuthDeg": 108.09622863943643
+        },
+        {
+          "t": 1493,
+          "bary": [
+            0.05504587155963303,
+            0.926605504587156,
+            0.01834862385321101
+          ],
+          "world": [
+            -0.0059943887951345925,
+            0.8683999964897761,
+            0.02307438125138551
+          ],
+          "normal": [
+            0.32608473161703216,
+            -0.014952537839491832,
+            -0.945222285718236
+          ],
+          "cos": 0.9968457155390601,
+          "gapMm": 1.840297128213951,
+          "azimuthDeg": 104.56270181004153
+        },
+        {
+          "t": 1730,
+          "bary": [
+            0,
+            0.08196721311475409,
+            0.9180327868852459
+          ],
+          "world": [
+            -0.0038107913181292885,
+            0.8768385044816228,
+            0.023694193856361057
+          ],
+          "normal": [
+            0.03776892138659198,
+            0.1877419633309116,
+            -0.9814919580831767
+          ],
+          "cos": 0.9750362886017309,
+          "gapMm": 1.9986864843296697,
+          "azimuthDeg": 99.13676694196829
+        }
+      ]
+    },
+    "ARM": {
+      "total": 2020,
+      "separatedInWindow": 45,
+      "evidence": [
+        {
+          "t": 305,
+          "bary": [
+            0,
+            0.07854984894259819,
+            0.9214501510574018
+          ],
+          "world": [
+            -0.02259940946489765,
+            0.4663673035171993,
+            0.0020151143740706097
+          ],
+          "normal": [
+            0.9847316908588052,
+            0.07233785870651965,
+            -0.15833739677067435
+          ],
+          "cos": 0.9949028558776792,
+          "gapMm": 0.6890721296110153,
+          "azimuthDeg": 174.9046008849712
+        },
+        {
+          "t": 305,
+          "bary": [
+            0,
+            0.03625377643504532,
+            0.9637462235649547
+          ],
+          "world": [
+            -0.023113102645953842,
+            0.460046077796247,
+            -0.0040675540760952075
+          ],
+          "normal": [
+            0.9847316908588052,
+            0.07233785870651965,
+            -0.15833739677067435
+          ],
+          "cos": 0.9423848624875895,
+          "gapMm": 1.4682873274629304,
+          "azimuthDeg": 189.98098294400396
+        },
+        {
+          "t": 305,
+          "bary": [
+            0.06948640483383683,
+            0.07250755287009064,
+            0.8580060422960725
+          ],
+          "world": [
+            -0.02250167066800127,
+            0.4786166019545339,
+            0.008219173114324725
+          ],
+          "normal": [
+            0.9847316908588052,
+            0.07233785870651965,
+            -0.15833739677067435
+          ],
+          "cos": 0.9792834353547861,
+          "gapMm": 1.9557924004702312,
+          "azimuthDeg": 159.93429511139934
+        }
+      ]
+    },
+    "BEUGE": {
+      "total": 957,
+      "separatedInWindow": 19,
+      "evidence": [
+        {
+          "t": 296,
+          "bary": [
+            0,
+            0.06527415143603134,
+            0.9347258485639687
+          ],
+          "world": [
+            -0.010511524277919662,
+            0.42705100520811884,
+            -0.019985980351121826
+          ],
+          "normal": [
+            0.3769259995151098,
+            -0.6669282681362254,
+            0.6427546001782876
+          ],
+          "cos": 0.7443272353576248,
+          "gapMm": 0.5816640937004979,
+          "azimuthDeg": -117.74189692984547
+        },
+        {
+          "t": 314,
+          "bary": [
+            0.06527415143603132,
+            0.06788511749347259,
+            0.8668407310704961
+          ],
+          "world": [
+            -0.011131574775074492,
+            0.43011623489550194,
+            -0.020815739356716222
+          ],
+          "normal": [
+            0.4182553510378471,
+            0.31521184126023477,
+            0.8518825954657953
+          ],
+          "cos": 0.9484510511480885,
+          "gapMm": 1.605231664608152,
+          "azimuthDeg": -118.13641023747088
+        },
+        {
+          "t": 296,
+          "bary": [
+            0.036553524804177506,
+            0.04960835509138381,
+            0.9138381201044387
+          ],
+          "world": [
+            -0.014356049167238472,
+            0.42560929738682785,
+            -0.01922739272526905
+          ],
+          "normal": [
+            0.3769259995151098,
+            -0.6669282681362254,
+            0.6427546001782876
+          ],
+          "cos": 0.7405384292288293,
+          "gapMm": 1.9955991528425414,
+          "azimuthDeg": -126.74669786382354
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "RIG",
+      "priority": "P0",
+      "condition": "Editorgrenzen und Korrekturen, Segmentfehler bis 0,01 mm, Exportversatz bis 1 mm, Heels aktiv. Schultertwist unter 135° als Vorsichtsgrenze dieses Entwurfs.",
+      "result": "pass",
+      "actual": {
+        "limits": [],
+        "maxSegmentErrorMm": 0.00003884979332680061,
+        "driven": [
+          "spine001",
+          "spine002",
+          "spine004",
+          "spine005",
+          "shoulderL",
+          "fingerL004",
+          "fingerL005",
+          "handL001",
+          "fingerL002",
+          "shoulderR",
+          "fingerR004",
+          "fingerR005",
+          "handR001",
+          "fingerR002",
+          "breastL",
+          "breastR",
+          "pelvisL",
+          "pelvisR",
+          "heel02L",
+          "heel02R"
+        ],
+        "twistRad": [
+          -2.0930537047728057,
+          2.144755713519977,
+          0.10091776605328356,
+          1.070173467957188
+        ],
+        "heels": true,
+        "exported": {
+          "meshPoints": 3852,
+          "maxDeltaMm": 0,
+          "poseName": "Bird of Paradise",
+          "unchangedOthers": [
+            "Back Hook Spin",
+            "Hello Boys (Wrist Sit)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "FREI",
+      "priority": "P0",
+      "condition": "Keine Fremddurchdringung oder Verletzung der Pole. Freie Teile mindestens 5 mm. Y über 0,15 und unter 4,15.",
+      "result": "pass",
+      "actual": {
+        "freeMm": {
+          "Cylinder015": 288.2553977792815,
+          "Cylinder015_1": 256.03344690009624,
+          "Hair": 51.99763566246287,
+          "Shoes": 450.28401617401016,
+          "handL": 205.83595835339716,
+          "handR": 342.47074014739496,
+          "fingerL": 242.02890999883977,
+          "fingerR": 297.50078050697465,
+          "spine006": 55.67758361228226,
+          "thighL": 146.36016828026402,
+          "shinL": 589.8628242018663,
+          "footL": 926.4875935124858,
+          "footR": 422.5662059695061,
+          "toeR": 498.3249031995295,
+          "toeL": 1009.9185108287217
+        },
+        "yRange": [
+          0.2903802268639719,
+          2.269236550583429
+        ],
+        "stageClearanceMm": 140.38022686397193,
+        "wineCarrierGapMm": 0.19058936453855702,
+        "inspection": "collisions"
+      }
+    },
+    {
+      "id": "LAGE",
+      "priority": "P1",
+      "condition": "Becken mindestens 0,30 m über Schultermitte, Kopf darunter. Positionen in bounds. Pole in Z zwischen rechtem Bein und Rücken.",
+      "result": "pass",
+      "actual": {
+        "shoulder": 0.8190116339727536,
+        "pelvis": 1.2611136538380294,
+        "head": 0.7858035592629781,
+        "boxErrors": {
+          "upper_armL": [
+            0,
+            0,
+            0
+          ],
+          "forearmL": [
+            0,
+            0,
+            0
+          ],
+          "handL": [
+            0,
+            0,
+            0
+          ],
+          "upper_armR": [
+            0,
+            0,
+            0
+          ],
+          "forearmR": [
+            0,
+            0,
+            0
+          ],
+          "handR": [
+            0,
+            0,
+            0
+          ],
+          "thighL": [
+            0,
+            0,
+            0
+          ],
+          "shinL": [
+            0,
+            0,
+            0
+          ],
+          "footL": [
+            0,
+            0,
+            0
+          ],
+          "thighR": [
+            0,
+            0,
+            0
+          ],
+          "shinR": [
+            0,
+            0,
+            0
+          ],
+          "footR": [
+            0,
+            0,
+            0
+          ],
+          "spine006": [
+            0,
+            0,
+            0
+          ]
+        },
+        "views": "Ansichten 1 bis 4, Details 7 bis 9"
+      }
+    },
+    {
+      "id": "BOGEN",
+      "priority": "P1",
+      "condition": "Linker Ellenbogen tiefer als Kopf, rechts weiter außen als Schulter und Hand, Y zwischen rechter Hand und Schulter. Beugung je 45 bis 105 Grad. Oberarm R vor, Unterarm R hinter Bein.",
+      "result": "pass",
+      "actual": {
+        "elbowRad": [
+          1.3483709235115207,
+          1.0125580385714315
+        ],
+        "positions": {
+          "upper_armL": [
+            -0.06565189298093002,
+            0.6931184913616816,
+            0.18226559258746702
+          ],
+          "forearmL": [
+            -0.0728485409894704,
+            0.4435561410333206,
+            -0.04430673909201996
+          ],
+          "handL": [
+            0.20010740264058918,
+            0.44960980076750257,
+            -0.15654265485357405
+          ],
+          "upper_armR": [
+            0.08610128244621001,
+            0.9449047765838255,
+            0.09402067629098457
+          ],
+          "forearmR": [
+            0.2751239667843458,
+            0.8772308720410427,
+            -0.17682774520540243
+          ],
+          "handR": [
+            0.2665483965419672,
+            0.6148949789872551,
+            -0.3119011637888166
+          ],
+          "thighL": [
+            -0.24687991717649319,
+            1.2903636109511818,
+            0.20657269825943975
+          ],
+          "shinL": [
+            -0.5837524712606595,
+            1.7468747127466724,
+            0.30038362885911274
+          ],
+          "footL": [
+            -0.9028227854483715,
+            2.0493191629311682,
+            0.39753494954909635
+          ],
+          "thighR": [
+            -0.2641832416105366,
+            1.2318636967248768,
+            -0.04292021487932221
+          ],
+          "shinR": [
+            0.09047038028246024,
+            0.7907320517141749,
+            -0.14445649629820334
+          ],
+          "footR": [
+            0.42696742161604245,
+            0.5017362151545695,
+            -0.2217103675608686
+          ],
+          "spine006": [
+            0.1133228161834535,
+            0.7858035592629781,
+            0.14019041652403308
+          ]
+        },
+        "views": "Details 4 bis 7"
+      }
+    },
+    {
+      "id": "SPLIT",
+      "priority": "P1",
+      "condition": "Winkel der Hüft-Knöchel-Vektoren 170 bis 180 Grad. Beide Knie maximal 3 Grad oberhalb der minimalen Beugung des Rigs. Fuß L höher als Becken, R unter Kopf.",
+      "result": "pass",
+      "actual": {
+        "angleDeg": 177.35678443787728,
+        "kneeRad": [
+          0.18129424555252197,
+          0.18129461946700082
+        ],
+        "views": "Ansichten 1 bis 6"
+      }
+    },
+    {
+      "id": "SCHLAUFE",
+      "priority": "P1",
+      "condition": "Fingergruppen L/R und Unterarm R/Schienbein R je 0 bis 2 mm. Keine Schnitte. Hände hinter Kopf.",
+      "result": "pass",
+      "actual": {
+        "closestVertexToFace": {
+          "digits": [
+            0.6168628119293061,
+            1407,
+            2886,
+            [
+              266,
+              511,
+              -263
+            ],
+            [
+              266,
+              511,
+              -263
+            ]
+          ],
+          "forearmCalf": [
+            1.731071040759394,
+            1792,
+            1619,
+            [
+              248,
+              715,
+              -227
+            ],
+            [
+              247,
+              715,
+              -227
+            ]
+          ]
+        },
+        "forearmShinAxisGapMm": 0.459668279050196,
+        "views": "Details 1 bis 3 und 7"
+      }
+    },
+    {
+      "id": "BEIN",
+      "priority": "P1",
+      "condition": "Innenseite des rechten Oberschenkels gemäß poleContacts",
+      "result": "pass",
+      "actual": {
+        "minGapMm": 0.5787590882064888,
+        "triangle": 1548,
+        "inspection": "samples.BEIN"
+      }
+    },
+    {
+      "id": "SEITE",
+      "priority": "P1",
+      "condition": "Flanke am Originaltop gemäß poleContacts",
+      "result": "pass",
+      "actual": {
+        "minGapMm": 0.5755381339827177,
+        "triangle": 170,
+        "inspection": "samples.SEITE"
+      }
+    },
+    {
+      "id": "RUECKEN",
+      "priority": "P1",
+      "condition": "Schultergürtel hinten gemäß poleContacts",
+      "result": "pass",
+      "actual": {
+        "minGapMm": 1.72322015268616,
+        "triangle": 1493,
+        "inspection": "samples.RUECKEN"
+      }
+    },
+    {
+      "id": "ARM",
+      "priority": "P1",
+      "condition": "Linker Oberarm innen gemäß poleContacts",
+      "result": "pass",
+      "actual": {
+        "minGapMm": 0.6888237142380661,
+        "triangle": 300,
+        "inspection": "samples.ARM"
+      }
+    },
+    {
+      "id": "BEUGE",
+      "priority": "P1",
+      "condition": "Linke Beuge, proximale Unterarmseite gemäß poleContacts",
+      "result": "pass",
+      "actual": {
+        "minGapMm": 0.5809826141205225,
+        "triangle": 314,
+        "inspection": "samples.BEUGE"
+      }
+    },
+    {
+      "id": "LINIE",
+      "priority": "P2",
+      "condition": "180 Grad, sichtbares Gesicht und Schuhprofil.",
+      "result": "partial",
+      "actual": {
+        "angleDeg": 177.35678443787728,
+        "shortfallDeg": 2.6432155621227196
+      }
+    }
+  ],
+  "method": "Pole über vollständige Dreiecke am Idealzylinder. Zusätzlich baryzentrisches Raster mit maximal 0,65 mm Schritt, einwärts gerichteten Normalen, Abstand der Zeugen mindestens 2 mm. Der eingeschriebene 32-Eck-Mantel vergrößert den Spalt um höchstens 0,106 mm. Körperkontakte mit Vertex-Fläche, Trennebene und Schnitttest. Links und rechts aus Sicht der Figur.",
+  "collisions": {
+    "totals": {
+      "Body/Shoes": 574,
+      "Shoes/Shoes": 14,
+      "Body/Bottom": 409,
+      "Body/Body": 138,
+      "Body/Top": 405,
+      "Top/Top": 2,
+      "Body/Cylinder015_1": 30,
+      "Body/Hair": 250,
+      "Body/Cylinder015": 108,
+      "Hair/Hair": 8
+    },
+    "calibration": {
+      "reset": {
+        "totals": {
+          "Body/Shoes": 568,
+          "Body/Bottom": 312,
+          "Shoes/Shoes": 14,
+          "Body/Top": 334,
+          "Body/Body": 49,
+          "Body/Hair": 250,
+          "Body/Cylinder015": 108,
+          "Hair/Hair": 8,
+          "Body/Cylinder015_1": 98
+        },
+        "bodyPairsExplained": [
+          "1035/1883",
+          "1900/2273",
+          "422/791",
+          "1886/2275",
+          "1885/2274",
+          "1885/2510",
+          "407/797",
+          "407/798",
+          "1885/2512",
+          "405/1032",
+          "1884/2512"
+        ]
+      },
+      "hip": {
+        "totals": {
+          "Body/Shoes": 574,
+          "Shoes/Shoes": 14,
+          "Body/Bottom": 421,
+          "Body/Body": 85,
+          "Body/Top": 341,
+          "Body/Hair": 250,
+          "Body/Cylinder015": 108,
+          "Hair/Hair": 8,
+          "Body/Cylinder015_1": 98
+        },
+        "bodyPairsExplained": [
+          "1504/1647",
+          "1541/1560",
+          "1541/1561",
+          "1739/1974",
+          "1739/1972",
+          "1739/1973",
+          "1646/1753",
+          "1647/1753",
+          "1645/1753",
+          "1650/1753",
+          "1651/1753",
+          "1499/1753",
+          "1500/1753",
+          "1753/1984",
+          "1652/1753",
+          "1499/1972",
+          "1972/1987",
+          "1499/1973",
+          "1973/1987",
+          "1645/1646",
+          "1646/1651",
+          "1645/1647",
+          "1647/1651",
+          "1499/1647",
+          "1500/1647",
+          "1645/1650",
+          "1645/1984",
+          "1645/1987",
+          "1500/1650",
+          "1499/1984",
+          "1499/1987",
+          "1500/1984",
+          "1500/1987"
+        ]
+      },
+      "head": {
+        "totals": {
+          "Body/Shoes": 568,
+          "Body/Bottom": 312,
+          "Shoes/Shoes": 14,
+          "Body/Top": 349,
+          "Body/Body": 47,
+          "Body/Hair": 250,
+          "Body/Cylinder015_1": 30,
+          "Hair/Hair": 8,
+          "Body/Cylinder015": 108
+        },
+        "bodyPairsExplained": [
+          "403/788",
+          "403/793",
+          "788/1883",
+          "1034/1883",
+          "1035/1882",
+          "1882/2513",
+          "1901/2513",
+          "404/791",
+          "404/792",
+          "421/791",
+          "1889/2273",
+          "1900/2513",
+          "1900/2516",
+          "1900/2272",
+          "409/803",
+          "409/804",
+          "422/786",
+          "422/803",
+          "407/804",
+          "410/804",
+          "1887/2272",
+          "1887/2275",
+          "1888/2272",
+          "1888/2273",
+          "407/799",
+          "407/800",
+          "407/801",
+          "405/801",
+          "408/801",
+          "405/802",
+          "1885/2275",
+          "405/1033",
+          "405/2511",
+          "406/2511",
+          "406/2512"
+        ]
+      },
+      "trunk": {
+        "totals": {
+          "Body/Shoes": 568,
+          "Body/Bottom": 316,
+          "Shoes/Shoes": 14,
+          "Body/Top": 350,
+          "Body/Body": 50,
+          "Body/Hair": 250,
+          "Body/Cylinder015_1": 98,
+          "Hair/Hair": 8,
+          "Body/Cylinder015": 108
+        },
+        "bodyPairsExplained": []
+      },
+      "left": {
+        "totals": {
+          "Body/Body": 59,
+          "Body/Shoes": 568,
+          "Body/Hair": 268,
+          "Body/Bottom": 312,
+          "Shoes/Shoes": 14,
+          "Body/Top": 359,
+          "Body/Cylinder015": 108,
+          "Hair/Hair": 8,
+          "Body/Cylinder015_1": 98
+        },
+        "bodyPairsExplained": [
+          "209/286",
+          "209/302",
+          "213/302",
+          "212/302",
+          "212/290",
+          "212/301",
+          "212/313",
+          "212/314",
+          "321/324",
+          "224/276",
+          "227/276",
+          "226/276"
+        ]
+      },
+      "right": {
+        "totals": {
+          "Body/Shoes": 568,
+          "Body/Bottom": 312,
+          "Shoes/Shoes": 14,
+          "Body/Top": 357,
+          "Body/Body": 65,
+          "Body/Hair": 262,
+          "Body/Cylinder015": 108,
+          "Hair/Hair": 8,
+          "Body/Cylinder015_1": 98
+        },
+        "bodyPairsExplained": [
+          "1684/1705",
+          "1684/1704",
+          "1678/1684",
+          "1679/1684",
+          "1683/1684",
+          "1695/1704",
+          "1678/1695",
+          "1683/1695",
+          "1690/1695",
+          "1680/1754",
+          "1680/1755",
+          "1685/1705",
+          "1690/1704",
+          "1685/1704",
+          "1678/1685",
+          "1679/1685"
+        ]
+      },
+      "thorax": {
+        "totals": {
+          "Body/Shoes": 568,
+          "Body/Bottom": 316,
+          "Shoes/Shoes": 14,
+          "Body/Top": 424,
+          "Body/Body": 80,
+          "Top/Top": 1,
+          "Body/Hair": 280,
+          "Body/Cylinder015_1": 98,
+          "Hair/Hair": 8,
+          "Body/Cylinder015": 108
+        },
+        "bodyPairsExplained": [
+          "1507/1743",
+          "29/1743",
+          "1530/1744",
+          "1507/1744",
+          "29/1744"
+        ]
+      },
+      "waist": {
+        "totals": {
+          "Body/Shoes": 568,
+          "Shoes/Shoes": 14,
+          "Body/Bottom": 409,
+          "Body/Body": 132,
+          "Body/Top": 363,
+          "Body/Hair": 289,
+          "Body/Cylinder015_1": 98,
+          "Hair/Hair": 8,
+          "Body/Cylinder015": 108
+        },
+        "bodyPairsExplained": [
+          "1526/1527",
+          "1484/1511",
+          "1511/1527",
+          "1512/1527",
+          "1483/1510",
+          "1483/1511",
+          "1509/1741",
+          "1509/1749",
+          "1510/1749",
+          "1511/1741",
+          "1511/1749",
+          "1512/1742",
+          "1753/1987",
+          "1499/1646",
+          "1500/1646"
+        ]
+      }
+    },
+    "remaining": [
+      "1484/1526",
+      "1484/1509",
+      "1483/1509",
+      "1511/1742",
+      "1741/1746",
+      "1530/1746",
+      "1507/1746",
+      "1530/1743",
+      "404/793",
+      "1901/2514",
+      "1900/2514"
+    ],
+    "links": {
+      "digits": [
+        0.6168628119293061,
+        1407,
+        2886,
+        [
+          266,
+          511,
+          -263
+        ],
+        [
+          266,
+          511,
+          -263
+        ]
+      ],
+      "forearmCalf": [
+        1.731071040759394,
+        1792,
+        1619,
+        [
+          248,
+          715,
+          -227
+        ],
+        [
+          247,
+          715,
+          -227
+        ]
+      ]
+    },
+    "otherBodyPairs": {
+      "Body/Shoes": {
+        "toeL": 43,
+        "footL": 169,
+        "heel02L": 16,
+        "shinL": 62,
+        "shinR": 61,
+        "footR": 165,
+        "heel02R": 16,
+        "toeR": 42
+      },
+      "Body/Bottom": {
+        "pelvisR": 102,
+        "spine001": 62,
+        "thighR": 67,
+        "spine": 42,
+        "pelvisL": 82,
+        "thighL": 54
+      },
+      "Body/Top": {
+        "spine002": 47,
+        "breastL": 95,
+        "spine003": 14,
+        "breastR": 120,
+        "shoulderL": 44,
+        "upper_armL": 24,
+        "shoulderR": 45,
+        "upper_armR": 16
+      },
+      "Body/Cylinder015_1": {
+        "spine006": 30
+      },
+      "Body/Hair": {
+        "spine006": 250
+      },
+      "Body/Cylinder015": {
+        "spine006": 108
+      }
+    },
+    "method": "Alle sichtbaren Originalmeshes inklusive Schuhe. AABB und beidseitige Segment-Dreieck-Prüfung, gemeinsame Nahtpunkte ausgenommen. Vergleich mit Reset und isolierten Beugungen. links enthält je Kontakt den kleinsten Vertex-Flächen-Abstand in mm, beide Dreiecke und die beiden gerundeten Weltpunkte in mm. Zusätzliche Trennachsenprüfung zwischen Unterarm und Schienbein.",
+    "review": "Keine Schnitte getrennter Gliedmaßen untereinander, mit Kopf, Haaren oder Rumpf. Die lokalen Faltungen des niedrig aufgelösten Modells an Schulter, Ellenbogen, Handgelenk, seitlicher Taille und rechter Hüftbeuge bleiben sichtbar. Die nicht durch isolierte Tests reproduzierten Paare unter remaining liegen an der kombinierten Rumpffalte und am Halsansatz. Bei den Haaren und Augen nur Kontakte mit dem Kopf. Konstruktive Überlappungen der Schuhe am eigenen Fuß und der Kleidung mit ihrem Träger. Das Top faltet sich seitlich. Kein Schnitt zwischen Oberschenkel und Top. Visuelle Freigabe mit diesen Modellgrenzen."
+  },
+  "views": {
+    "file": "views/cameras.json",
+    "ansichten": "Zeilenweise vorne, hinten, beide Seiten, schräg von oben und unten. In der Rückansicht ist der Verlauf des rechten Beins besser sichtbar, von vorne verdeckt der Kopf das Bein teilweise. Beide Absätze frei.",
+    "haltepunkte": "Reihe 1 Fingergruppen, Reihe 2 linke Armbeuge mit axialer Kontrolle, Reihe 3 rechtes Bein in der Armschlaufe und Rumpf beidseits der Stange. Die Daumen bleiben außen."
+  },
+  "scope": "Originaltop und Shorts mit Heels. Der alternative Bodysuit wurde auf Stangenabstand geprüft. Keine Kraftsimulation, keine Beurteilung einer sportlichen Ausführung. Die Hände schließen als zwei Fingergruppen ohne einzeln verschränkte Finger. Der Nacken wird nicht als eigene Lastfläche beansprucht.",
+  "exported": {
+    "meshPoints": 3852,
+    "maxDeltaMm": 0,
+    "poseName": "Bird of Paradise",
+    "unchangedOthers": [
+      "Back Hook Spin",
+      "Hello Boys (Wrist Sit)"
+    ]
+  }
+}
