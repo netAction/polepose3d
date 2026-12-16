@@ -18,7 +18,7 @@
         .grid { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         
         article { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; height: 100%; background: #1f1f1f; }
-        article:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,255,204,0.1); border-color: var(--pico-primary); }
+        a article:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,255,204,0.1); border-color: var(--pico-primary); }
         a { text-decoration: none; color: inherit; display: block; }
     </style>
 </head>
@@ -37,16 +37,14 @@
                 </article>
             </a>
 
-            <a href="./editor/index.html">
-                <article>
-                    <h3 style="margin-bottom: 0.5rem; color: #fff;">🛠️ Editor</h3>
-                    <p class="pico-color-zinc-400" style="font-size: 0.85rem; margin-bottom: 0;">Erstelle neue Posen und bearbeite Gelenk-Daten.</p>
-                </article>
-            </a>
+            <article aria-disabled="true" style="opacity: .65; cursor: default;">
+                <h3 style="margin-bottom: 0.5rem; color: #fff;">🛠️ Editor</h3>
+                <p style="font-size: 0.85rem;">Für das neue Rig noch nicht verfügbar.</p>
+            </article>
         </div>
 
         <p style="margin-top: 3rem; font-size: 0.8rem; color: #666;">
-            Entwickler-Info: Der Standalone-Viewer ist unter <code>/embed/index.html?pose=Name</code> erreichbar.
+            In der Galerie ziehen zum Drehen, scrollen zum Zoomen und doppelklicken zum Zurücksetzen.
         </p>
     </main>
 

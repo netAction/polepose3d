@@ -1,2 +1,32 @@
 # Pole Pose 3D
-View pole dance poses in 3D and create your own.
+
+[Galerie öffnen](http://127.0.0.1:8080/poses/index.html) bei laufendem Server. Für einen lokalen Start mit Docker im Projektverzeichnis `./Start-PolePose3D.ps1` ausführen. Alternativ das Projektverzeichnis per statischem Webserver bereitstellen.
+
+## Galerie
+
+Die Galerie lädt nur [RealisticFemale.glb](assets/models/RealisticFemale.glb). Grundlage ist Blenders Realistic Female aus [Human Base Meshes 1.4.1](https://www.blender.org/download/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip/) mit Rigify A. Der Editor wurde bei der Umstellung ausgenommen und ist mit dem neuen Rig nicht kompatibel.
+
+[poses.js](data/poses.js) ordnet den sieben Haltungen die Frames des Exports zu. [character.js](assets/models/character.js) wendet sie ohne Änderungen am Körpernetz an. Sport ist die im Modell enthaltene Materialbelegung. [Metallic Wine](assets/models/wine.js) ist ein eigenständiges Netz mit begrenzter Querbreite, dessen Geometrie pro Haltung berechnet und wiederverwendet wird. Die Figur ist barfuß und hat kein Haarteil.
+
+## Projektstruktur
+
+| Ordner | Inhalt |
+| --- | --- |
+| [poses/](poses/) | Galerie, Bedienelemente, Beleuchtung und Umgebung |
+| [assets/](assets/) | Bühne sowie unter [models/](assets/models/) das Webmodell, die Wiedergabe und der Body |
+| [assets/models/blender/](assets/models/blender/) | Rigify-Vorlage, Python-Skripte und erzeugte Blender-Szene |
+| [data/](data/README.md) | Posen, Beschreibungen, Messwerte, Prüfprogramme und Tests |
+| [data/work/](data/work/README.md) | Kalibrierungen, Zwischenstände und frühere Beschreibungen |
+| [vendor/](vendor/) | Lokale Bibliotheken |
+
+## Erzeugen und prüfen
+
+Der Export liest [RigifyBase.blend](assets/models/blender/RigifyBase.blend) und die Steuerfunktionen in [rig_controls.py](assets/models/blender/rig_controls.py). Die Vorlage enthält die Frames 1 bis 7 einschließlich Peter Pan und Bird of Paradise. [build-gallery.py](assets/models/blender/build-gallery.py) ergänzt die weiteren Posen und überschreibt die erzeugten Dateien [RealisticFemale.blend](assets/models/blender/RealisticFemale.blend) und [RealisticFemale.glb](assets/models/RealisticFemale.glb). Der Body wird in der Webansicht erzeugt. Die Blender-Datei enthält die Sportvariante. Voraussetzung sind Blender 5.1 und Node.js 24.
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 assets/models/blender/RigifyBase.blend --python assets/models/blender/build-gallery.py
+node data/measure.mjs
+node --test
+```
+
+Siehe auch den [Arbeitsablauf für weitere Posen](data/README.md). Die Tests messen unter anderem Segmentlängen, Kontaktregionen, Bodenabstände und das Umschalten der Kleidung. Es bleiben lokale Falten und Überschneidungen des Körpernetzes an stark gebeugten Gelenken. Am Rücken von Peter Pan und bei Bird of Paradise schneidet die Pole den Stoff um bis zu 7,6 bzw. 3,4 mm. Die Tests dokumentieren diese Grenzen. Sie belegen keine vollständige anatomische oder physikalische Abnahme.

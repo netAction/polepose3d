@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Posen | Pole Pose 3D</title>
-    <link rel="stylesheet" href="./viewer.css?v=3">
+    <link rel="stylesheet" href="./viewer.css?v=rigify1">
     <script type="importmap">
         {
             "imports": {
@@ -13,7 +13,7 @@
             }
         }
     </script>
-    <script type="module" src="./js/viewer.js?v=looks3"></script>
+    <script type="module" src="./js/viewer.js?v=studio1"></script>
 </head>
 <body>
     <header>
@@ -35,7 +35,7 @@
     </header>
     <main>
         <div id="view">
-            <canvas aria-label="3D-Ansicht der Pose. Zum Drehen horizontal ziehen."></canvas>
+            <canvas aria-label="3D-Ansicht der Pose. Ziehen zum Drehen, scrollen zum Zoomen."></canvas>
             <p id="status" role="status">3D-Modell wird geladen …</p>
         </div>
         <aside id="wardrobe" aria-labelledby="title" inert>
@@ -54,31 +54,17 @@
                             <path d="M17 4v9m26-9v9M20 24l23 18m-3-18L17 42M12 41l18 8 18-8"/>
                             <path fill="currentColor" d="M30 19C21 7 12 10 11 23q9 4 19 1 10 3 19-1C48 10 39 7 30 19ZM18 44q6 4 10 12h4q4-8 10-12l-12 5Z"/>
                         </svg>
-                        Bodysuit
+                        Metallic Wine
                     </label>
                     <label>
-                        <input type="radio" name="cut" value="original">
+                        <input type="radio" name="cut" value="sport">
                         <svg viewBox="0 0 60 60" aria-hidden="true">
                             <path d="M17 4v9m26-9v9"/>
                             <path fill="currentColor" d="M30 19C21 7 12 10 11 23l1 5h36l1-5C48 10 39 7 30 19ZM11 37q19 5 38 0l-2 8q-10 2-14 11h-6q-4-9-14-11Z"/>
                         </svg>
-                        Zweiteiler
-                    </label>
-                    <label>
-                        <input type="radio" name="cut" value="long" aria-label="Langarmbody" title="Langarmbody · Push-up mit Cutouts">
-                        <svg viewBox="0 0 60 60" aria-hidden="true">
-                            <path fill="currentColor" d="M19 6 11 9 2 38l5 2 10-22 2 7h22l2-7 10 22 5-2-9-29-8-3-3 7q-4-1-8 6-4-7-8-6ZM19 44l9 12h4l9-12-11 5Z"/>
-                            <path d="M21 25q12 11-2 19l11 5 11-5q-14-8-2-19"/>
-                        </svg>
-                        Langarm
+                        Sport
                     </label>
                 </fieldset>
-                <fieldset class="footwear">
-                    <legend>Schuhmodell</legend>
-                    <label><input type="radio" name="footwear" value="heels" checked>Heels</label>
-                    <label><input type="radio" name="footwear" value="boots">Overknees</label>
-                </fieldset>
-                <p id="fallback" hidden>Ein Kleidungsstück konnte nicht geladen werden.</p>
                 <div id="finishes"></div>
                 <button type="reset">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>

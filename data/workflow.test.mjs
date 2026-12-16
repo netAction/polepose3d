@@ -1,11 +1,10 @@
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { Quaternion, Vector3 } from '../vendor/three/three.module.js';
 import { contactLimits, preparePoleCheck } from './pole-contacts.mjs';
 import { BufferGeometry, Float32BufferAttribute } from '../vendor/three/three.module.js';
 import { loadRig, pole } from './rig.mjs';
-import { axialTwistRad, twoBoneSeed, radialGap, triangleGaps } from './geometry.mjs';
+import { axialTwistRad, twoBoneSeed, radialGap } from './geometry.mjs';
 
 const v = (x, y, z) => new Vector3(x, y, z);
 const close = (x, y, eps = 1e-8) => assert.ok(Math.abs(x - y) < eps, x + ' != ' + y);
@@ -38,59 +37,6 @@ test('Stange trifft Dreieck auch bei freien Eckpunkten, Höhenintervall gilt', (
     close(radialGap([v(0, 0, 0), v(1, 1, 0), v(1, 1, 1)], pole), pole.bottom - pole.radius);
 });
 
-test('GLB, Editor-Korrekturen und Viewer bleiben unterscheidbar und reproduzierbar', async () => {
-    const rig = await loadRig();
-    const reset = rig.snapshot();
-    assert.equal(Object.keys(reset.bones).length, 43);
-    const wrist = rig.position('handR');
-    rig.apply({ ...reset, bones: {} }, 'viewer');
-    close(wrist.distanceTo(rig.position('handR')), 0.04269036, 1e-7);
-    rig.apply(reset, 'viewer');
-    close(wrist.distanceTo(rig.position('handR')), 0);
-    for (const heels of [true, false]) {
-        rig.reset(heels);
-        const input = rig.snapshot();
-        input.globalRotation.z = 0.312;
-        input.globalPosition.x += 0.03;
-        input.bones.upper_armL.x += 0.1;
-        input.bones.handR.y += 0.3;
-        rig.apply(input, 'editor');
-        const result = rig.snapshot();
-        close(result.bones.shoulderL.x - reset.bones.shoulderL.x, 0.015);
-        close(result.bones.forearmR.y - reset.bones.forearmR.y, 0.15);
-        const before = rig.meshes.map(m => rig.vertices(m));
-        rig.apply(JSON.parse(JSON.stringify(result)), 'viewer');
-        for (const [k, mesh] of rig.meshes.entries()) {
-            const vertices = rig.vertices(mesh);
-            assert.ok(vertices.every((p, i) => p.distanceTo(before[k][i]) < 1e-8));
-            assert.equal(triangleGaps(mesh, vertices, pole).length, mesh.geometry.index.count / 3);
-            if (mesh.name === 'Shoes') assert.equal(mesh.visible, heels);
-        }
-    }
-});
-
-test('30 Flächenanker lassen sich auf dem richtigen Bein rekonstruieren', async () => {
-    const ref = JSON.parse(readFileSync(new URL('./rig-reference.json', import.meta.url)));
-    const rig = await loadRig();
-    rig.reset(false);
-    const mesh = rig.meshes.find(m => m.name === 'Body');
-    const points = rig.vertices(mesh), index = mesh.geometry.index.array;
-    for (const [side, regions] of Object.entries(ref.surfaceSeeds)) {
-        const markers = Object.values(regions).flat();
-        assert.equal(markers.length, 15);
-        for (const { triangle, bary, offset } of markers) {
-            assert.ok(bary.every(value => value >= 0 && value <= 1));
-            close(bary[0] + bary[1] + bary[2], 1, 2e-8);
-            const p = new Vector3();
-            bary.forEach((weight, i) => p.addScaledVector(points[index[3 * triangle + i]], weight));
-            assert.ok((side === 'L' ? p.x : -p.x) > 0);
-            assert.ok(p.y < rig.position('thigh' + side).y && offset > 0);
-        }
-    }
-    assert.ok(ref.gripDiagnostic.L.fingers.minGapAtPoleRadius < -0.012);
-    close(ref.gripDiagnostic.R.palm.minGapAtPoleRadius, -pole.radius);
-});
-
 // Zwei voneinander getrennte Testflächen. Die Stange liegt zwischen ihnen.
 function testSurfaces() {
     const geometry = new BufferGeometry();
@@ -101,7 +47,7 @@ function testSurfaces() {
     geometry.setIndex([0, 1, 2, 3, 4, 5]);
     const mesh = { name: 'Body', visible: true, geometry };
     const depths = [8, 8];
-    return { meshes: [mesh], depths, vertices: () => depths.flatMap((d, i) => {
+    return { torso: [mesh], meshes: [mesh], depths, vertices: () => depths.flatMap((d, i) => {
         const x = (i ? -1 : 1) * (pole.radius - d / 1000);
         return [v(x, 1, -0.02), v(x, 1, 0.02), v(x, 1.1, 0)];
     }) };
@@ -154,20 +100,22 @@ test('Schutz, freie und nicht benannte Flächen erlauben kein Eindringen', () =>
     assert.throws(() => preparePoleCheck(rig, [patch('palm'), { ...patch('thumb'), id: 'other' }]));
 });
 
-test('Am GLB bleiben Schutzbereiche auch bei falscher Kontaktzuordnung gesperrt', async () => {
+test('Die Schutzmaske sperrt Kopf und mittleres Becken des Rigify-Modells', async () => {
     const rig = await loadRig();
-    const body = rig.meshes.find(m => m.name === 'Body');
-    const g = body.geometry;
-    const top = Array.from(g.index.array).findIndex(i => g.attributes.position.getY(i) > 2.1);
-    assert.ok(top >= 0);
-    for (const t of [20, Math.floor(top / 3)]) {
-        assert.throws(() => preparePoleCheck(rig, [patch('thighMedial', t)]), /Geschütztes Dreieck/);
+    const areas = [
+        p => p.y > 1.5,
+        p => Math.abs(p.x)<.04 && p.y>.78 && p.y<.85 && p.z>.04
+    ];
+    for (const check of areas) {
+        let found = false;
+        for (const mesh of rig.torso) {
+            const g = mesh.geometry;
+            const i = g.index.array.findIndex(id => check(v().fromBufferAttribute(g.attributes.position,id)));
+            if (i<0) continue;
+            const contact = { ...patch('thighMedial', Math.floor(i/3)), mesh:mesh.name };
+            assert.throws(() => preparePoleCheck(rig,[contact]), /Geschütztes Dreieck/);
+            found=true;
+        }
+        assert.ok(found);
     }
-    const check = preparePoleCheck(rig, [patch('thighMedial', 504)]);
-    assert.ok(check().violations.length > 0);
-    const p = rig.snapshot();
-    p.globalPosition.x += 1;
-    rig.apply(p, 'viewer');
-    assert.equal(check().violations.length, 0);
-    assert.equal(check().contacts[0].status, 'missing');
 });

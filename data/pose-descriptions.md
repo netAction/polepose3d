@@ -1,5 +1,7 @@
 # Beschreibung der Posen
 
+**Aktueller Stand der Galerie.** Alle sieben Haltungen verwenden das barfüßige Rigify-Modell A mit Metallic Wine oder Sport. Die folgenden Beschreibungen dokumentieren auch frühere Variantenwünsche. Hinweise auf Heels, Stiefel, Haare, Editor-Kopplungen und Messfenster der früheren Proportionen gelten nicht für diesen Export. Maßgeblich für die neue Geometrie sind [Rig und Messgrundlage](rig-notes.md) und die [Messwerte](rig-reference.json). Die Beschreibungen sind Zielvorgaben und keine Abnahmeberichte.
+
 Hier stehen die fachlichen Vorgaben für alle Varianten. Pro Variante einen eigenen Abschnitt mit stabiler ID anlegen. Die Felder unter „Vorlage“ kopieren. Keine Knochenrotationen eintragen. Das Ergebnis muss sich an dieser Beschreibung prüfen lassen, auch wenn ein anderes Rig verwendet wird.
 
 **Schreibweise.** Links und rechts gehören der Figur. Für Höhen, Richtungen und Winkel immer Bezugspunkt und Bezugsrahmen nennen. Zwischen „muss“, „bevorzugt“, „frei variierbar“ und „unbekannt“ unterscheiden. Ein ausdrücklich freies Körperteil hat keinen Stangenkontakt. „Unbekannt“ ist keine Erlaubnis, eine tragende Fläche zu erfinden. Bei mehreren möglichen Ausführungen die gewählte Variante abgrenzen. Angaben, die entfallen, als solche kennzeichnen.

@@ -36,7 +36,7 @@ export function contactLimits(region, role) {
 
 // Schutzmaske im untransformierten GLB. Ein Dreieck bleibt auch nach dem
 // Skinning geschützt. Konservativ ganze Dreiecke an den Grenzflächen sperren.
-const pelvis = new Box3(new Vector3(-0.06, 1.145, 0), new Vector3(0.06, 1.27, 0.2));
+const pelvis = new Box3(new Vector3(-0.06, 0.76, 0), new Vector3(0.06, 0.90, 0.2));
 function protection(mesh) {
     const { index, attributes: { position } } = mesh.geometry;
     const mask = new Set();
@@ -45,7 +45,7 @@ function protection(mesh) {
         t.a.fromBufferAttribute(position, index.array[i]);
         t.b.fromBufferAttribute(position, index.array[i + 1]);
         t.c.fromBufferAttribute(position, index.array[i + 2]);
-        if (Math.max(t.a.y, t.b.y, t.c.y) >= 1.86 || pelvis.intersectsTriangle(t)) mask.add(i / 3);
+        if (Math.max(t.a.y, t.b.y, t.c.y) >= 1.39 || pelvis.intersectsTriangle(t)) mask.add(i / 3);
     }
     return mask;
 }
@@ -65,7 +65,7 @@ export function preparePoleCheck(rig, contacts = []) {
         const item = plan.get(mesh);
         if (!item || !Array.isArray(triangles) || !triangles.length) throw new Error('Kontaktfläche fehlt für ' + id);
         const limits = contactLimits(region, role);
-        if (limits.maxMm > 0 && !['Body', 'Bottom', 'Top'].includes(mesh)) {
+        if (limits.maxMm > 0 && !rig.torso.includes(item.mesh)) {
             throw new Error('Keine Kompression auf ' + mesh);
         }
         const patch = { id, mesh, region, role, ...limits };
@@ -107,6 +107,14 @@ export function preparePoleCheck(rig, contacts = []) {
                     result.minGapMm = gapMm;
                     result.triangle = t;
                 }
+            }
+        }
+        // The procedural garment has separate topology and no skin weights.
+        if (rig.suit?.visible) {
+            const gaps = triangleGaps(rig.suit, rig.vertices(rig.suit), pole);
+            for (const [triangle,gap] of gaps.entries()) {
+                const depthMm = -gap * 1000;
+                if (depthMm > epsilonMm) violations.push({ id:null, mesh:rig.suit.name, triangle, depthMm, maxMm:0, excessMm:depthMm });
             }
         }
         for (const result of results.values()) {
