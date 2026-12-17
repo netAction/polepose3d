@@ -1,5 +1,7 @@
 import * as THREE from '../../vendor/three/three.module.js';
 
+import { tailor } from './tailor.js';
+
 // Millimetres in the shoe last. +Z points towards the open toe, +X outwards.
 // The toe joint compensates the pitch so that the ball rests on the platform.
 const pitch=.75, yaw=.225;
@@ -131,6 +133,74 @@ function straps(tris) {
     return [shell.geometry(),trim.geometry()];
 }
 
+// The shaft rides the posed leg, while a rounded, rigid toe box spans the
+// individual toes in last coordinates. The two styles share the entire sole.
+function toeBox() {
+    const shell=surface();
+    // z, centre, half width, edge of sole, crown of vamp
+    const rows=[
+        [13,7,42,-112,-79],[21,7,45,-121,-84],[32,7,47,-130,-89],
+        [44,6,47,-135,-90],[56,5,47,-138,-92],[69,2,45,-138,-96],
+        [81,-2,44,-137,-99],[95,-7,38,-135,-102],[105,-11,30,-133,-105],
+        [112,-13,20,-131,-111],[116,-14,8,-130,-121],[117,-14,.5,-130,-129]
+    ];
+    shell.strip(rows.map(([z,c,w,y,h])=>Array.from({length:25},(_,i)=>{
+        const a=i*PI/24;
+        return [c+w*cos(a),y+(h-y)*Math.pow(sin(a),.55),z];
+    })));
+    return shell.geometry();
+}
+
+function overknees(rig,patent,pair) {
+    const form=rig.fittingForm();
+    const top=p=>639+Math.min(15,p.z*.2);
+    const shaft=tailor(form,p=>Math.min(top(p)-p.y,106-p.z+Math.max(0,p.y-40)),
+        p=>Math.min(3.55,Math.max(1,p.y*.19))+
+            1.6*(1-THREE.MathUtils.smoothstep(top(p)-p.y,12,16)),
+        {detail:7,bounds:p=>p.y<700});
+    const leather=patent.clone();
+    leather.roughness=.13;
+    leather.userData.sticky=true;
+    const shaftMaterial=leather.clone();
+    // Narrow folded cuff and a subtle centre-back welded seam.
+    shaftMaterial.customProgramCacheKey=()=>'patent-shaft';
+    shaftMaterial.onBeforeCompile=shader=>{
+        shader.vertexShader='attribute vec4 pattern; varying vec4 boot;\n'+
+            shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nboot=pattern;');
+        shader.fragmentShader='varying vec4 boot;\n'+shader.fragmentShader.replace(
+            '#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+            float cuff=1.-smoothstep(11.,14.,boot.w);
+            float rear=abs(abs(boot.x)-(126.-.042*boot.y));
+            float seam=(1.-smoothstep(.8,2.4,rear))*(1.-smoothstep(-52.,-35.,boot.z));
+            roughnessFactor+=.11*max(seam,cuff);
+            diffuseColor.rgb*=1.-.27*max(seam,cuff);
+            `);
+    };
+    const mesh=new THREE.Mesh(shaft.geometry,shaftMaterial);
+    mesh.name='Sticky Overknees';
+    mesh.castShadow=true;
+    rig.character.add(mesh);
+    const cap=toeBox();
+    const toes=pair.map(({group})=>{
+        const shoe=new THREE.Mesh(cap,leather);
+        shoe.castShadow=true;
+        group.add(shoe);
+        shoe.updateMatrixWorld(true);
+        return shoe;
+    });
+    let last;
+    function update(frame,visible) {
+        mesh.visible=visible;
+        toes.forEach(m=>m.visible=visible);
+        if (!visible) return;
+        leather.color.copy(patent.color);
+        shaftMaterial.color.copy(patent.color);
+        if (last!==frame) shaft.fit(form.sample());
+        last=frame;
+    }
+    return {mesh,toes,update};
+}
+
 export function createHeels(rig, envMap=null) {
     const patent=new THREE.MeshStandardMaterial({color:0x15121b,roughness:.16,metalness:.18,
         envMap,envMapIntensity:1.55,side:THREE.DoubleSide});
@@ -163,6 +233,7 @@ export function createHeels(rig, envMap=null) {
         }
         return {parts,group,foot,toe,axis,ids,cache:new Map()};
     });
+    let boots;
     const saved=new Map();
     function turn(bone,axis,angle) {
         saved.set(bone,bone.quaternion.clone());
@@ -173,7 +244,8 @@ export function createHeels(rig, envMap=null) {
         for(const [bone,q] of saved) bone.quaternion.copy(q);
         saved.clear();
     }
-    function update({frame,heelKneeExtension=0,heelFootTilt=0},enabled,color) {
+    function update({frame,heelKneeExtension=0,heelFootTilt=0},enabled,color,style='classic') {
+        const tall=enabled && style==='overknee';
         if (enabled && heelKneeExtension) {
             const knee=rig.bones['DEF-shinR'];
             const point=k=>rig.bones['DEF-'+k+'R'].getWorldPosition(new V());
@@ -194,7 +266,11 @@ export function createHeels(rig, envMap=null) {
             if(enabled) turn(toe,axis,-pitch);
         }
         rig.character.updateMatrixWorld(true);
-        if (!enabled) return;
+        rig.fitClothes(enabled && !!(heelKneeExtension || heelFootTilt));
+        if (tall && !boots) boots=overknees(rig,patent,pair);
+        boots?.update(frame,tall);
+        for (const {parts} of pair) parts[1].visible=parts[2].visible=!tall;
+        if (!enabled || tall) return;
         for(const {group,parts,ids,cache} of pair) {
             if (!cache.has(frame)) {
                 const inv=group.matrixWorld.clone().invert().multiply(body.matrixWorld);
@@ -208,5 +284,5 @@ export function createHeels(rig, envMap=null) {
             [parts[1].geometry,parts[2].geometry]=cache.get(frame);
         }
     }
-    return {pair,update,release};
+    return {pair,update,release,get boots() {return boots;}};
 }

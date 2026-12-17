@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Posen | Pole Pose 3D</title>
-    <link rel="stylesheet" href="./viewer.css?v=looks3">
+    <link rel="stylesheet" href="./viewer.css?v=wardrobe4">
     <script type="importmap">
         {
             "imports": {
@@ -13,7 +13,7 @@
             }
         }
     </script>
-    <script type="module" src="./js/viewer.js?v=rigify2"></script>
+    <script type="module" src="./js/viewer.js?v=wardrobe4"></script>
 </head>
 <body>
     <header>
@@ -64,8 +64,37 @@
                         </svg>
                         Sport
                     </label>
+                    <label class="nova">
+                        <input type="radio" name="cut" value="nova">
+                        <svg viewBox="0 0 60 60" aria-hidden="true">
+                            <path fill="currentColor" d="M17 3h6q7 14 14 0h6l6 14H11zM13 29h34l-2 27h-9l-6-20-6 20h-9z"/>
+                            <path d="M13 18l34 7m0-7-34 7"/>
+                        </svg>
+                        Nova <span>Sticky</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="cut" value="gigi">
+                        <svg viewBox="0 0 60 60" aria-hidden="true">
+                            <path fill="currentColor" d="M16 4h5q9 22 18 0h5l5 19H37q-7-11-14 0H11zM12 41q18 14 36 0L34 56h-8Z"/>
+                            <path d="M12 27h36M11 35l12 10m26-10L37 45"/>
+                        </svg>
+                        Gigi
+                    </label>
+                    <label>
+                        <input type="radio" name="cut" value="imogen">
+                        <svg viewBox="0 0 60 60" aria-hidden="true">
+                            <path fill="currentColor" d="M16 4h5q9 22 18 0h5l5 18c-18 2-17 16-2 18L34 56h-8L13 40c15-2 16-16-2-18Z"/>
+                        </svg>
+                        Imogen
+                    </label>
                 </fieldset>
                 <div id="finishes">
+                    <fieldset class="styles footwear">
+                        <legend>Schuhe</legend>
+                        <label><input type="radio" name="footwear" value="bare">Barfuß</label>
+                        <label><input type="radio" name="footwear" value="classic" checked>Heels</label>
+                        <label title="Sticky · Lack"><input type="radio" name="footwear" value="overknee">Overknees</label>
+                    </fieldset>
                     <fieldset class="styles">
                         <legend>Hautfinish</legend>
                         <label><input type="radio" name="styleLevel" value="0">Puppe</label>

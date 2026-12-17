@@ -2,7 +2,7 @@
   "units": "m",
   "sha256": {
     "assets/models/RealisticFemale.glb": "6258f35085ad5d23cc5b15baa7b8c77239304781c374dd33ba2d86f874311dd6",
-    "assets/models/character.js": "b0a356f1fbdd3827678d100dbbdb4fe472ff32efadab8803e12c82a3c8bd1ced",
+    "assets/models/character.js": "1c70d69a366b35186508acd956ae1ac576e623c0b7c54590cc647e182f13c0e6",
     "assets/models/wine.js": "d2f5169115c951a35bee6d0f5bb5afd96a512c418846d17711f2487f3b3750b3",
     "assets/models/blender/RigifyBase.blend": "74d05dfa444d6ba32aa8305b9674f4e075ae3835048f96d141d305ad632fa489",
     "assets/models/blender/build-gallery.py": "dfcb54c59b434715e7a1d9b4892127a97b1d6ba3bac879a5de59b1ff904773b6",

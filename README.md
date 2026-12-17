@@ -8,7 +8,17 @@ Die Galerie lädt nur [RealisticFemale.glb](assets/models/RealisticFemale.glb). 
 
 [poses.js](data/poses.js) ordnet den neun Haltungen die Frames des Exports zu. [character.js](assets/models/character.js) wendet sie ohne Änderungen am Körpernetz an. Sport ist die im Modell enthaltene Materialbelegung. [Metallic Wine](assets/models/wine.js) ist ein eigenständiges Netz mit begrenzter Querbreite, dessen Geometrie pro Haltung berechnet und wiederverwendet wird.
 
-Unter **Outfit** bleiben Schnitt, Farben und Hautfinish beim Posenwechsel erhalten. Die [Gesichtsmaterialien](poses/js/portrait.js) erzeugen Iris, Brauen und Make-up direkt im Shader. Bei „Puppe“ sind auch die Augen einfarbig. Ein Doppelklick auf die Ansicht setzt Drehung und Zoom zurück.
+Unter **Outfit** bleiben Schnitt, Schuhe, Farben und Hautfinish beim Posenwechsel erhalten. Das erste Farbfeld wählt jeweils die Originalfarbe des Schnitts.
+
+| Schnitt | Merkmale |
+| --- | --- |
+| [Nova Sticky](https://www.polesportshop.de/Nova-Polewear-Seamless-Sticky-Leggings-Lila) | Leggings mit hohem Bund, Grip-Muster, Racerback und vorne wie hinten gekreuzten Bändern |
+| [Gigi](https://www.polesportshop.de/Paradise-Chick-Shorts-Gigi-Butterfly-Schwarz) | Zweiteiler mit seitlich offenen Shorts und Ausschnitten vorne und hinten am Top |
+| [Imogen](https://www.polesportshop.de/Lunalae-Bodysuit-Imogen-Diamante-Schwarz) | Body mit Strassmuster, tiefem Rückenausschnitt und freier Taille an beiden Seiten |
+
+Die [Schnittmuster](assets/models/polewear.js) sind eigene Annäherungen an die verlinkten Fotos. [tailor.js](assets/models/tailor.js) schneidet separate Stoffflächen am Grundmodell zu und verankert sie über baryzentrische Koordinaten auf dessen Dreiecken. Die zusätzliche Dicke nimmt an der Pole ab. Die Overknees nutzen dieselbe Sohle, denselben Absatz und dieselben Gelenkstellungen wie die klassischen Heels. Schaft und Kappe ersetzen die Riemchen. Nova und die Lackstiefel gelten in der Galerie als griffig. Eine dynamische Reibungs- oder Stoffsimulation findet nicht statt.
+
+Die [Gesichtsmaterialien](poses/js/portrait.js) erzeugen Iris, Brauen und Make-up direkt im Shader. Bei „Puppe“ sind auch die Augen einfarbig. Ein Doppelklick auf die Ansicht setzt Drehung und Zoom zurück.
 
 [Dutt](assets/models/bun.js) und [Pole Heels](assets/models/heels.js) sind abschaltbare, lokal erzeugte Netze. Die Heels passen die Zehengelenke an das Plateau an. Beim Back Hook Spin öffnet sich zusätzlich das freie rechte Knie um 16°, damit sich die Schuhe nicht schneiden. Bei Cupid kippt der linke Fuß mit Plateau um 3,75° nach außen, sodass der seitliche Sohlenrand den Kontakt des Vorfußes übernimmt. Ohne Schuhe gelten die unveränderten Frames aus der Messreferenz. [Studioreflexe](poses/js/finish.js) für Chrom und Lack entstehen aus einer einmal erzeugten Umgebungskarte.
 

@@ -12,7 +12,7 @@ const palettes = [
         ]
     },
     {
-        name: 'shoes', label: 'Heels', switchName:'heelsOn',
+        name: 'shoes', label: 'Lackfarbe',
         finishes: [
             ['Schwarz','#16121b'],['Bordeaux','#741332'],['Kirschrot','#c11830'],
             ['Champagner','#d0a675'],['Perlmutt','#e9e6f4'],['Nachtblau','#193b69']
@@ -62,7 +62,8 @@ function addPalette(form, {name, label, finishes, switchName}) {
     row.className = 'swatches';
     group.append(legend, row);
     const container=form.querySelector('#finishes');
-    container.insertBefore(group,['fabric','shoes','skin'].includes(name)?container.querySelector('.styles'):null);
+    const before=name==='fabric'?'.footwear':['shoes','skin'].includes(name)?'.styles:not(.footwear)':null;
+    container.insertBefore(group,before?container.querySelector(before):null);
 
     for (const [i, [title, color, roughness=.48]] of finishes.entries()) {
         const swatch = document.createElement('label');
@@ -81,9 +82,10 @@ function addPalette(form, {name, label, finishes, switchName}) {
     }
     return () => {
         const [title, color, roughness=.48, metalness=0] = finishes[form.elements[name].value];
+        group.hidden=name==='shoes' && form.elements.footwear.value==='bare';
         const visible=(!switchName || form.elements[switchName].checked) &&
             (name!=='iris' || form.elements.styleLevel.value!=='0');
-        current.value = visible ? title : name==='shoes'?'Barfuß':name==='iris'?'Einfarbig':'Ohne';
+        current.value = visible ? title : name==='iris'?'Einfarbig':'Ohne';
         row.hidden=!visible;
         return { color, roughness, metalness };
     };
@@ -105,9 +107,12 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
         bun.root.visible=form.elements.bunOn.checked;
         bun.setColor(hairColor);
         portrait(Number(form.elements.styleLevel.value),iris().color,hairColor);
-        heels.update(current,form.elements.heelsOn.checked,shoes().color);
+        const style=form.elements.footwear.value;
+        heels.update(current,style!=='bare',shoes().color,style);
         const finish = fabric();
-        if (cut === 'wine') {
+        if (rig.outfit) {
+            rig.outfit.material.setValues(finish);
+        } else if (cut === 'wine') {
             const [main, binding] = rig.suit.material;
             main.setValues(finish);
             binding.setValues(finish);
@@ -128,10 +133,16 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
     // The first swatch selects the original finish for each cut.
     const first = form.elements.fabric[0];
     function refresh() {
-        const sport = form.elements.cut.value === 'sport';
-        const preset = palettes[0].finishes[0];
-        preset[0] = sport ? 'Petrol · Sport' : 'Weinrot · Metallic';
-        preset[1] = sport ? '#2d7376' : '#941639';
+        const preset = {
+            wine:['Weinrot · Metallic','#941639',.32,.26],
+            sport:['Petrol · Sport','#2d7376',.63,0],
+            nova:['Lila · Sticky','#56416f',.48,.06],
+            gigi:['Schwarz · Mesh','#17151d',.65,0],
+            imogen:['Schwarz · Strass','#10151c',.48,.07]
+        }[form.elements.cut.value];
+        palettes[0].finishes[0]=preset;
+        first.parentElement.style.setProperty('--shine',(18+preset[2]*70)+'%');
+        first.parentElement.style.setProperty('--light','rgb(255 255 255 / '+(.9-preset[2])+')');
         first.parentElement.style.setProperty('--color',preset[1]);
         first.parentElement.title = preset[0];
         first.setAttribute('aria-label',preset[0]);

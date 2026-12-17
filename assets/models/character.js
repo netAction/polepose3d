@@ -1,9 +1,11 @@
 import * as THREE from '../../vendor/three/three.module.js';
+import { dressForm } from './tailor.js';
+import { polewear, cuts } from './polewear.js';
 import { wineSuit } from './wine.js';
 
 export const modelUrl = new URL('./RealisticFemale.glb', import.meta.url);
 
-export function createCharacter({scene, animations: [clip]}) {
+export function createCharacter({scene, animations: [clip]}, envMap=null) {
     const bones = {}, meshes = [], torso = [], original = new Map();
     scene.traverse(node => {
         if (node.isBone) bones[node.name] = node;
@@ -26,7 +28,15 @@ export function createCharacter({scene, animations: [clip]}) {
     const times = clip.tracks[0].times;
     const character = new THREE.Group();
     character.add(scene);
-    let frame, wine;
+    let frame, wine, form, selected;
+    const wardrobe=new Map();
+    function fittingForm() {
+        return form ??= dressForm(torso);
+    }
+    // Fit after the shoe adjustments, including changes to the shin.
+    function fitClothes(heels=false) {
+        if (selected) selected.update(frame+':'+heels);
+    }
     function apply(pose, cut='wine') {
         if (!Number.isInteger(pose.frame) || pose.frame < 1 || pose.frame > times.length)
             throw new RangeError('Unbekannter Rigify-Frame');
@@ -38,17 +48,26 @@ export function createCharacter({scene, animations: [clip]}) {
         // Outfit geometry is local to the character, independent of camera orbit.
         character.matrixWorld.identity();
         scene.updateMatrixWorld(true);
-        const dressed = cut === 'wine';
+        const dressed = cut !== 'sport';
         for (const [mesh, material] of original) mesh.material = dressed ? skin : material;
-        if (dressed) {
+        if (cut === 'wine') {
             if (!wine) {
                 wine = wineSuit(torso);
                 character.add(wine.suit);
             }
             wine.update(frame);
         }
-        if (wine) wine.suit.visible = dressed;
+        if (wine) wine.suit.visible = cut==='wine';
+        if (Object.hasOwn(cuts,cut) && !wardrobe.has(cut)) {
+            const outfit=polewear(fittingForm(),cut,envMap);
+            character.add(outfit.suit);
+            wardrobe.set(cut,outfit);
+        }
+        selected=wardrobe.get(cut);
+        for (const outfit of wardrobe.values()) outfit.suit.visible=selected===outfit;
+        fitClothes();
         character.updateWorldMatrix(true, true);
     }
-    return { character, bones, meshes, torso, skin, sport, apply, times, get suit() { return wine?.suit; } };
+    return { character, bones, meshes, torso, skin, sport, apply, times, fittingForm, fitClothes,
+        get outfit() { return selected; }, get suit() { return wine?.suit; } };
 }

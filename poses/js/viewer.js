@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createCharacter, modelUrl } from '../../assets/models/character.js';
+import { createCharacter, modelUrl } from '../../assets/models/character.js?v=wardrobe4';
 import { createStage, stageHeight } from '../../assets/stage.js';
 import { fullPoses } from '../../data/poses.js?v=rigify2';
-import { setupLooks } from './looks.js?v=looks3';
+import { setupLooks } from './looks.js?v=wardrobe4';
 import { reflectionStudio } from './finish.js';
-import { createHeels } from '../../assets/models/heels.js';
+import { createHeels } from '../../assets/models/heels.js?v=wardrobe4';
 import { createBun } from '../../assets/models/bun.js';
 import { createPortrait } from './portrait.js';
 import { setupStudio } from './studio.js';
@@ -30,7 +30,7 @@ async function startViewer() {
     // Keep stage, pole and garment in the same fixed coordinate space.
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .01, 20);
     const render = () => renderer.render(scene, camera);
-    const rig = createCharacter(await new GLTFLoader().loadAsync(modelUrl.href));
+    const rig = createCharacter(await new GLTFLoader().loadAsync(modelUrl.href),envMap);
     scene.add(rig.character);
     rig.apply({frame:1},'sport');
     const controls = new OrbitControls(camera, canvas);

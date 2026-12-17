@@ -1,0 +1,136 @@
+import * as THREE from '../../vendor/three/three.module.js';
+
+// Work in bind-space millimetres. Weld the GLB's UV and material seams so
+// the offset normals agree even at the boundary of the original sportswear.
+const V = THREE.Vector3;
+export function dressForm(meshes) {
+    const points=[], faces=[], welded=new Map();
+    for (const mesh of meshes) {
+        const {index,attributes:{position}}=mesh.geometry;
+        const ids=[];
+        for (let i=0;i<position.count;i++) {
+            const p=new V().fromBufferAttribute(position,i).multiplyScalar(1000);
+            if (Math.abs(p.x)>205 || p.y>1430) continue;
+            const key=p.toArray().map(n=>Math.round(n*1000)).join('/');
+            if (!welded.has(key)) {
+                welded.set(key,points.length);
+                points.push({mesh,i,p});
+            }
+            ids[i]=welded.get(key);
+        }
+        for (let i=0;i<index.count;i+=3) {
+            const face=[ids[index.getX(i)],ids[index.getX(i+1)],ids[index.getX(i+2)]];
+            if (!face.includes(undefined)) faces.push(face);
+        }
+    }
+    function sample() {
+        const positions=points.map(({mesh,i})=>mesh.getVertexPosition(i,new V()).applyMatrix4(mesh.matrixWorld));
+        const normals=points.map(()=>new V()), n=new V();
+        for (const [a,b,c] of faces) {
+            THREE.Triangle.getNormal(positions[a],positions[b],positions[c],n);
+            normals[a].add(n); normals[b].add(n); normals[c].add(n);
+        }
+        normals.forEach(v=>v.normalize());
+        // Compress only the offset at the gallery's 44 mm pole. Interpolate
+        // the scale from the same vertices as the normals to avoid cracks.
+        const compression=positions.map(p=>.23+.77*THREE.MathUtils.smoothstep(
+            Math.hypot(p.x,p.z),.023,.043));
+        return {positions,normals,compression};
+    }
+    return {points,faces,sample};
+}
+
+// A positive field is fabric. Subdivide only near the cut line, then clip
+// the triangle against it. Store barycentric anchors, never nearest bones.
+export function tailor(form, field, lift, {detail=6, bounds=()=>true}={}) {
+    const samples=[], index=[], coords=[], borders=[];
+    function vertex(ids,w,p,d) { return {ids,w,p,d}; }
+    function along(a,b,t) {
+        const p=a.p.clone().lerp(b.p,t);
+        return vertex(a.ids,a.w.clone().lerp(b.w,t),p,field(p));
+    }
+    const lookup=new Map();
+    function add(a) {
+        const {x,y,z}=a.p;
+        const key=Math.round(x*1000)+'/'+Math.round(y*1000)+'/'+Math.round(z*1000);
+        if(lookup.has(key)) return lookup.get(key);
+        lookup.set(key,samples.length);
+        const i=samples.length;
+        samples.push(a);
+        coords.push(a.p.x,a.p.y,a.p.z,Math.max(0,a.d));
+        return i;
+    }
+    function cut(a,b,c) {
+        const size=Math.sqrt(Math.max(a.p.distanceToSquared(b.p),a.p.distanceToSquared(c.p),b.p.distanceToSquared(c.p)));
+        const hi=Math.max(a.d,b.d,c.d),lo=Math.min(a.d,b.d,c.d);
+        if (hi < -size*1.8) return;
+        if (size>detail && lo<size*1.8) {
+            const ab=along(a,b,.5),bc=along(b,c,.5),ca=along(c,a,.5);
+            cut(a,ab,ca); cut(ab,b,bc); cut(ca,bc,c); cut(ab,bc,ca);
+            return;
+        }
+        if (hi<=0) return;
+        const poly=[],edge=[];
+        const tri=[a,b,c];
+        for(let i=0;i<3;i++) {
+            const v=tri[i], next=tri[(i+1)%3];
+            if (v.d>0) poly.push(add(v));
+            if ((v.d>0)!==(next.d>0)) {
+                const end=along(v,next,v.d/(v.d-next.d));
+                end.d=0;
+                const id=add(end);
+                poly.push(id);
+                // The outside face winds from the leaving point to the entering one.
+                edge[v.d>0?0:1]=id;
+            }
+        }
+        for (let i=2;i<poly.length;i++) index.push(poly[0],poly[i-1],poly[i]);
+        if (edge.length===2) borders.push(edge);
+    }
+    for(const ids of form.faces) {
+        const points=ids.map(i=>form.points[i].p);
+        if (!points.some(bounds)) continue;
+        cut(...points.map((p,j)=>vertex(ids,new V().setComponent(j,1),p,field(p))));
+    }
+    const outer=samples.length;
+    for(const [a,b] of borders) {
+        const u=samples.length,v=u+1;
+        samples.push(samples[a],samples[b]);
+        for(const i of [a,b]) coords.push(...samples[i].p.toArray(),0);
+        index.push(b,a,u,b,u,v);
+    }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('pattern',new THREE.Float32BufferAttribute(coords,4));
+    for (const name of ['position','normal'])
+        geometry.setAttribute(name,new THREE.BufferAttribute(new Float32Array(samples.length*3),3));
+    geometry.setIndex(index);
+    const p=new V(),n=new V();
+    function fit({positions,normals,compression}) {
+        const {position,normal}=geometry.attributes;
+        for(let k=0;k<samples.length;k++) {
+            const {ids,w,p:rest,d}=samples[k];
+            p.set(0,0,0); n.set(0,0,0);
+            for(let j=0;j<3;j++) {
+                p.addScaledVector(positions[ids[j]],w.getComponent(j));
+                n.addScaledVector(normals[ids[j]],w.getComponent(j)*compression[ids[j]]);
+            }
+            // Linear interpolation of offset vertices keeps all subdivisions
+            // on the same plane, including edges shared across detail levels.
+            p.addScaledVector(n,.001*(k<outer?lift(rest,d):.05));
+            n.normalize();
+            position.setXYZ(k,p.x,p.y,p.z);
+            normal.setXYZ(k,n.x,n.y,n.z);
+        }
+        // Keep the side of the hem distinct from the face of the cloth.
+        for(let i=0;i<borders.length;i++) {
+            const [a,b]=borders[i], u=outer+2*i;
+            p.fromBufferAttribute(position,b).sub(n.fromBufferAttribute(position,a));
+            n.fromBufferAttribute(normal,a).cross(p).normalize().negate();
+            normal.setXYZ(u,n.x,n.y,n.z);
+            normal.setXYZ(u+1,n.x,n.y,n.z);
+        }
+        position.needsUpdate=normal.needsUpdate=true;
+        geometry.computeBoundingSphere();
+    }
+    return {geometry,fit};
+}
