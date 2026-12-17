@@ -1,0 +1,407 @@
+{
+  "name": "Cupid",
+  "depthCheckPassed": true,
+  "contacts": [
+    {
+      "id": "R-calf",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "calf",
+      "role": "load",
+      "targetMm": [
+        2,
+        4
+      ],
+      "maxMm": 6,
+      "minGapMm": -2.736109656418944,
+      "triangle": 5917,
+      "targetErrorMm": 0,
+      "status": "ok"
+    },
+    {
+      "id": "L-forefoot",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "rigid",
+      "role": "load",
+      "targetMm": [
+        0,
+        0
+      ],
+      "maxMm": 0,
+      "minGapMm": 0.3748385081856001,
+      "triangle": 9281,
+      "targetErrorMm": 0.3748385081856001,
+      "status": "ok"
+    },
+    {
+      "id": "R-kneeBack",
+      "mesh": "GEO-body_female_realistic_3",
+      "region": "kneeBack",
+      "role": "clamp",
+      "targetMm": [
+        2,
+        5
+      ],
+      "maxMm": 8,
+      "minGapMm": -3.052493054404831,
+      "triangle": 207,
+      "targetErrorMm": 0,
+      "status": "ok"
+    }
+  ],
+  "violations": [],
+  "heels": {
+    "depthCheckPassed": true,
+    "contacts": [
+      {
+        "id": "R-calf",
+        "mesh": "GEO-body_female_realistic_1",
+        "region": "calf",
+        "role": "load",
+        "targetMm": [
+          2,
+          4
+        ],
+        "maxMm": 6,
+        "minGapMm": -2.736109656418944,
+        "triangle": 5917,
+        "targetErrorMm": 0,
+        "status": "ok"
+      },
+      {
+        "id": "R-kneeBack",
+        "mesh": "GEO-body_female_realistic_3",
+        "region": "kneeBack",
+        "role": "clamp",
+        "targetMm": [
+          2,
+          5
+        ],
+        "maxMm": 8,
+        "minGapMm": -3.052493054404831,
+        "triangle": 207,
+        "targetErrorMm": 0,
+        "status": "ok"
+      }
+    ],
+    "violations": []
+  },
+  "soleGapMm": 0.43695065977540637,
+  "contactSpreadDeg": {
+    "R-calf": 66.00428501503164,
+    "L-forefoot": 26.07534187219428,
+    "R-kneeBack": 73.42460999019083
+  },
+  "measurements": [
+    {
+      "id": "HAKEN",
+      "key": "shinR.x",
+      "interval": [
+        -165,
+        -110
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": -137.82521003903548,
+      "result": "pass"
+    },
+    {
+      "id": "HAKEN",
+      "key": "shinR.y - thighR.y",
+      "interval": [
+        55,
+        125
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 90.41529842037266,
+      "result": "pass"
+    },
+    {
+      "id": "HAKEN",
+      "key": "kneeR",
+      "interval": [
+        95,
+        125
+      ],
+      "unit": "deg",
+      "priority": "P1",
+      "actual": 108.5606872356169,
+      "result": "pass"
+    },
+    {
+      "id": "HAKEN",
+      "key": "footR.z",
+      "interval": [
+        -300,
+        -180
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": -240.8180234430744,
+      "result": "pass"
+    },
+    {
+      "id": "FUSS",
+      "key": "kneeL",
+      "interval": [
+        0,
+        3
+      ],
+      "unit": "deg",
+      "priority": "P1",
+      "actual": 2.400358889308265,
+      "result": "pass"
+    },
+    {
+      "id": "FUSS",
+      "key": "soleGap",
+      "interval": [
+        0,
+        2
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 0.43695065977540637,
+      "result": "pass"
+    },
+    {
+      "id": "FUSS",
+      "key": "footL.y",
+      "interval": [
+        500,
+        600
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 545.5686865361747,
+      "result": "pass"
+    },
+    {
+      "id": "LINIE",
+      "key": "handR.y - spine006.y",
+      "interval": [
+        220,
+        520
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 393.89795436592567,
+      "result": "pass"
+    },
+    {
+      "id": "LINIE",
+      "key": "handL.x - upper_armL.x",
+      "interval": [
+        300,
+        490
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 370.5250463166367,
+      "result": "pass"
+    },
+    {
+      "id": "LINIE",
+      "key": "thighR.y - thighL.y",
+      "interval": [
+        80,
+        160
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 121.55556678771973,
+      "result": "pass"
+    }
+  ],
+  "views": {
+    "projection": "Orthografischer Geometriecheck, Daten aus GLB und Viewer. Je Feld [Azimut ab +Z, Elevation, Ziel XYZ in m, Bildbreite in m], Winkel in Grad. Nahansichten mit vorderer Schnittebene bei 196 mm vor dem Ziel.",
+    "overview": [
+      [
+        0,
+        0,
+        [
+          0.54,
+          1.34,
+          -0.03
+        ],
+        2.29
+      ],
+      [
+        90,
+        0,
+        [
+          0.54,
+          1.34,
+          -0.03
+        ],
+        2.29
+      ],
+      [
+        180,
+        0,
+        [
+          0.54,
+          1.34,
+          -0.03
+        ],
+        2.29
+      ],
+      [
+        -90,
+        0,
+        [
+          0.54,
+          1.34,
+          -0.03
+        ],
+        2.29
+      ],
+      [
+        30,
+        45,
+        [
+          0.54,
+          1.34,
+          -0.03
+        ],
+        2.29
+      ],
+      [
+        -35,
+        -40,
+        [
+          0.54,
+          1.34,
+          -0.03
+        ],
+        2.29
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        0,
+        [
+          0,
+          1.392,
+          0
+        ],
+        0.5
+      ],
+      [
+        -92,
+        8,
+        [
+          0,
+          1.392,
+          0
+        ],
+        0.52
+      ],
+      [
+        0,
+        86,
+        [
+          0,
+          1.392,
+          0
+        ],
+        0.62
+      ],
+      [
+        -80,
+        0,
+        [
+          0,
+          0.385,
+          0
+        ],
+        0.47
+      ],
+      [
+        10,
+        -20,
+        [
+          0,
+          0.385,
+          0
+        ],
+        0.42
+      ],
+      [
+        135,
+        10,
+        [
+          0,
+          0.385,
+          0
+        ],
+        0.5
+      ]
+    ],
+    "foot": [
+      [
+        -80,
+        0,
+        [
+          0,
+          0.385,
+          0
+        ],
+        0.47
+      ],
+      [
+        10,
+        -20,
+        [
+          0,
+          0.385,
+          0
+        ],
+        0.42
+      ],
+      [
+        135,
+        10,
+        [
+          0,
+          0.385,
+          0
+        ],
+        0.5
+      ]
+    ]
+  },
+  "candidateSha256": "6bf17241b2fddf177af6d79e589132d07c0d0545e2612959bfb3813d00a8dd95",
+  "method": "triangleGaps und preparePoleCheck, verformte Oberflächen in Weltkoordinaten, Kontaktfelder mit 16 Unterteilungen pro Dreiecksseite. Kontakte in mm. Winkel der Gelenke in Grad gegenüber voller Streckung.",
+  "visual": {
+    "result": "pass",
+    "views": "views/overview.png, views/contacts.png, views/foot.png",
+    "observations": "Haken und langer Gegenhalt sichtbar. Rechter Fuß bleibt hinter der Pole frei. Seitenansichten trennen Wade und hinteren Oberschenkel."
+  },
+  "geometry": {
+    "method": "Vergleich mit Probelauf an Körper und Body in allen 14 Frames, Dreiecksschnitte an nicht benachbarten Körperregionen, Body, Haaren und Schuhen.",
+    "maxExportDeviationMm": 0,
+    "previousFramesMaxMm": 0.002514,
+    "localSkinFolds": [
+      "rechtes Knie",
+      "rechte Schulter"
+    ],
+    "excluded": "Gelenknahe Falten im selben Hautnetz sowie Ansatz des Dutts am Kopf. Keine Kollision getrennter Gliedmaßen beobachtet.",
+    "limits": "Statisches Rig, keine Dynamik, Haftreibung oder Kraftmessung. Keine klinische Validierung."
+  },
+  "conditions": {
+    "P0": "pass",
+    "P1": "pass",
+    "P2": "Kontakt-Tiefenziele siehe targetErrorMm. Weichgewebe nur angenähert."
+  },
+  "floorGapBareM": 0.2205368,
+  "extraMeshesMinGapMm": {
+    "hair": 629.1738841818487,
+    "shoes": [
+      0.43695065977540637,
+      164.797449819851
+    ]
+  },
+  "extraMeshesFloorM": 0.17591818501869086
+}

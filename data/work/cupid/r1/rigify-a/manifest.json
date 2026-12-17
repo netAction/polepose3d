@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "cupid",
+  "revision": "r1",
+  "run": "rigify-a",
+  "solver": "Blender 5.1.2, Rigify A, build-gallery.py",
+  "randomSeed": null,
+  "units": "m, rad, XYZ, XYZW, abweichende Einheiten an Messfeldern",
+  "status": "approved",
+  "reason": "Modellprüfung der statischen Galeriepose, Einschränkungen in checks.json.",
+  "descriptionSHA256": "7ddcf314dc35872f1bd11b9fe6ceddc3e55e557ce6b4d9e2b2754bfd7d0a0687",
+  "sha256": {
+    "data/rig-reference.json": "4a9271f5342a962b4ebadb74ad52b4287da07a5e323663b70fb8a5648ce88869",
+    "data/pole-contacts.mjs": "6509299fe429f0e943c710d5d1890880e3307b5e22f53b26faea0290ea0e83b8",
+    "assets/models/blender/build-gallery.py": "dfcb54c59b434715e7a1d9b4892127a97b1d6ba3bac879a5de59b1ff904773b6",
+    "assets/models/blender/rig_controls.py": "fc56426441fc6eb7b6d82c42742fa6df04ba98d71d447687f77921eac7597f99",
+    "assets/models/heels.js": "d3e772692ec98a406e7e434222745fe24341e4418d10974412fca525aa29876c",
+    "assets/models/bun.js": "845dc8fb26d3c6e355794c10ac910777c01c8ef1c2cf2df28b8b09eb037d94a4",
+    "data/work/calibration/4a9271f5342a962b4ebadb74ad52b4287da07a5e323663b70fb8a5648ce88869/joints.json": "3bb306fcb76de4d7faa44b236ad301fbafb0b310dd8ef4d601cbfa53bab1d007",
+    "data/work/calibration/4a9271f5342a962b4ebadb74ad52b4287da07a5e323663b70fb8a5648ce88869/surfaces.json": "c6dee20ae094366d64178575b88632c6a4d5d526778fb1e0a6e23814d99996dc",
+    "data/work/calibration/4a9271f5342a962b4ebadb74ad52b4287da07a5e323663b70fb8a5648ce88869/grips/basic-l.json": "7958737b2b78546af5a2c0a952952b0df26a6d116740ad3efb08c215b84a0c9e",
+    "data/work/calibration/4a9271f5342a962b4ebadb74ad52b4287da07a5e323663b70fb8a5648ce88869/grips/basic-r.json": "68b423d896a2f1d0834bf68d2c3338941fa15c2d366ab0c75ac025e875c9d73b"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "frame": 14,
+  "template": "Peter Pan, Frame 5, hand.L, Original oder Spiegelung",
+  "side": "R",
+  "units": "m, rad",
+  "radius": 0.022,
+  "position": [
+    0.07987610125159181,
+    1.560895741511686,
+    -0.02441233488446242
+  ],
+  "worldRotation": [
+    -0.5020968157952822,
+    0.5820470070881604,
+    0.3116743610497631,
+    0.5585514729620958
+  ],
+  "axisOrigin": [
+    0,
+    1.560895741511686,
+    0
+  ],
+  "axis": [
+    0,
+    1,
+    0
+  ],
+  "radial": [
+    0.07987610125159181,
+    0,
+    -0.02441233488446242
+  ],
+  "contacts": [
+    {
+      "id": "R-fingers",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "fingers",
+      "role": "load",
+      "targetMm": [
+        1,
+        2
+      ],
+      "maxMm": 3,
+      "minGapMm": -2.0181821149881234,
+      "triangle": 7265,
+      "targetErrorMm": 0.018182114988123388,
+      "status": "ok"
+    },
+    {
+      "id": "R-thumb",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "thumb",
+      "role": "load",
+      "targetMm": [
+        1,
+        2
+      ],
+      "maxMm": 3,
+      "minGapMm": -0.09500535712974462,
+      "triangle": 7425,
+      "targetErrorMm": 0.9049946428702553,
+      "status": "ok"
+    },
+    {
+      "id": "R-palm",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "palm",
+      "role": "load",
+      "targetMm": [
+        1,
+        3
+      ],
+      "maxMm": 4,
+      "minGapMm": -3.5728922795068807,
+      "triangle": 8177,
+      "targetErrorMm": 0.5728922795068807,
+      "status": "ok"
+    }
+  ],
+  "coverageDeg": {
+    "R-fingers": 132.68450342548888,
+    "R-thumb": 41.3097492907615,
+    "R-palm": 79.70599966792275
+  }
+}

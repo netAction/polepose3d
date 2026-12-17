@@ -117,10 +117,47 @@ def jasmine():
     arm('L',896,(1,-.17),(135,1056,-20),True)
     limb('R',True,web((210,241,106)),web((147,236,100)))
 
-scene.frame_end=12
+def split_grip(s,radial,hint,down,angle,roll=0):
+    # Solve wrist height for the desired bend at the elbow.
+    p = point('upper_arm.'+s)
+    q = web((radial[0],0,radial[1])).normalized() * math.hypot(handle.x,handle.y)
+    a,b = [pb[k+'_fk.'+s].bone.length*1000 for k in ('upper_arm','forearm')]
+    h = math.sqrt(a*a+b*b+2*a*b*math.cos(math.radians(angle))-(p.x-q.x)**2-(p.y-q.y)**2)
+    arm(s,p.z+(-h if down else h),radial,hint,down,roll)
+
+def long_leg(side,axis,hint):
+    # Preserve the knee plane with a small residual bend at full extension.
+    a,b = [pb[k+'_fk.'+side].bone.length*1000 for k in ('thigh','shin')]
+    length = math.sqrt(a*a+b*b+2*a*b*math.cos(math.radians(2.4)))
+    u,v = bend(V((0,0,0)),web(axis).normalized()*length,web(hint),a,b)
+    limb(side,False,u,v)
+
+def cupid():
+    start((314,1285,133.4),(75,-66,0),(66,75,0),(82,-56,0),(56,82,-10),(21,12),-18)
+    leg('R',(-381,90,-84),(144,-200,-290))
+    long_leg('L',(-339.14,-678.49,-191.12),(-171.865,-353.009,-87.453))
+    limb('R',True,web((-120,210,90)),web((-76,210,108)))
+    limb('L',True,web((180,-158,44)),web((185,-137,81)))
+
+def ayesha():
+    start((540,1545,0),(0,0,-1),(-64,-77,0),(19,-42,-312),(-41,-92,0),(23,11),0)
+    for s,sign in [('L',-1),('R',1)]:
+        long_leg(s,(-264,-46,737*sign),(-148,-23,375*sign))
+    split_grip('L',(.809,-.588),(179.7,872.4,-83.5),True,2.2,0)
+    split_grip('R',(.848,.530),(182,1360,315),False,32,-35)
+    # Turn the complete solution around the pole for the opening view.
+    pb['root'].matrix=R(Z,49).to_4x4() @ pb['root'].matrix
+    update()
+
 scene.frame_set(7)
 record(7)
-for i,(title,fn) in enumerate([('Back Hook Spin',hook),('Hello Boys (Wrist Sit)',wrist),('Forearm Stand',forearm),('Pole Sit',sit),('Jasmine',jasmine)],8):
+gallery = [
+    ('Back Hook Spin',hook), ('Hello Boys (Wrist Sit)',wrist),
+    ('Forearm Stand',forearm), ('Pole Sit',sit), ('Jasmine',jasmine),
+    ('Cupid',cupid), ('Ayesha',ayesha)
+]
+scene.frame_end = 7 + len(gallery)
+for i,(title,fn) in enumerate(gallery,8):
     print('POSE',title)
     fn()
     record(i)
@@ -141,4 +178,3 @@ bpy.ops.export_scene.gltf(
     export_def_bones=True, export_animations=True, export_animation_mode='SCENE',
     export_frame_range=True, export_force_sampling=True, export_rest_position_armature=True,
     export_optimize_animation_size=False, export_influence_nb=4, export_materials='EXPORT')
-

@@ -33,9 +33,9 @@ function distances() {
     return { gaps, floor };
 }
 
-test('Eine Figur, sieben unterschiedliche Standbilder, keine alten Winkel',()=>{
+test('Eine Figur, neun unterschiedliche Standbilder, keine alten Winkel',()=>{
     assert.equal(Object.keys(rig.bones).length,73);
-    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,7);
+    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,9);
     assert.equal(rig.torso.reduce((n,m)=>n+m.geometry.index.count/3,0),21160);
     assert.throws(()=>rig.apply({frame:0}));
     assert.throws(()=>rig.apply({frame:rig.times.length+1}));
@@ -49,7 +49,9 @@ const anchors = {
     'Forearm Stand':['shinL001','shinR001'],
     'Pole Sit':['digitsL','thighR','thighL'],
     'Peter Pan':['digitsL','spine002','thighR','shinR'],
-    'Jasmine':['digitsL','shinR','thighR001','thighL']
+    'Jasmine':['digitsL','shinR','thighR001','thighL'],
+    'Cupid':['thighR001','shinR','toeL'],
+    'Ayesha':['digitsL','digitsR']
 };
 for (const [name,pose] of Object.entries(fullPoses)) {
     test(name+' · Rigify, Kontaktregionen, Bühne und Wechsel des Outfits',()=>{

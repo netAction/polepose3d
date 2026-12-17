@@ -148,13 +148,17 @@ export function winePattern(rest, triangles) {
         strip.unshift({mid:around(180,852+35*t),half:mix(10.3,20,t)});
     }
     panel('Gusset',12,strip.length-1,(u,t)=>{
-        const j = Math.round(t*(strip.length-1)), {mid,half}=strip[j];
+        const j = Math.round(t*(strip.length-1)), {mid}=strip[j];
+        // Ease the back into the existing crease. Use rest coordinates so
+        // the taper stays on the same fabric even in an inverted split.
+        const tuck = (1-smooth(840,884,mid.rest.y))*(1-smooth(-55,-18,mid.rest.z));
+        const half = mix(strip[j].half,3.8,tuck);
         const end = smooth(0,1,Math.max(1-j/12,1-(strip.length-1-j)/12));
         const angle = Math.atan2(half*u,Math.abs(mid.rest.z-18))/rad;
         const a = j<12 ? 180-angle : angle;
         const y = mid.rest.y + end*(waist(a)-(j<12?887:852));
         const anchor = end ? around(a,y) : mid;
-        return {...anchor,offset:(1-end)*half*u, half};
+        return {...anchor,offset:(1-end)*half*u, half, tuck};
     },4.9);
     return {pieces,faces};
 }
@@ -182,8 +186,10 @@ export function fitWine(pattern,vertices) {
     for (const {name,grid,lift,loop} of pieces) {
         const rows=grid.length, cols=grid[0].length, start=positions.length;
         const gusset = name==='Gusset';
-        let cloth = grid.map(row=>row.map(anchor=>{
-            const p = sample(anchor,lift);
+        // Keep clearance for the inner shell when it rounds the pelvis.
+        const lifts = grid.map(row => gusset ? mix(lift,thickness+1.65,row[0].tuck) : lift);
+        let cloth = grid.map((row,j)=>row.map(anchor=>{
+            const p = sample(anchor,lifts[j]);
             if (anchor.offset) p.addScaledVector(across,anchor.offset);
             return p;
         }));
@@ -226,7 +232,8 @@ export function fitWine(pattern,vertices) {
                     // the centre of the fabric into the skin.
                     if (grid[j][mid].rest.y<780) {
                         const ends=[row[0],row[cols-1]];
-                        for (let i=1;i<cols-1;i++) row[i].lerp(at(ends,i/(cols-1)),.6);
+                        const bridge=.6*(1-grid[j][mid].tuck);
+                        for (let i=1;i<cols-1;i++) row[i].lerp(at(ends,i/(cols-1)),bridge);
                     }
                     // Constrain the transverse arc length on both halves.
                     // The sloped ends flare out into the waistband.
@@ -258,7 +265,7 @@ export function fitWine(pattern,vertices) {
                 return q;
             }));
             tension();
-            for (const row of cloth) for (const p of row) separate(p,lift-.4);
+            for (let j=0;j<rows;j++) for (const p of cloth[j]) separate(p,lifts[j]-.4);
         }
         if (gusset) tension();
         const outer = cloth.flat();

@@ -1,0 +1,495 @@
+{
+  "name": "Ayesha",
+  "depthCheckPassed": true,
+  "contacts": [
+    {
+      "id": "R-fingers",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "fingers",
+      "role": "load",
+      "targetMm": [
+        1,
+        2
+      ],
+      "maxMm": 3,
+      "minGapMm": -2.0181821149881234,
+      "triangle": 7265,
+      "targetErrorMm": 0.018182114988123388,
+      "status": "ok"
+    },
+    {
+      "id": "R-thumb",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "thumb",
+      "role": "load",
+      "targetMm": [
+        1,
+        2
+      ],
+      "maxMm": 3,
+      "minGapMm": -0.09500535712974462,
+      "triangle": 7425,
+      "targetErrorMm": 0.9049946428702553,
+      "status": "ok"
+    },
+    {
+      "id": "R-palm",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "palm",
+      "role": "load",
+      "targetMm": [
+        1,
+        3
+      ],
+      "maxMm": 4,
+      "minGapMm": -3.5728922795068807,
+      "triangle": 8177,
+      "targetErrorMm": 0.5728922795068807,
+      "status": "ok"
+    },
+    {
+      "id": "L-fingers",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "fingers",
+      "role": "load",
+      "targetMm": [
+        1,
+        2
+      ],
+      "maxMm": 3,
+      "minGapMm": -2.0261276631016387,
+      "triangle": 15750,
+      "targetErrorMm": 0.02612766310163872,
+      "status": "ok"
+    },
+    {
+      "id": "L-thumb",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "thumb",
+      "role": "load",
+      "targetMm": [
+        1,
+        2
+      ],
+      "maxMm": 3,
+      "minGapMm": -0.040301108871796526,
+      "triangle": 15923,
+      "targetErrorMm": 0.9596988911282035,
+      "status": "ok"
+    },
+    {
+      "id": "L-palm",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "palm",
+      "role": "load",
+      "targetMm": [
+        1,
+        3
+      ],
+      "maxMm": 4,
+      "minGapMm": -3.5422023145202375,
+      "triangle": 16675,
+      "targetErrorMm": 0.5422023145202375,
+      "status": "ok"
+    }
+  ],
+  "violations": [],
+  "heels": {
+    "depthCheckPassed": true,
+    "contacts": [
+      {
+        "id": "R-fingers",
+        "mesh": "GEO-body_female_realistic_1",
+        "region": "fingers",
+        "role": "load",
+        "targetMm": [
+          1,
+          2
+        ],
+        "maxMm": 3,
+        "minGapMm": -2.0181821149881234,
+        "triangle": 7265,
+        "targetErrorMm": 0.018182114988123388,
+        "status": "ok"
+      },
+      {
+        "id": "R-thumb",
+        "mesh": "GEO-body_female_realistic_1",
+        "region": "thumb",
+        "role": "load",
+        "targetMm": [
+          1,
+          2
+        ],
+        "maxMm": 3,
+        "minGapMm": -0.09500535712974462,
+        "triangle": 7425,
+        "targetErrorMm": 0.9049946428702553,
+        "status": "ok"
+      },
+      {
+        "id": "R-palm",
+        "mesh": "GEO-body_female_realistic_1",
+        "region": "palm",
+        "role": "load",
+        "targetMm": [
+          1,
+          3
+        ],
+        "maxMm": 4,
+        "minGapMm": -3.5728922795068807,
+        "triangle": 8177,
+        "targetErrorMm": 0.5728922795068807,
+        "status": "ok"
+      },
+      {
+        "id": "L-fingers",
+        "mesh": "GEO-body_female_realistic_1",
+        "region": "fingers",
+        "role": "load",
+        "targetMm": [
+          1,
+          2
+        ],
+        "maxMm": 3,
+        "minGapMm": -2.0261276631016387,
+        "triangle": 15750,
+        "targetErrorMm": 0.02612766310163872,
+        "status": "ok"
+      },
+      {
+        "id": "L-thumb",
+        "mesh": "GEO-body_female_realistic_1",
+        "region": "thumb",
+        "role": "load",
+        "targetMm": [
+          1,
+          2
+        ],
+        "maxMm": 3,
+        "minGapMm": -0.040301108871796526,
+        "triangle": 15923,
+        "targetErrorMm": 0.9596988911282035,
+        "status": "ok"
+      },
+      {
+        "id": "L-palm",
+        "mesh": "GEO-body_female_realistic_1",
+        "region": "palm",
+        "role": "load",
+        "targetMm": [
+          1,
+          3
+        ],
+        "maxMm": 4,
+        "minGapMm": -3.5422023145202375,
+        "triangle": 16675,
+        "targetErrorMm": 0.5422023145202375,
+        "status": "ok"
+      }
+    ],
+    "violations": []
+  },
+  "soleGapMm": 872.4587722439098,
+  "contactSpreadDeg": {
+    "R-fingers": 132.68450342548888,
+    "R-thumb": 41.3097492907615,
+    "R-palm": 79.70599966792275,
+    "L-fingers": 132.55215888461882,
+    "L-thumb": 41.12319803189874,
+    "L-palm": 78.74328489998135
+  },
+  "measurements": [
+    {
+      "id": "STUETZE",
+      "key": "elbowL",
+      "interval": [
+        0,
+        3
+      ],
+      "unit": "deg",
+      "priority": "P1",
+      "actual": 2.1992882675733045,
+      "result": "pass"
+    },
+    {
+      "id": "STUETZE",
+      "key": "handL.y",
+      "interval": [
+        640,
+        680
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 662.095020478624,
+      "result": "pass"
+    },
+    {
+      "id": "STUETZE",
+      "key": "f_index01L.y - f_pinky01L.y",
+      "interval": [
+        -75,
+        -53
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": -63.35248214781814,
+      "result": "pass"
+    },
+    {
+      "id": "ZUG",
+      "key": "elbowR",
+      "interval": [
+        15,
+        36
+      ],
+      "unit": "deg",
+      "priority": "P1",
+      "actual": 31.999973755021465,
+      "result": "pass"
+    },
+    {
+      "id": "ZUG",
+      "key": "handR.y",
+      "interval": [
+        1530,
+        1590
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 1560.8957415116859,
+      "result": "pass"
+    },
+    {
+      "id": "ZUG",
+      "key": "f_index01R.y - f_pinky01R.y",
+      "interval": [
+        53,
+        75
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 63.35262719741854,
+      "result": "pass"
+    },
+    {
+      "id": "STRADDLE",
+      "key": "split",
+      "interval": [
+        132,
+        152
+      ],
+      "unit": "deg",
+      "priority": "P1",
+      "actual": 140.03686581250741,
+      "result": "pass"
+    },
+    {
+      "id": "STRADDLE",
+      "key": "kneeL",
+      "interval": [
+        0,
+        3
+      ],
+      "unit": "deg",
+      "priority": "P1",
+      "actual": 2.399883476545063,
+      "result": "pass"
+    },
+    {
+      "id": "STRADDLE",
+      "key": "kneeR",
+      "interval": [
+        0,
+        3
+      ],
+      "unit": "deg",
+      "priority": "P1",
+      "actual": 2.3998390519496278,
+      "result": "pass"
+    },
+    {
+      "id": "STRADDLE",
+      "key": "footL.y - footR.y",
+      "interval": [
+        -15,
+        15
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 0.0005176823879082804,
+      "result": "pass"
+    },
+    {
+      "id": "STRADDLE",
+      "key": "thighR.y - spine006.y",
+      "interval": [
+        410,
+        550
+      ],
+      "unit": "mm",
+      "priority": "P1",
+      "actual": 495.0126606552328,
+      "result": "pass"
+    }
+  ],
+  "views": {
+    "projection": "Orthografischer Geometriecheck, Daten aus GLB und Viewer. Je Feld [Azimut ab +Z, Elevation, Ziel XYZ in m, Bildbreite in m], Winkel in Grad. Nahansichten mit vorderer Schnittebene bei 196 mm vor dem Ziel.",
+    "overview": [
+      [
+        -41,
+        0,
+        [
+          0.19,
+          1.13,
+          -0.22
+        ],
+        2.2
+      ],
+      [
+        49,
+        0,
+        [
+          0.19,
+          1.13,
+          -0.22
+        ],
+        2.2
+      ],
+      [
+        139,
+        0,
+        [
+          0.19,
+          1.13,
+          -0.22
+        ],
+        2.2
+      ],
+      [
+        -131,
+        0,
+        [
+          0.19,
+          1.13,
+          -0.22
+        ],
+        2.2
+      ],
+      [
+        -11,
+        45,
+        [
+          0.19,
+          1.13,
+          -0.22
+        ],
+        2.2
+      ],
+      [
+        -76,
+        -40,
+        [
+          0.19,
+          1.13,
+          -0.22
+        ],
+        2.2
+      ]
+    ],
+    "contacts": [
+      [
+        -14,
+        0,
+        [
+          0,
+          0.65,
+          0
+        ],
+        0.31
+      ],
+      [
+        78,
+        10,
+        [
+          0,
+          0.65,
+          0
+        ],
+        0.3
+      ],
+      [
+        15,
+        -81,
+        [
+          0,
+          0.65,
+          0
+        ],
+        0.22
+      ],
+      [
+        -52,
+        0,
+        [
+          0,
+          1.59,
+          0
+        ],
+        0.3
+      ],
+      [
+        103,
+        2,
+        [
+          0,
+          1.59,
+          0
+        ],
+        0.3
+      ],
+      [
+        65,
+        83,
+        [
+          0,
+          1.59,
+          0
+        ],
+        0.24
+      ]
+    ]
+  },
+  "candidateSha256": "4f57987d2679e30bdf48332713d84ba0aa43044d12302dddbdb2a6fe92e23083",
+  "method": "triangleGaps und preparePoleCheck, verformte Oberflächen in Weltkoordinaten, Kontaktfelder mit 16 Unterteilungen pro Dreiecksseite. Kontakte in mm. Winkel der Gelenke in Grad gegenüber voller Streckung.",
+  "visual": {
+    "result": "pass",
+    "views": "views/overview.png, views/contacts.png",
+    "observations": "Beide Hände umschließen den Zylinder. Linke Daumenseite unten. Zugarm frei von der Brust, Stützarm lang. Beide Schuhe frei."
+  },
+  "geometry": {
+    "method": "Vergleich mit Probelauf an Körper und Body in allen 14 Frames, Dreiecksschnitte an nicht benachbarten Körperregionen, Body, Haaren und Schuhen.",
+    "maxExportDeviationMm": 0,
+    "previousFramesMaxMm": 0.002514,
+    "localSkinFolds": [
+      "linke Schulter",
+      "beide Hüftbeugen"
+    ],
+    "excluded": "Gelenknahe Falten im selben Hautnetz sowie Ansatz des Dutts am Kopf. Keine Kollision getrennter Gliedmaßen beobachtet.",
+    "limits": "Statisches Rig, keine Dynamik, Haftreibung oder Kraftmessung. Keine klinische Validierung."
+  },
+  "conditions": {
+    "P0": "pass",
+    "P1": "pass",
+    "P2": "Kontakt-Tiefenziele siehe targetErrorMm. Weichgewebe nur angenähert."
+  },
+  "floorGapBareM": 0.4369707,
+  "extraMeshesMinGapMm": {
+    "hair": 38.61049416346626,
+    "shoes": [
+      801.888576480872,
+      801.1470955970528
+    ]
+  },
+  "extraMeshesFloorM": 0.7115140441044586
+}

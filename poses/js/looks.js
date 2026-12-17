@@ -12,29 +12,59 @@ const palettes = [
         ]
     },
     {
-        name: 'skin', label: 'Haut',
+        name: 'shoes', label: 'Heels', switchName:'heelsOn',
         finishes: [
-            ['Sand', '#c2bab0', .63, 0],
+            ['Schwarz','#16121b'],['Bordeaux','#741332'],['Kirschrot','#c11830'],
+            ['Champagner','#d0a675'],['Perlmutt','#e9e6f4'],['Nachtblau','#193b69']
+        ]
+    },
+    {
+        name: 'skin', label: 'Hautton',
+        finishes: [
+            ['Sand', '#deb698', .63, 0],
             ['Porzellan', '#f4d2c1', .65, 0],
             ['Beige', '#e2af8d', .65, 0],
             ['Karamell', '#ba8058', .65, 0],
             ['Kastanie', '#885037', .65, 0],
             ['Espresso', '#523126', .65, 0]
         ]
+    },
+    {
+        name: 'iris', label:'Augen',
+        finishes: [
+            ['Haselnuss','#88603c'],['Dunkelbraun','#4c3021'],['Oliv','#8f9555'],
+            ['Seegrün','#4b967f'],['Blau','#507cac'],['Silbergrau','#8296aa']
+        ]
+    },
+    {
+        name:'hair', label:'Dutt', switchName:'bunOn',
+        finishes: [
+            ['Mokka','#39201b'],['Schwarzbraun','#1b1416'],['Kastanienbraun','#693729'],
+            ['Kupfer','#a54821'],['Honigblond','#c49354'],['Platin','#ead7bd']
+        ]
     }
 ];
 
-function addPalette(form, {name, label, finishes}) {
+function addPalette(form, {name, label, finishes, switchName}) {
     const group = document.createElement('fieldset');
     const legend = document.createElement('legend');
     const current = document.createElement('output');
-    legend.append(label, current);
+    if (switchName) {
+        const check=document.createElement('input');
+        check.name=switchName;
+        check.type='checkbox';
+        check.defaultChecked=true;
+        const toggle=document.createElement('label');
+        toggle.append(check,label);
+        legend.append(toggle,current);
+    } else legend.append(label,current);
     const row = document.createElement('div');
     row.className = 'swatches';
     group.append(legend, row);
-    form.querySelector('#finishes').append(group);
+    const container=form.querySelector('#finishes');
+    container.insertBefore(group,['fabric','shoes','skin'].includes(name)?container.querySelector('.styles'):null);
 
-    for (const [i, [title, color, roughness]] of finishes.entries()) {
+    for (const [i, [title, color, roughness=.48]] of finishes.entries()) {
         const swatch = document.createElement('label');
         swatch.title = title;
         swatch.style.setProperty('--color', color);
@@ -50,23 +80,32 @@ function addPalette(form, {name, label, finishes}) {
         row.append(swatch);
     }
     return () => {
-        const [title, color, roughness, metalness] = finishes[form.elements[name].value];
-        current.value = title;
+        const [title, color, roughness=.48, metalness=0] = finishes[form.elements[name].value];
+        const visible=(!switchName || form.elements[switchName].checked) &&
+            (name!=='iris' || form.elements.styleLevel.value!=='0');
+        current.value = visible ? title : name==='shoes'?'Barfuß':name==='iris'?'Einfarbig':'Ohne';
+        row.hidden=!visible;
         return { color, roughness, metalness };
     };
 }
 
-export function setupLooks(rig, render) {
+export function setupLooks(rig, {heels,bun,portrait}, render) {
     const panel = document.querySelector('#wardrobe');
     const form = panel.querySelector('form');
     const toggle = document.querySelector('#toggle');
-    const [fabric, skin] = palettes.map(palette => addPalette(form, palette));
+    const [fabric, shoes, skin, iris, hair] = palettes.map(palette => addPalette(form, palette));
     const defaults = rig.sport.map(mat => mat.clone());
     let current;
     function update() {
         const cut = form.elements.cut.value;
+        heels.release();
         rig.apply(current, cut);
         rig.skin.setValues(skin());
+        const hairColor=hair().color;
+        bun.root.visible=form.elements.bunOn.checked;
+        bun.setColor(hairColor);
+        portrait(Number(form.elements.styleLevel.value),iris().color,hairColor);
+        heels.update(current,form.elements.heelsOn.checked,shoes().color);
         const finish = fabric();
         if (cut === 'wine') {
             const [main, binding] = rig.suit.material;

@@ -1,6 +1,6 @@
 # Beschreibung der Posen
 
-**Aktueller Stand der Galerie.** Alle sieben Haltungen verwenden das barfüßige Rigify-Modell A mit Metallic Wine oder Sport. Die folgenden Beschreibungen dokumentieren auch frühere Variantenwünsche. Hinweise auf Heels, Stiefel, Haare, Editor-Kopplungen und Messfenster der früheren Proportionen gelten nicht für diesen Export. Maßgeblich für die neue Geometrie sind [Rig und Messgrundlage](rig-notes.md) und die [Messwerte](rig-reference.json). Die Beschreibungen sind Zielvorgaben und keine Abnahmeberichte.
+**Aktueller Stand der Galerie.** Die neun Haltungen verwenden Rigify A mit Metallic Wine oder Sport. Dutt und Heels sind optional. Die Messreferenz beschreibt die barfüßige Figur. Ältere Hinweise auf Stiefel und Editor-Kopplungen gelten nicht für diesen Export. Maßgeblich für die neue Geometrie sind [Rig und Messgrundlage](rig-notes.md) und die [Messwerte](rig-reference.json). Die Beschreibungen sind Zielvorgaben und keine Abnahmeberichte.
 
 Hier stehen die fachlichen Vorgaben für alle Varianten. Pro Variante einen eigenen Abschnitt mit stabiler ID anlegen. Die Felder unter „Vorlage“ kopieren. Keine Knochenrotationen eintragen. Das Ergebnis muss sich an dieser Beschreibung prüfen lassen, auch wenn ein anderes Rig verwendet wird.
 
@@ -130,3 +130,25 @@ Revision 1 · statisch · Heels · rechtes Knie oben · linke Hand unten · rech
 - **LINIE** – Linkes Bein lang aus der unteren Hüfte. Die Vorderseite des linken Oberschenkels (L-thigh) berührt die Gegenseite der Pole unter dem Haken. Der linke Schuh reicht über das Knie hinaus. Knie und Hand bleiben getrennt.
 - **GRIFF** – Linke Hand unterhalb des Beckens, Daumenseite unten. Handfläche, Finger und Daumen umfassen die Pole. Linker Ellenbogen fast gestreckt und zwischen Hand und Schulter. Stützlinie von vorn und entlang der Griffachse prüfen.
 - **BOGEN** – Brust offen, Rumpf annähernd waagerecht. Rechter Arm frei schräg über den Kopf hinaus, Kopf vom Oberarm abgewandt. Der Haken und die linke Hand stabilisieren die Seitenlage, der lange Oberschenkel bildet die Gegenfläche.
+
+### cupid – Cupid
+
+Revision 1 · freihändig mit rechtem Kniehaken und linkem Fuß als Gegenlager
+
+**Bildgrundlage.** [Gianna Locher, Cupid](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-cupid) zeigt den Kniehaken und den Fußdruck. [POSA 2026 B006, Seite 120](https://www.posaitalia.org/wp-content/uploads/2026/04/POSA-Pole-Sport_2026-2.pdf#page=120) beschreibt das gestreckte untere Bein und die freien Hände. Die Seite, die asymmetrische Armführung und die Ausführung mit Plateau sind für die Figur gewählt.
+
+- **HAKEN** – Die rechte Hüfte liegt höher. Das rechte Knie reicht in der Frontansicht über die Stange hinaus. Oberschenkelrückseite am Knie vor der Achse (+Z), obere Wade dahinter (−Z). Die Pole liegt im Beugewinkel. Der Unterschenkel fällt schräg nach hinten ab. Aus beiden Profilen und von oben prüfen.
+- **FUSS** – Das linke Bein ist bis auf eine kleine Restbeugung gestreckt. Deutlich unter dem Haken drückt die Innenseite des Vorfußes zur Pole. Mit Heels übernimmt die innere Plateaukante den Kontakt. Absatz und rechter Fuß bleiben frei.
+- **LINIE / FREI** – Oberkörper aufwärts von der Pole weg, Hüfte in der Diagonale. Rechter Arm frei nach oben, linker Arm nach außen abwärts geöffnet. Hände frei von Pole und Beinen. Kopf, Rumpf, Kleidung und Bühne ohne weitere Kontakte.
+- **Prüfstand** – [Ziele](work/cupid/r1/rigify-a/targets.json) und [Messungen](work/cupid/r1/rigify-a/checks.json).
+
+### ayesha – Ayesha
+
+Revision 1 · invertierter Straddle im Basic Grip
+
+**Bildgrundlage.** [Essence Pole & Dance Studio](https://www.essencestudiopole.com/blog/nailthattrick) und [The Pole Physio](https://www.thepolephysio.com/post/anatomy-of-an-ayesha) zeigen die invertierte Grätsche mit tiefem Stützarm und hohem Zugarm. Orientierung, Maß der Hüftbeugung und Griffhöhen sind für diese Figur gewählt.
+
+- **STÜTZE** – Linker Griff unten, Daumenseite unten. Die Stützlinie läuft vom Handgelenk durch den fast gestreckten linken Ellenbogen zur linken Schulter. Ohr, Dutt und Kopf bleiben frei.
+- **ZUG** – Rechter Griff deutlich höher, Daumenseite oben. Der rechte Ellenbogen bleibt leicht gebeugt und seitlich frei. Griffseiten, Handballen, Fingerfolge und Daumen beider Hände einzeln am Mantel und in Achsrichtung prüfen.
+- **STRADDLE / FREI** – Kopf unterhalb beider Schultern, Becken oben und von der Stange abgesetzt. Beide Beine aus der Hüfte nach außen und etwas zur Pole hin geöffnet. Knie fast gerade, Fußspitzen etwa auf gleicher Höhe. Nur die Hände halten. Beide Beine, Rumpf, Kopf, Kleidung und Schuhe bleiben frei von der Pole und der Bühne.
+- **Prüfstand** – [Ziele](work/ayesha/r1/rigify-a/targets.json) und [Messungen](work/ayesha/r1/rigify-a/checks.json).

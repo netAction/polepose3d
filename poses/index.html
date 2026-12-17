@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Posen | Pole Pose 3D</title>
-    <link rel="stylesheet" href="./viewer.css?v=rigify1">
+    <link rel="stylesheet" href="./viewer.css?v=looks3">
     <script type="importmap">
         {
             "imports": {
@@ -13,7 +13,7 @@
             }
         }
     </script>
-    <script type="module" src="./js/viewer.js?v=studio1"></script>
+    <script type="module" src="./js/viewer.js?v=rigify2"></script>
 </head>
 <body>
     <header>
@@ -40,7 +40,7 @@
         </div>
         <aside id="wardrobe" aria-labelledby="title" inert>
             <div class="heading">
-                <h1 id="title">Outfit</h1>
+                <h1 id="title">Outfit & Styling</h1>
                 <button id="close" aria-label="Outfit schließen">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
                 </button>
@@ -65,7 +65,15 @@
                         Sport
                     </label>
                 </fieldset>
-                <div id="finishes"></div>
+                <div id="finishes">
+                    <fieldset class="styles">
+                        <legend>Hautfinish</legend>
+                        <label><input type="radio" name="styleLevel" value="0">Puppe</label>
+                        <label><input type="radio" name="styleLevel" value="1">Nude</label>
+                        <label><input type="radio" name="styleLevel" value="2" checked>Beauty</label>
+                        <label><input type="radio" name="styleLevel" value="3">Stage Glam</label>
+                    </fieldset>
+                </div>
                 <button type="reset">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>
                     Zurücksetzen

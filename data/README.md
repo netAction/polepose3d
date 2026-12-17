@@ -21,7 +21,7 @@ node data/measure.mjs
 node --test
 ```
 
-Der erste Aufruf vergleicht den aktuellen Export und die Messwerte mit [rig-reference.json](rig-reference.json). Bei Änderungen zunächst Geometrie, Kontakte und Wiedergabe vergleichen, danach mit `node data/measure.mjs --write` die Messreferenz aktualisieren. Die Tests decken unter anderem die Wiedergabe der sieben Posen, Kontaktregionen, Stoffdicke und Schnittbreiten ab.
+Der erste Aufruf vergleicht den aktuellen Export und die Messwerte mit [rig-reference.json](rig-reference.json). Bei Änderungen zunächst Geometrie, Kontakte und Wiedergabe vergleichen, danach mit `node data/measure.mjs --write` die Messreferenz aktualisieren. Die Tests decken unter anderem die Wiedergabe der neun Posen, Kontaktregionen, Stoffdicke und Schnittbreiten ab.
 
 Die Galerie verwendet das Standard-Rig A mit der überarbeiteten Armhaltung bei Bird of Paradise. Für neue Haltungen die Rigify-Steuerung in [build-gallery.py](../assets/models/blender/build-gallery.py) erweitern und den [Export](../README.md) neu erzeugen. Das Körpernetz und seine Gewichte bleiben für alle Posen gleich. [poses.js](poses.js) ordnet die Namen den Blender-Frames zu. Der Viewer berechnet den Body unabhängig von der Wahl der Pose und behält die Materialauswahl bei.
 
