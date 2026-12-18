@@ -208,3 +208,34 @@ button[type=reset] svg { width: 16px; }
 @media (max-width:720px) {
     .footwear { grid-template-columns:1fr; }
 }
+#lighting {
+    position:absolute;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    padding:4px;
+    gap:2px;
+    background:#10141bed;
+    border:1px solid #ffffff30;
+    border-radius:14px;
+    box-shadow:0 4px 20px #0003;
+}
+#lighting span {
+    display:block;
+    padding:8px 14px;
+    white-space:nowrap;
+    color:#d5d9de;
+    font-size:.86rem;
+    font-weight:550;
+    border-radius:10px;
+}
+#lighting input:checked + span { background:#21413d; color:var(--accent); }
+#lighting label:hover span { color:white; }
+#view { container-type:inline-size; }
+@container (max-width:310px) {
+    #lighting span { padding:8px 6px; font-size:.74rem; }
+}
+@container (max-width:200px) {
+    #lighting { flex-direction:column; text-align:center; }
+}

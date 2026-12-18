@@ -19,7 +19,11 @@ Unter **Outfit** bleiben Schnitt, Schuhe, Farben und Hautfinish beim Posenwechse
 
 Die [Schnittmuster](assets/models/polewear.js) sind eigene Annäherungen an die verlinkten Fotos. [tailor.js](assets/models/tailor.js) schneidet separate Stoffflächen am Grundmodell zu und verankert sie über baryzentrische Koordinaten auf dessen Dreiecken. Bei jedem Posenwechsel wird die Dehnung der Oberfläche quer zum Träger und ausgehend von der Schrittmitte gemessen. Der Zuschnitt der drei flächigen Outfits wird daran angepasst. Die Bänder des Heartbreak folgen eigenen Mittellinien mit festen Breiten. Die Overknees nutzen dieselbe Sohle, denselben Absatz und dieselben Gelenkstellungen wie die klassischen Heels. Schaft und Kappe ersetzen die Riemchen. Nova und die Lackstiefel gelten in der Galerie als griffig. Eine dynamische Reibungs- oder Stoffsimulation findet nicht statt.
 
-Die [Gesichtsmaterialien](poses/js/portrait.js) erzeugen Iris, Brauen und Make-up direkt im Shader. Bei „Puppe“ sind auch die Augen einfarbig. Ein Doppelklick auf die Ansicht setzt Drehung und Zoom zurück.
+Die [Gesichtsmaterialien](poses/js/portrait.js) erzeugen Iris, Brauen und Make-up direkt im Shader. Bei „Puppe“ sind auch die Augen einfarbig. Die übrigen Hautfinishes ergänzen eine prozedurale Normalentextur und feine Unterschiede in Farbe und Rauheit.
+
+Unten in der Ansicht lässt sich das Licht wechseln. **Sculpt** betont als Standard die Körperformen durch seitliches Licht. **Soft Studio** hellt Schatten auf. **Stage** setzt farbige Akzente an den Konturen. Unter WebGL 2 ergänzt die Galerie die geworfenen Schatten um Kontaktschatten aus dem sichtbaren Tiefenbild.
+
+Mit der linken Maustaste drehst du die perspektivische Ansicht, mit der rechten verschiebst du sie. Das Mausrad zoomt. Ein Doppelklick setzt die Kamera zurück.
 
 [Dutt](assets/models/bun.js) und [Pole Heels](assets/models/heels.js) sind abschaltbare, lokal erzeugte Netze. Die Heels passen die Zehengelenke an das Plateau an. Beim Back Hook Spin öffnet sich zusätzlich das freie rechte Knie um 16°, damit sich die Schuhe nicht schneiden. Bei Cupid kippt der linke Fuß mit Plateau um 3,75° nach außen, sodass der seitliche Sohlenrand den Kontakt des Vorfußes übernimmt. Beim Fireman Spin halten die Knöchel beidseitig; für die zusätzlichen Riemen und den Schaft werden die beiden Schienbeine um 0,4° bzw. 0,62° nach außen geführt. Ohne Schuhe gelten die unveränderten Frames aus der Messreferenz. [Studioreflexe](poses/js/finish.js) für Chrom und Lack entstehen aus einer einmal erzeugten Umgebungskarte.
 

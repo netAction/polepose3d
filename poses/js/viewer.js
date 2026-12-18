@@ -11,8 +11,9 @@ import { setupLooks } from './looks.js?v=wardrobe6';
 import { reflectionStudio } from './finish.js';
 import { createHeels } from '../../assets/models/heels.js?v=gallery-r3b';
 import { createBun } from '../../assets/models/bun.js';
-import { createPortrait } from './portrait.js';
-import { setupStudio } from './studio.js';
+import { createPortrait } from './portrait.js?v=skin2';
+import { setupStudio } from './studio.js?v=light2';
+import { contactShading } from './contact-shading.js';
 
 const canvas = document.querySelector('canvas');
 const select = document.querySelector('#pose');
@@ -28,20 +29,26 @@ async function startViewer() {
         new THREE.MeshStandardMaterial({ color: 0xf3f6ff, roughness: .105, metalness: .99, envMap })
     );
     pole.position.y = stageHeight + 2;
-    setupStudio(scene, renderer, createStage(), pole);
+    const lights=setupStudio(scene, renderer, createStage(), pole);
 
-    // Keep stage, pole and garment in the same fixed coordinate space.
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .01, 20);
-    const render = () => renderer.render(scene, camera);
+    // A long lens keeps near and far limbs in proportion.
+    const camera=new THREE.PerspectiveCamera(28,1,.04,35);
+    const draw=contactShading(renderer,scene,camera);
     const rig = createCharacter(await new GLTFLoader().loadAsync(modelUrl.href+'?v=gallery-r4b'),envMap);
     scene.add(rig.character);
     rig.apply({frame:1},'sport');
     const controls = new OrbitControls(camera, canvas);
-    controls.enablePan = false;
-    controls.minZoom = .7;
-    controls.maxZoom = 14;
-    controls.target.set(0, 1.02, 0);
-    camera.position.set(0, 3.42, 8.6);
+    controls.minDistance=.95;
+    controls.maxDistance=7.8;
+    controls.target.set(0,1.14,0);
+    camera.position.set(0,2.13,4.8);
+    const render=()=>draw(lights.orient(camera,controls.target));
+    const lighting=document.querySelector('#lighting');
+    lighting.addEventListener('change',()=>{
+        lights.select(lighting.elements.light.value);
+        render();
+    });
+    lights.select(lighting.elements.light.value);
     controls.update();
     controls.saveState();
     controls.addEventListener('change', render);
@@ -54,8 +61,9 @@ async function startViewer() {
     function resize() {
         const { clientWidth: w, clientHeight: h } = canvas;
         if (!w || !h) return;
-        const half = 1.32 * Math.max(1, h/w);
-        Object.assign(camera, {left:-half*w/h, right:half*w/h, top:half, bottom:-half});
+        camera.aspect=w/h;
+        const half=1.26*Math.max(1,h/w);
+        camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(half/4.9));
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
         render();
@@ -64,10 +72,11 @@ async function startViewer() {
     for (const name of Object.keys(fullPoses)) select.add(new Option(name, name));
     const requested = new URLSearchParams(location.search).get('pose');
     if (Object.hasOwn(fullPoses, requested)) select.value = requested;
-    for (const mesh of rig.meshes) mesh.castShadow = true;
     const show = setupLooks(rig, {heels,bun,portrait}, () => {
-        // The separate bodysuit is created lazily on first use.
-        if (rig.suit) rig.suit.castShadow = true;
+        // Include newly created garments and accessories after each change.
+        rig.character.traverse(node=>{
+            if(node.isMesh) node.receiveShadow=node.castShadow=true;
+        });
         renderer.shadowMap.needsUpdate = true;
         render();
     });

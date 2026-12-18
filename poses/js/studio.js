@@ -1,7 +1,6 @@
 import * as THREE from '../../vendor/three/three.module.js';
 
-// Give the sky its own perspective. With the gallery's orthographic projection
-// all camera rays would otherwise sample the same point of the sky.
+// Keep the sky at infinity while orbiting and zooming.
 function createSkybox() {
     const material = new THREE.ShaderMaterial({
         side: THREE.BackSide,
@@ -10,7 +9,7 @@ function createSkybox() {
             varying vec3 ray;
             void main() {
                 vec4 view = modelViewMatrix * vec4(position, 1.);
-                ray = vec3(view.xy, -2.8) * mat3(viewMatrix);
+                ray = position + modelMatrix[3].xyz - cameraPosition;
                 gl_Position = (projectionMatrix * view).xyww;
             }
         `,
@@ -77,26 +76,70 @@ function createFloor() {
     return floor;
 }
 
-export function setupStudio(scene, renderer, stage, pole) {
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.shadowMap.autoUpdate = false;
-    const key = new THREE.DirectionalLight(0xffefe3, 2.45);
-    key.position.set(2.85, 5.55, 2.4);
-    key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    Object.assign(key.shadow.camera, { left: -3, right: 3, bottom: -3, top: 3, near: .5, far: 11 });
+// Intensities are in linear light. The key is the only shadow caster.
+// A low, broad fill keeps the unlit contour readable on darker skin.
+const presets = {
+    soft:   {key:0xfff0e2, power:2.28, angle:32, elevation:4.7, fill:1.04, bounce:.55,
+             rim:0xe6f4ff, edge:1.05, accent:0xffe6d9, kick:.4, radius:4, ao:.57},
+    sculpt: {key:0xffead6, power:2.95, angle:53, elevation:3.4, fill:.59, bounce:.38,
+             rim:0xc2e4ff, edge:1.65, accent:0xffdbbd, kick:.52, radius:2.6, ao:.91},
+    stage:  {key:0xffdfce, power:2.62, angle:40, elevation:4.2, fill:.45, bounce:.42,
+             rim:0x50caff, edge:2.35, accent:0xff5eb9, kick:2.15, radius:2, ao:.79}
+};
+
+export function setupStudio(scene,renderer,stage,pole) {
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=THREE.PCFShadowMap;
+    renderer.shadowMap.autoUpdate=false;
+    const key=new THREE.DirectionalLight();
+    const rim=new THREE.DirectionalLight(), accent=new THREE.DirectionalLight();
+    const bounce=new THREE.DirectionalLight(0xfff0e7);
+    const fill=new THREE.HemisphereLight(0xeff4ff,0xe2cadd);
+    key.castShadow=true;
+    const size=Math.min(2048,renderer.capabilities.maxTextureSize);
+    key.shadow.mapSize.set(size,size);
+    Object.assign(key.shadow.camera,{left:-1.85,right:1.85,bottom:-2,top:2,near:.4,far:11});
     key.shadow.camera.updateProjectionMatrix();
-    key.shadow.normalBias = .006;
-    key.shadow.bias = -.00015;
-    const cool = new THREE.DirectionalLight(0x70dcff, 1.15);
-    cool.position.set(-4, 2, -2);
-    const pink = new THREE.DirectionalLight(0xff97d8, .96);
-    pink.position.set(2, 1, -4);
-    const fill = new THREE.HemisphereLight(0xe8edff, 0xead8df, 1.46);
-    stage.traverse(node => {
-        if (node.isMesh) node.receiveShadow = node.castShadow = true;
+    key.shadow.normalBias=.0018;
+    key.shadow.bias=-.000065;
+    key.target.position.y=1.1;
+    for(const light of [rim,accent,bounce]) light.target=key.target;
+    stage.traverse(node=>{
+        if(node.isMesh) node.receiveShadow=node.castShadow=true;
     });
-    pole.castShadow = true;
-    scene.add(createSkybox(), createFloor(), key, cool, pink, fill, stage, pole);
+    pole.castShadow=pole.receiveShadow=true;
+    scene.add(createSkybox(),createFloor(),key.target,key,rim,accent,bounce,fill,stage,pole);
+    let active,azimuth;
+    function select(name) {
+        active=presets[name];
+        key.color.set(active.key);
+        key.intensity=active.power;
+        key.shadow.radius=active.radius;
+        fill.intensity=active.fill;
+        rim.color.set(active.rim);
+        rim.intensity=active.edge;
+        accent.color.set(active.accent);
+        accent.intensity=active.kick;
+        bounce.intensity=active.bounce;
+        azimuth=undefined;
+    }
+    function orient(camera,target) {
+        // Follow only the horizontal orbit. Zooming and panning reuse the map.
+        const yaw=Math.atan2(camera.position.x-target.x,camera.position.z-target.z);
+        if(azimuth===undefined || Math.abs(yaw-azimuth)>1e-5) {
+            azimuth=yaw;
+            function place(light,angle,height) {
+                const a=yaw+THREE.MathUtils.degToRad(angle);
+                light.position.set(4*Math.sin(a),1.1+height,4*Math.cos(a));
+            }
+            place(key,-active.angle,active.elevation);
+            place(bounce,36,-.75);
+            place(rim,129,2.4);
+            place(accent,-143,1.3);
+            renderer.shadowMap.needsUpdate=true;
+        }
+        return active.ao;
+    }
+    select('sculpt');
+    return {select,orient};
 }

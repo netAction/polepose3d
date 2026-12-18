@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Posen | Pole Pose 3D</title>
-    <link rel="stylesheet" href="./viewer.css?v=wardrobe6">
+    <link rel="stylesheet" href="./viewer.css?v=light2">
     <script type="importmap">
         {
             "imports": {
@@ -13,7 +13,7 @@
             }
         }
     </script>
-    <script type="module" src="./js/viewer.js?v=wardrobe8"></script>
+    <script type="module" src="./js/viewer.js?v=light2"></script>
 </head>
 <body>
     <header>
@@ -35,7 +35,12 @@
     </header>
     <main>
         <div id="view">
-            <canvas aria-label="3D-Ansicht der Pose. Ziehen zum Drehen, scrollen zum Zoomen."></canvas>
+            <canvas aria-label="3D-Ansicht der Pose. Ziehen zum Drehen, scrollen zum Zoomen, Rechtsziehen zum Verschieben, Doppelklick zum Zurücksetzen."></canvas>
+            <form id="lighting" aria-label="Studiolicht" autocomplete="off">
+                <label><input type="radio" name="light" value="soft"><span>Soft Studio</span></label>
+                <label><input type="radio" name="light" value="sculpt" checked><span>Sculpt</span></label>
+                <label><input type="radio" name="light" value="stage"><span>Stage</span></label>
+            </form>
             <p id="status" role="status">3D-Modell wird geladen …</p>
         </div>
         <aside id="wardrobe" aria-labelledby="title" inert>

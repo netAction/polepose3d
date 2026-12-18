@@ -1,5 +1,34 @@
 import * as THREE from '../../vendor/three/three.module.js';
 
+// Periodic, mipmapped pore relief. No photos or external texture requests.
+// Generate gradients of a height field rather than unrelated RGB noise.
+function skinRelief() {
+    const n=256, data=new Uint8Array(n*n*4);
+    let seed=137;
+    const heights=Float32Array.from({length:n*n},()=>{
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        return (seed/4294967296)**3;
+    });
+    const h=(x,y)=>heights[(y&255)*n+(x&255)];
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++) {
+        const i=4*(y*n+x);
+        const u=h(x+1,y)-h(x-1,y),v=h(x,y+1)-h(x,y-1);
+        const scale=127/Math.hypot(u,v,1);
+        data[i]=128+scale*u;
+        data[i+1]=128+scale*v;
+        data[i+2]=128+scale;
+        data[i+3]=255;
+    }
+    const map=new THREE.DataTexture(data,n,n);
+    map.wrapS=map.wrapT=THREE.RepeatWrapping;
+    map.repeat.set(3,3);
+    map.generateMipmaps=true;
+    map.minFilter=THREE.LinearMipmapLinearFilter;
+    map.magFilter=THREE.LinearFilter;
+    map.needsUpdate=true;
+    return map;
+}
+
 // Paint in bind space. This keeps small details aligned with the face across
 // the boundaries of the source model's UDIM tiles and during skinning.
 function paint(material, uniforms, fragment) {
@@ -21,6 +50,13 @@ function paint(material, uniforms, fragment) {
             }
         ` + shader.fragmentShader.replace('#include <color_fragment>',
             '#include <color_fragment>\n' + fragment);
+        if(fragment===face) shader.fragmentShader=shader.fragmentShader.replace(
+            '#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+            if(styleLevel>.5) {
+                float sheen=bell((rest.y-1320.)/110.)+bell((rest.y-700.)/165.);
+                roughnessFactor=clamp(roughnessFactor-.055*sheen
+                    +.03*sin(rest.y*.06+rest.x*.025)*sin(rest.z*.04),.32,.82);
+            }`);
     };
 }
 
@@ -29,6 +65,8 @@ if (styleLevel > .5) {
     float x = abs(rest.x), y = rest.y, z = rest.z;
     float glam = (styleLevel-1.)*.5;
     float grain = noiseAt(floor(rest*2.));
+    float warmth=bell((y-438.)/54.)+.7*bell((y-1200.)/108.)+.55*bell((y-820.)/94.);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.035,.946,.935),warmth);
     diffuseColor.rgb *= 1. + .032*(grain-.5) + .011*sin(rest.y*.26+sin(rest.z*.3))*sin(rest.x*.27);
     // The inside of the mouth shares the skin material. Shade the cavity
     // even when neck flexion pulls the two lips slightly apart.
@@ -124,13 +162,15 @@ export function createPortrait(rig) {
         anchors.push(eyeAnchor(o,body));
     });
     paint(eyes, uniforms, eye);
+    rig.skin.normalMap=skinRelief();
     paint(rig.skin, uniforms, face);
     return (style, iris, hair) => {
         for (const follow of anchors) follow();
         uniforms.styleLevel.value = style;
         uniforms.iris.value.set(iris);
         uniforms.brow.value.set(hair).multiplyScalar(.34);
-        rig.skin.roughness = [.76,.61,.54,.46][style];
+        rig.skin.roughness = [.76,.59,.49,.42][style];
+        rig.skin.normalScale.setScalar([0,.16,.12,.1][style]);
         eyes.color.copy(rig.skin.color);
         eyes.roughness = style ? .31 : .76;
     };
