@@ -15,6 +15,8 @@ import { createPortrait } from './portrait.js?v=skin2';
 import { setupStudio } from './studio.js?v=room2';
 import { contactShading } from './contact-shading.js?v=room2';
 
+import { measurePose, centerView } from './framing.js';
+
 const canvas = document.querySelector('canvas');
 const select = document.querySelector('#pose');
 const status = document.querySelector('#status');
@@ -40,7 +42,11 @@ async function startViewer() {
     const controls = new OrbitControls(camera, canvas);
     controls.minDistance=.95;
     controls.maxDistance=7.8;
-    const render=()=>draw(lights.orient(camera,controls.target));
+    function render() {
+        if (!frame || !canvas.clientWidth || !canvas.clientHeight) return;
+        centerView(camera,frame,canvas.clientWidth,canvas.clientHeight);
+        draw(lights.orient(camera,controls.target));
+    }
     const look=document.querySelector('#wardrobe form');
     const syncLight=()=>lights.select(look.elements.light.value);
     const syncEnvironment=()=>lights.environment(look.elements.world.value,look.elements.backdrop.value);
@@ -48,18 +54,8 @@ async function startViewer() {
         syncEnvironment();
         const pitch=({golden:.025,neon:.06})[look.elements.world.value] ?? Math.atan2(.99,4.8);
         if(pitch!==tilt) {
-            // Keep a manually chosen viewpoint while updating the double-click view.
-            const moved=camera.position.distanceTo(controls.position0)>.001 ||
-                controls.target.distanceTo(controls.target0)>.001;
-            const eye=camera.position.clone(), focus=controls.target.clone();
             tilt=pitch;
-            framePose();
-            if(moved) {
-                camera.position.copy(eye);
-                controls.target.copy(focus);
-                controls.update();
-            }
-            resize();
+            framePose(hasMoved());
         } else render();
     }
     look.addEventListener('input',event=>{
@@ -71,30 +67,25 @@ async function startViewer() {
         render();
     }));
 
-    // Measure visible, posed vertices once per pose, including shoes and hair.
-    // The box is aligned with the starting camera, independent of the pole.
     let tilt=Math.atan2(.99,4.8);
-    const distance=4.9;
-    const extent=new THREE.Vector3();
-    function framePose() {
-        const bounds=new THREE.Box3();
-        const point=new THREE.Vector3();
-        const view=new THREE.Matrix4().makeRotationX(tilt);
-        const matrix=new THREE.Matrix4();
-        rig.character.updateMatrixWorld(true);
-        rig.character.traverseVisible(mesh=>{
-            if (!mesh.isMesh) return;
-            matrix.multiplyMatrices(view,mesh.matrixWorld);
-            for (let i=0;i<mesh.geometry.attributes.position.count;i++) {
-                mesh.getVertexPosition(i,point);
-                bounds.expandByPoint(point.applyMatrix4(matrix));
-            }
-        });
-        bounds.getSize(extent);
-        bounds.getCenter(controls.target).applyMatrix4(view.invert());
-        camera.position.set(0,0,distance).applyMatrix4(view).add(controls.target);
+    let frame;
+    function hasMoved() {
+        return camera.position.distanceTo(controls.position0)>.001 ||
+            controls.target.distanceTo(controls.target0)>.001;
+    }
+    function framePose(preserveView) {
+        const offset=camera.position.clone().sub(controls.target);
+        const pan=controls.target.clone().sub(controls.target0);
+        controls.target.copy(frame.center);
+        camera.position.set(0,Math.sin(tilt),Math.cos(tilt)).multiplyScalar(frame.distance).add(controls.target);
         controls.update();
         controls.saveState();
+        if (preserveView) {
+            controls.target.add(pan);
+            camera.position.copy(controls.target).add(offset);
+            controls.update();
+        }
+        resize();
     }
     controls.addEventListener('change', render);
     canvas.addEventListener('dblclick', () => controls.reset());
@@ -106,13 +97,6 @@ async function startViewer() {
     function resize() {
         const { clientWidth: w, clientHeight: h } = canvas;
         if (!w || !h) return;
-        camera.aspect=w/h;
-        // Reserve room for the floating controls and the nearer limbs.
-        const usableHeight=Math.min(.81,Math.max(.55,1-146/h));
-        const half=.5*Math.max(extent.y/usableHeight,extent.x/(.84*camera.aspect))
-            *distance/(distance-extent.z*.5);
-        camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(half/4.9));
-        camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
         render();
     }
@@ -120,7 +104,7 @@ async function startViewer() {
     for (const name of Object.keys(fullPoses)) select.add(new Option(name, name));
     const requested = new URLSearchParams(location.search).get('pose');
     if (Object.hasOwn(fullPoses, requested)) select.value = requested;
-    let framedPose,framedHair;
+    let framedPose,framedLook;
     const show = setupLooks(rig, {heels,bun,portrait}, () => {
         // Include newly created garments and accessories after each change.
         rig.character.traverse(node=>{
@@ -129,14 +113,14 @@ async function startViewer() {
         renderer.shadowMap.needsUpdate = true;
         syncLight();
         syncEnvironment();
-        const changedHair=framedHair!==look.elements.hairstyle.value;
-        framedHair=look.elements.hairstyle.value;
-        if (framedPose !== select.value || (changedHair &&
-            camera.position.distanceTo(controls.position0)<.001 &&
-            controls.target.distanceTo(controls.target0)<.001)) {
+        const shape=['hairstyle','footwear','cut'].map(name=>look.elements[name].value).join('/');
+        const changedPose=framedPose!==select.value;
+        const changedLook=framedLook!==shape;
+        if (changedPose || changedLook) {
+            frame=measurePose(rig.character);
+            framedLook=shape;
             framedPose=select.value;
-            framePose();
-            resize();
+            framePose(!changedPose && hasMoved());
         } else render();
     });
     select.addEventListener('change', () => show(fullPoses[select.value]));

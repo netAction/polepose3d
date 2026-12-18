@@ -71,7 +71,7 @@ aside {
     inset: 0 0 0 auto;
     width: var(--drawer);
     padding: 14px 20px;
-    overflow-y: auto;
+    overflow: hidden auto;
     overscroll-behavior: contain;
     border-left: 1px solid var(--line);
     transform: translateX(100%);
@@ -81,16 +81,18 @@ main.open #view { right: var(--drawer); }
 main.open aside { transform: none; }
 @media (min-height: 470px) {
     aside { display: flex; flex-direction: column; overflow: hidden; }
-    aside form { overflow-y: auto; overscroll-behavior: contain; margin-inline: -8px; padding-inline: 8px; }
+    aside form { overflow: hidden auto; overscroll-behavior: contain; margin-inline: -8px; padding-inline: 8px; }
 }
 .heading { margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
 h1 { margin: 0; font-size: 1.35rem; letter-spacing: -.03em; }
 #close { border: 0; background: none; padding: 8px; margin-right: -8px; }
 #close:hover { background: var(--surface); }
+aside form { min-width: 0; overflow-wrap: anywhere; touch-action: pan-y pinch-zoom; }
+aside form label, aside form button { min-width: 0; max-width: 100%; }
 fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
 legend { padding: 0; font-weight: 600; font-size: .96rem; }
 .cuts, .swatches { display: grid; align-items: center; }
-.cuts { grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
+.cuts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 .cuts legend { margin-bottom: 12px; }
 form label { position: relative; cursor: pointer; }
 input[type=radio] { position: absolute; width: 100%; height: 100%; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
@@ -114,6 +116,8 @@ label:has(input:focus-visible) { outline: 2px solid white; outline-offset: 5px; 
 #finishes legend {
     display: flex;
     align-items: baseline;
+    gap: 4px;
+    flex-wrap: wrap;
     justify-content: space-between;
     width: 100%;
     padding: 13px 0 10px;
@@ -143,7 +147,7 @@ button[type=reset] svg { width: 16px; }
     select { padding-left: 10px; }
     aside { padding: 10px 16px 18px; }
     h1 { font-size: 1.1rem; }
-    .swatches { grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 12px 8px; }
+    .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; gap: 12px 8px; }
     .swatches label { width: min(100%, 38px); }
     #finishes fieldset { margin-top: 17px; }
     #finishes legend { display: block; padding: 13px 0 10px; }
@@ -191,6 +195,7 @@ button[type=reset] svg { width: 16px; }
     #finishes legend { padding:9px 0 6px; }
     .swatches label { max-width:32px; width:100%; justify-self:center; }
     .cuts label { display:flex; padding:7px; }
+    @media (max-width: 850px) { .cuts label { display:grid; } }
     .cuts svg { width:26px; height:26px; }
 }
 @media (max-width:620px) {
@@ -223,7 +228,7 @@ button[type=reset] svg { width: 16px; }
 
 #environment { margin: 4px 0 14px; }
 #environment legend { margin-bottom: 8px; }
-#environment label { grid-template-columns: 26px 1fr; padding: 5px 7px; min-height: 38px; }
+#environment label { grid-template-columns: 26px minmax(0, 1fr); padding: 5px 7px; min-height: 38px; }
 #environment label::before {
     content: "";
     width: 25px;
