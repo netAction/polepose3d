@@ -39,7 +39,7 @@ const palettes = [
         ]
     },
     {
-        name:'hair', label:'Dutt', switchName:'bunOn',
+        name:'hair', label:'Haarfarbe',
         finishes: [
             ['Mokka','#39201b'],['Schwarzbraun','#1b1416'],['Kastanienbraun','#693729'],
             ['Kupfer','#a54821'],['Honigblond','#c49354'],['Platin','#ead7bd']
@@ -47,24 +47,16 @@ const palettes = [
     }
 ];
 
-function addPalette(form, {name, label, finishes, switchName}) {
+function addPalette(form, {name, label, finishes}) {
     const group = document.createElement('fieldset');
     const legend = document.createElement('legend');
     const current = document.createElement('output');
-    if (switchName) {
-        const check=document.createElement('input');
-        check.name=switchName;
-        check.type='checkbox';
-        check.defaultChecked=true;
-        const toggle=document.createElement('label');
-        toggle.append(check,label);
-        legend.append(toggle,current);
-    } else legend.append(label,current);
+    legend.append(label,current);
     const row = document.createElement('div');
     row.className = 'swatches';
     group.append(legend, row);
     const container=form.querySelector('#finishes');
-    const before=name==='fabric'?'.footwear':['shoes','skin'].includes(name)?'.styles:not(.footwear)':null;
+    const before=name==='fabric'?'.footwear':['shoes','skin'].includes(name)?'.styles:not(.footwear)':name==='iris'?'.hairstyle':null;
     container.insertBefore(group,before?container.querySelector(before):null);
 
     for (const [i, [title, color, roughness=.48]] of finishes.entries()) {
@@ -84,11 +76,10 @@ function addPalette(form, {name, label, finishes, switchName}) {
     }
     return () => {
         const [title, color, roughness=.48, metalness=0] = finishes[form.elements[name].value];
-        group.hidden=name==='shoes' && form.elements.footwear.value==='bare';
-        const visible=(!switchName || form.elements[switchName].checked) &&
-            (name!=='iris' || form.elements.styleLevel.value!=='0');
-        current.value = visible ? title : name==='iris'?'Einfarbig':'Ohne';
-        row.hidden=!visible;
+        group.hidden=(name==='shoes' && form.elements.footwear.value==='bare') ||
+            (name==='hair' && form.elements.hairstyle.value==='none');
+        row.hidden=name==='iris' && form.elements.styleLevel.value==='0';
+        current.value = row.hidden ? 'Einfarbig' : title;
         return { color, roughness, metalness };
     };
 }
@@ -107,10 +98,10 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
         rig.apply(pose, cut);
         rig.skin.setValues(skin());
         const hairColor=hair().color;
-        bun.root.visible=form.elements.bunOn.checked;
         bun.setColor(hairColor);
         portrait(Number(form.elements.styleLevel.value),iris().color,hairColor);
         heels.update(pose,style!=='bare',shoes().color,style);
+        bun.style(form.elements.hairstyle.value,pose.frame+':'+style);
         const finish = fabric();
         if (rig.outfit) {
             rig.outfit.material.setValues(finish);

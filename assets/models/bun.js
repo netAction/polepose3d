@@ -1,3 +1,4 @@
+import { createPonytail } from './ponytail.js?v=2';
 import * as THREE from '../../vendor/three/three.module.js';
 
 const tau=2*Math.PI;
@@ -92,5 +93,16 @@ export function createBun(rig) {
     });
     add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiral),64,7.2,8),coil);
     head.add(root);
-    return {root, setColor(color) {hair.color.set(color);coil.color.copy(hair.color).multiplyScalar(1.13);}};
+    const coils=root.children.slice(1);
+    let ponytail;
+    function style(name,key) {
+        root.visible=name!=='none';
+        for(const mesh of coils) mesh.visible=name==='bun';
+        if(name==='pony') {
+            ponytail ??= createPonytail(rig,root,hair);
+            ponytail.fit(key);
+        }
+        if(ponytail) ponytail.group.visible=name==='pony';
+    }
+    return {root, style, setColor(color) {hair.color.set(color);coil.color.copy(hair.color).multiplyScalar(1.13);}};
 }

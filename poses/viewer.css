@@ -184,8 +184,6 @@ button[type=reset] svg { width: 16px; }
     border-color:var(--accent);
     color:var(--accent);
 }
-#finishes legend label { display:inline-flex; gap:8px; align-items:center; }
-#finishes input[type=checkbox] { width:16px; height:16px; margin:0; accent-color:var(--accent); cursor:pointer; }
 .swatches[hidden] {display:none;}
 @media (min-width:721px) {
     aside { padding-top:10px; }
@@ -201,10 +199,11 @@ button[type=reset] svg { width: 16px; }
 }
 
 .footwear { grid-template-columns:1fr 1fr 1.3fr; }
+.hairstyle { grid-template-columns:1fr 1fr 1.65fr; }
 #finishes .footwear + fieldset { margin-top:5px; }
 #finishes .footwear + fieldset legend { border:0; padding-top:3px; }
 @media (max-width:720px) {
-    .footwear { grid-template-columns:1fr; }
+    .footwear, .hairstyle { grid-template-columns:1fr; }
 }
 #lighting { grid-template-columns: 1.4fr 1fr 1fr; margin: 4px 0 16px; }
 #lighting legend { margin-bottom: 8px; }

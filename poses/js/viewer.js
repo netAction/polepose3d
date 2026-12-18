@@ -3,14 +3,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createCharacter, modelUrl } from '../../assets/models/character.js?v=wardrobe8';
 import { createStage, stageHeight } from '../../assets/stage.js';
-import { fullPoses as stablePoses, fullPosesR2, fullPosesR3, fullPosesR4 } from '../../data/poses.js?v=gallery-r4b';
+import { fullPoses as stablePoses, fullPosesR2, fullPosesR3, fullPosesR4 } from '../../data/poses.js?v=frontWrist1';
 const review = new URLSearchParams(location.search).get('review');
 const fullPoses = review === 'r4' ? fullPosesR4 : review === 'r3' ? fullPosesR3 : review === 'r2' ? fullPosesR2 : stablePoses;
 if (['r2','r3','r4'].includes(review)) document.title = review.toUpperCase()+'-Prüfstand | Pole Pose 3D';
-import { setupLooks } from './looks.js?v=room2';
+import { setupLooks } from './looks.js?v=pony1';
 import { reflectionStudio } from './finish.js';
 import { createHeels } from '../../assets/models/heels.js?v=gallery-r3b';
-import { createBun } from '../../assets/models/bun.js';
+import { createBun } from '../../assets/models/bun.js?v=pony2';
 import { createPortrait } from './portrait.js?v=skin2';
 import { setupStudio } from './studio.js?v=room2';
 import { contactShading } from './contact-shading.js?v=room2';
@@ -34,7 +34,7 @@ async function startViewer() {
     // A long lens keeps near and far limbs in proportion.
     const camera=new THREE.PerspectiveCamera(28,1,.04,35);
     const draw=contactShading(renderer,scene,camera);
-    const rig = createCharacter(await new GLTFLoader().loadAsync(modelUrl.href+'?v=gallery-r4b'),envMap);
+    const rig = createCharacter(await new GLTFLoader().loadAsync(modelUrl.href+'?v=frontWrist1'),envMap);
     scene.add(rig.character);
     rig.apply({frame:1},'sport');
     const controls = new OrbitControls(camera, canvas);
@@ -120,7 +120,7 @@ async function startViewer() {
     for (const name of Object.keys(fullPoses)) select.add(new Option(name, name));
     const requested = new URLSearchParams(location.search).get('pose');
     if (Object.hasOwn(fullPoses, requested)) select.value = requested;
-    let framedPose;
+    let framedPose,framedHair;
     const show = setupLooks(rig, {heels,bun,portrait}, () => {
         // Include newly created garments and accessories after each change.
         rig.character.traverse(node=>{
@@ -129,7 +129,11 @@ async function startViewer() {
         renderer.shadowMap.needsUpdate = true;
         syncLight();
         syncEnvironment();
-        if (framedPose !== select.value) {
+        const changedHair=framedHair!==look.elements.hairstyle.value;
+        framedHair=look.elements.hairstyle.value;
+        if (framedPose !== select.value || (changedHair &&
+            camera.position.distanceTo(controls.position0)<.001 &&
+            controls.target.distanceTo(controls.target0)<.001)) {
             framedPose=select.value;
             framePose();
             resize();

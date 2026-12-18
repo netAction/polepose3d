@@ -9,8 +9,8 @@ export const fullPoses = {
     'Jasmine': { frame: 12 },
     'Cupid': { frame: 13, heelFootTilt: 3.75 },
     'Ayesha': { frame: 14 },
-    'Chair Spin': { frame: 15 },
-    'Front Hook Spin': { frame: 16 },
+    'Chair Spin': { frame: 29 },
+    'Front Hook Spin': { frame: 34 },
     'Fireman Spin': { frame: 17, heelCalfSpread: [.4, -.62] },
     'Crucifix': { frame: 18 },
     'Inverted Crucifix': { frame: 19 },
@@ -19,7 +19,7 @@ export const fullPoses = {
 };
 
 // R2 is explicitly a review set. Unresolved geometry must not silently
-// replace the historical default gallery. Use ?review=r2 in the viewer.
+// replace the default gallery. Use ?review=r2 in the viewer.
 export const fullPosesR2 = {
     ...fullPoses,
     'Chair Spin': { frame: 22 },

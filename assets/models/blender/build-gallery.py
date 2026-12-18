@@ -54,7 +54,7 @@ def bend(start,end,hint,a,b):
     elbow=start+along*v+math.sqrt(max(0,a*a-along*along))*(plane-plane.dot(v)*v).normalized()
     return elbow-start,start+v*dist-elbow
 
-def arm(s,height,radial,hint,down=False,roll=0,grip=None):
+def arm(s,height,radial,hint,down=False,roll=0,grip=None,elbow_angle=3):
     # Use Peter Pan's calibrated hand, reflected across the body's sagittal
     # plane for the opposite side. Move the entire grip around the axis.
     flip = I if s=='L' else Matrix.Diagonal((-1,1,1))
@@ -67,7 +67,7 @@ def arm(s,height,radial,hint,down=False,roll=0,grip=None):
         target,rot=grip(target,rot)
         # Recompute reach after tilting the grip around the fingers.
         a,b=[pb[k+'_fk.'+s].bone.length*1000 for k in ('upper_arm','forearm')]
-        height=p.z+math.sqrt(a*a+b*b+2*a*b*math.cos(math.radians(3))-(p.x-target.x)**2-(p.y-target.y)**2)
+        height=p.z+math.sqrt(a*a+b*b+2*a*b*math.cos(math.radians(elbow_angle))-(p.x-target.x)**2-(p.y-target.y)**2)
     target.z=height
     u,v=bend(p,target,web(hint),*[pb[k+'_fk.'+s].bone.length*1000 for k in ('upper_arm','forearm')])
     limb(s,True,u,v,roll,rot @ template['hand_fk'] @ flip)
@@ -299,6 +299,34 @@ def front_hook_r3():
     split_grip('L',radial_at('L'),(120,1860,-450),False,2.4)
     arm('R',1500,(-1,.22),(-400,1430,410))
 
+def front_hook_r4():
+    # Wrap the inside knee around the pole. Both shins share a horizontal plane.
+    start((-264.92631,1160,-76.64222),(0.52061,0,0.85379),(.10,1,-.28),(1,-.1,.12),(.20,1,-.20),(27,1))
+    leg('L',(285.34951,-261.67,107.98216),(52.23663,0,-376.50941))
+    horiz_leg('R',(-56.85844,-487.63215),xyz(point('shin.L'))[1],(-690.76517,-187.99861))
+    # Tilt the upper grip about the middle knuckle, preserving the thumb-up wrap.
+    def high_grip(target,rot):
+        target.z=0
+        palm=rot @ (template['hand_fk'] @ (pb['f_middle.01.L'].bone.head_local-pb['hand_fk.L'].bone.head_local))
+        palm.z=0
+        tilt=R(R(Z,42) @ palm.cross(Z).normalized(),9)
+        pivot=Z*33
+        wrist=tilt @ (target-pivot)+pivot+target.normalized()+palm.normalized()*4
+        return wrist,tilt @ rot
+    # Protract the right shoulder and share the grip rotation with the forearm.
+    move_abs('shoulder.R',rotation('chest') @ R(Z,13) @ R(Y,1))
+    update()
+    arm('L',None,(-.1,-1),(80,1800,230),roll=10,grip=high_grip,elbow_angle=2.4)
+    arm('R',1570,(-1,.74),(-520,1650,410),roll=100)
+    for side,roll,turn in [('L',20,9),('R',-50,-9)]:
+        shin='shin_fk.'+side
+        foot='foot_fk.'+side
+        axis=(point('foot.'+side)-point('shin.'+side)).normalized()
+        move_abs(shin,R(axis,roll) @ rotation(shin))
+        update()
+        move_abs(foot,R(Z,turn) @ rotation(foot) @ R(X,5))
+        update()
+
 def fireman_r3():
     fireman_r2()
     move_abs('shoulder.L',rotation('chest') @ R(Y,-29))
@@ -376,6 +404,7 @@ gallery = [
     ('Crucifix R2',crucifix_r2), ('Inverted Crucifix R2',inv_crucifix_r2), ('Inverted Crucifix R3',inv_crucifix_r3), ('Butterfly R2',butterfly_r2),
     ('Chair Spin R3',chair_r3), ('Front Hook Spin R3',front_hook_r3), ('Fireman Spin R3',fireman_r3),
     ('Inverted Crucifix R3 Heels',lambda: inv_crucifix_r3(True)), ('Butterfly R3',butterfly_r3),
+    ('Front Hook Spin R4',front_hook_r4),
 ]
 scene.frame_end = 7 + len(gallery)
 for i,(title,fn) in enumerate(gallery,8):

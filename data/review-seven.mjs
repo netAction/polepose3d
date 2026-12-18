@@ -4,7 +4,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { Vector3 as V } from '../vendor/three/three.module.js';
 import { loadRig, pole } from './rig.mjs';
-import { fullPoses } from './poses.js';
+import { fullPoses as gallery } from './poses.js';
+// R1 measures the original right-high grip, unlike the current gallery.
+const fullPoses = { ...gallery, 'Chair Spin': { frame: 15 }, 'Front Hook Spin': { frame: 16 } };
 import { preparePoleCheck } from './pole-contacts.mjs';
 import { prepareBodyCheck } from './body-check.mjs';
 import { axialTwistRad, triangleGaps } from './geometry.mjs';

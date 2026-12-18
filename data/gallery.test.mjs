@@ -12,7 +12,7 @@ const point = key => rig.position('DEF-'+key);
 // Identify the dominant surface region for regression checks. This does
 // not replace the per-triangle contact assignments of preparePoleCheck.
 function distances() {
-    const gaps = {}, floor = {};
+    const gaps = {}, floor = {}, contact = {};
     for (const mesh of rig.torso) {
         const points = rig.vertices(mesh);
         const {index,attributes:{skinIndex,skinWeight}} = mesh.geometry;
@@ -27,10 +27,15 @@ function distances() {
         });
         triangleGaps(mesh,points,pole).forEach((gap,i)=>{
             const key = names[index.getX(i*3)];
+            if (gap<=.002 && (key==='thighL001' || key==='shinL')) {
+                const center=points[index.getX(i*3)].clone()
+                    .add(points[index.getX(i*3+1)]).add(points[index.getX(i*3+2)]).divideScalar(3);
+                (contact[key]??=[]).push(center);
+            }
             gaps[key] = Math.min(gaps[key] ?? Infinity,gap);
         });
     }
-    return { gaps, floor };
+    return { gaps, floor, contact };
 }
 
 test('Eine Figur, 16 unterschiedliche Standbilder, keine alten Winkel',()=>{
@@ -78,10 +83,20 @@ for (const [name,pose] of Object.entries(fullPoses)) {
             assert.ok(Math.abs(a.distanceTo(b)-lengths[0])<.00001);
             assert.ok(Math.abs(b.distanceTo(c)-lengths[1])<.00001);
         }
-        const {gaps,floor} = distances();
+        const {gaps,floor,contact} = distances();
         assert.ok(Math.min(...Object.values(floor))>=0);
         assert.ok(Math.min(...Object.values(gaps))>=-.012);
         for (const k of anchors[name]) assert.ok(gaps[k]<=.002,k+' '+gaps[k]);
+        if (name==='Front Hook Spin') {
+            // Close to the pole on the same side is not a knee hook.
+            const mean=ps=>ps.reduce((a,p)=>a.add(p),ps[0].clone().setScalar(0)).divideScalar(ps.length);
+            const thigh=mean(contact.thighL001), calf=mean(contact.shinL);
+            assert.ok(thigh.y>calf.y+.035);
+            assert.ok(thigh.setY(0).dot(calf.setY(0))<0);
+            const hip=point('thighL').setY(0), knee=point('shinL').setY(0);
+            assert.ok(hip.dot(knee)<0);
+            assert.ok(gaps.upper_armL>0 && gaps.upper_armL001>0);
+        }
         if (name==='Back Hook Spin') {
             assert.ok(Math.abs(point('forearmL').y-point('thighL').y)<.015);
             assert.ok(point('handR').y > point('spine006').y);

@@ -6,9 +6,9 @@
 
 Die Galerie lädt nur [RealisticFemale.glb](assets/models/RealisticFemale.glb). Grundlage ist Blenders Realistic Female aus [Human Base Meshes 1.4.1](https://www.blender.org/download/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip/) mit Rigify A.
 
-[poses.js](data/poses.js) ordnet den 16 Haltungen die Frames des Exports zu. [character.js](assets/models/character.js) wendet sie ohne Änderungen am Körpernetz an. [Metallic Wine](assets/models/wine.js) ist ein eigenständiges Netz mit begrenzter Querbreite, dessen Geometrie pro Haltung berechnet und wiederverwendet wird.
+[poses.js](data/poses.js) ordnet den 16 Haltungen die Frames des Exports zu. Für Chair Spin verwendet die Galerie Frame 29 mit linker Hand oben und rechtem Ellenbogen vor dem Bauch. Front Hook Spin nutzt Frame 34 mit hohem linken Griff, beiden Daumen oben und waagerechten Unterschenkeln. Das linke Knie führt außen um die Stange, sodass Oberschenkel und Wade an unterschiedlichen Seiten anliegen. [character.js](assets/models/character.js) wendet sie ohne Änderungen am Körpernetz an. [Metallic Wine](assets/models/wine.js) ist ein eigenständiges Netz mit begrenzter Querbreite, dessen Geometrie pro Haltung berechnet und wiederverwendet wird.
 
-Unter **Outfit** bleiben Schnitt, Schuhe, Farben und Hautfinish beim Posenwechsel erhalten. Das erste Farbfeld wählt jeweils die Originalfarbe des Schnitts.
+Unter **Look** bleiben Schnitt, Schuhe, Farben und Hautfinish beim Posenwechsel erhalten. Das erste Farbfeld wählt jeweils die Originalfarbe des Schnitts.
 
 | Schnitt | Merkmale |
 | --- | --- |
@@ -20,6 +20,8 @@ Unter **Outfit** bleiben Schnitt, Schuhe, Farben und Hautfinish beim Posenwechse
 Die [Schnittmuster](assets/models/polewear.js) sind eigene Annäherungen an die verlinkten Fotos. [tailor.js](assets/models/tailor.js) schneidet separate Stoffflächen am Grundmodell zu und verankert sie über baryzentrische Koordinaten auf dessen Dreiecken. Bei jedem Posenwechsel wird die Dehnung der Oberfläche quer zum Träger und ausgehend von der Schrittmitte gemessen. Der Zuschnitt der drei flächigen Outfits wird daran angepasst. Die Bänder des Heartbreak folgen eigenen Mittellinien mit festen Breiten. Die Overknees nutzen dieselbe Sohle, denselben Absatz und dieselben Gelenkstellungen wie die klassischen Heels. Schaft und Kappe ersetzen die Riemchen. Nova und die Lackstiefel gelten in der Galerie als griffig. Eine dynamische Reibungs- oder Stoffsimulation findet nicht statt.
 
 Die [Gesichtsmaterialien](poses/js/portrait.js) erzeugen Iris, Brauen und Make-up direkt im Shader. Bei „Puppe“ sind auch die Augen einfarbig. Die übrigen Hautfinishes ergänzen eine prozedurale Normalentextur und feine Unterschiede in Farbe und Rauheit.
+
+Unter **Look → Frisur** stehen Ohne, Dutt und High Ponytail zur Wahl. Die Haarfarbe gilt für beide Frisuren. Der [Pferdeschwanz](assets/models/ponytail.js) fällt je Pose in Richtung der Schwerkraft.
 
 Unter **Look → Umgebung** stehen Galaxy, Dark Studio, White Loft, Neon Club und Golden Hour zur Wahl. In Dark Studio lässt sich die Hintergrundfarbe bei gleichbleibenden Lichtverläufen frei wählen. Golden Hour nutzt für die sichtbare Sonne und das Hauptlicht dieselbe feste Richtung. Beim Drehen der Kamera bleiben Sonne und Schatten ausgerichtet. Die Lichtwahl steuert weiterhin die Intensität und die zusätzlichen Lichtquellen.
 

@@ -1,15 +1,15 @@
 {
   "units": "m",
   "sha256": {
-    "assets/models/RealisticFemale.glb": "a5e8e304be9d7b7766fb69f122a33189e373ea2c7b1405dbcce46305f5f67ad1",
+    "assets/models/RealisticFemale.glb": "3ec3fffbb52d4fd4a76ef7925c5bb0ea05432f969d359970ca38002e86dd21d9",
     "assets/models/character.js": "f0242be1626ef6d0d8a380c8829be8a91baffbb25bf890a007605118dee8b614",
     "assets/models/wine.js": "d4b7b77efcf10168636fe666823833ae76a98c48d648d6476f13acea4b8f73c8",
     "assets/models/tailor.js": "6e2ec2d476c98a8d4cff635201c85ea823dea1042524aee04d6d9407b3087419",
     "assets/models/polewear.js": "8c23777d2f208a6e57534e1caf6cba3394ede408dde8310a117843b1deb45ca9",
     "assets/models/blender/RigifyBase.blend": "74d05dfa444d6ba32aa8305b9674f4e075ae3835048f96d141d305ad632fa489",
-    "assets/models/blender/build-gallery.py": "94b832c8d87a48e393789bad2aef5b2feedfddfde03688ee54a530951171da1c",
+    "assets/models/blender/build-gallery.py": "ac831b7def91c19033d9f660727175afb88a143bf9c97c0bec549ab5b21cad47",
     "assets/models/blender/rig_controls.py": "fc56426441fc6eb7b6d82c42742fa6df04ba98d71d447687f77921eac7597f99",
-    "data/poses.js": "05278e529aed89adc50566ca6949d6290fe7c6b381c5ba7661d2e8ec30d19d37",
+    "data/poses.js": "447995f45157932e54334f70f23ea3e74e912cb79c399df262f853f3faea6608",
     "data/rig.mjs": "466b6e6a057669a02cfd256a436dbacced970df64440a2ab6cba61c65350ac01",
     "data/pole-contacts.mjs": "bc4a0babc984990a3d483cfd301c0aa86e8984dda61971c6a5c4bd163babc1c7",
     "data/geometry.mjs": "4b5bb7744d9f336b36996674fc6fe46de68837291af608213fe0263ed53fa8cd",
@@ -545,23 +545,23 @@
       }
     },
     "Chair Spin": {
-      "frame": 15,
-      "floor": 0.3112707,
+      "frame": 29,
+      "floor": 0.3230464,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035727,
-        "GEO-body_female_realistic_2": 0.0685132,
-        "GEO-body_female_realistic_3": 0.1916978,
-        "Metallic Wine": 0.1479436
+        "GEO-body_female_realistic_1": -0.0035725,
+        "GEO-body_female_realistic_2": 0.0621709,
+        "GEO-body_female_realistic_3": 0.0518351,
+        "Metallic Wine": 0.0584848
       }
     },
     "Front Hook Spin": {
-      "frame": 16,
-      "floor": 0.4159248,
+      "frame": 34,
+      "floor": 0.6516593,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035722,
-        "GEO-body_female_realistic_2": 0.0909005,
-        "GEO-body_female_realistic_3": -0.0031215,
-        "Metallic Wine": 0.0873054
+        "GEO-body_female_realistic_1": -0.0035726,
+        "GEO-body_female_realistic_2": 0.0570198,
+        "GEO-body_female_realistic_3": -0.0021246,
+        "Metallic Wine": 0.0632565
       }
     },
     "Fireman Spin": {

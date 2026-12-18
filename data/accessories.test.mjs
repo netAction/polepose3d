@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Box3, Ray, Vector3 } from '../vendor/three/three.module.js';
+import { Box3, Quaternion, Ray, Vector3 } from '../vendor/three/three.module.js';
 import { loadRig, pole } from './rig.mjs';
 import { fullPoses } from './poses.js';
 import { triangleGaps } from './geometry.mjs';
@@ -99,3 +99,101 @@ for (const [name, pose] of Object.entries(fullPoses)) {
         joints.forEach((bone,i) => assert.ok(bone.quaternion.equals(original[i]), bone.name));
     });
 }
+
+test('High Ponytail – Schwerkraft, Körper, Pole und Bühne in allen Posen', () => {
+    rig.reset();
+    const hair=createBun(rig);
+    for(const [name,pose] of Object.entries(fullPoses)) {
+        rig.apply(pose,'wine');
+        hair.style('pony',pose.frame);
+        rig.character.updateMatrixWorld(true);
+        const pony=hair.root.getObjectByName('High Ponytail');
+        const tail=pony.getObjectByName('Strähnen');
+        const points=rig.vertices(tail);
+        assert.ok(points[0].y-points.at(-1).y>.09,name+' – Fallrichtung');
+        for(const mesh of pony.children) {
+            const vertices=rig.vertices(mesh);
+            assert.ok(vertices.every(v=>v.y>pole.bottom),name+' – Boden');
+            assert.ok(triangleGaps(mesh,vertices,pole).every(d=>d>0),name+' – Stange');
+        }
+        // Exclude the roots tucked into the tie.
+        const uv=tail.geometry.attributes.uv;
+        const free=triangles(tail,i=>uv.getY(i)>.1);
+        assert.ok(!intersects(free,rig.torso.flatMap(m=>triangles(m))),name+' – Körper');
+        assert.ok(!intersects(free,triangles(hair.root.children[0])),name+' – Kopfhaar');
+        hair.style('bun');
+        assert.ok(!pony.visible && hair.root.children[1].visible);
+        hair.style('none');
+        assert.ok(!hair.root.visible);
+    }
+});
+
+test('Chair Spin – links oben, rechts vor dem Bauch, unverändert bei Frisurwechsel', () => {
+    rig.reset();
+    const hair=createBun(rig);
+    const pose=fullPoses['Chair Spin'];
+    rig.apply(pose);
+    const joint=name=>rig.position('DEF-'+name);
+    assert.ok(joint('handL').y>joint('forearmL').y);
+    assert.ok(joint('forearmL').y>joint('upper_armL').y);
+    assert.ok(joint('forearmR').y<joint('upper_armR').y);
+    assert.ok(joint('forearmR').z>joint('spine').z+.12);
+    assert.ok(joint('thumb02R').y>joint('f_pinky01R').y+.05);
+    const arms=Object.entries(rig.bones).filter(([name])=>/shoulder|upper_arm|forearm|hand/.test(name));
+    const before=arms.map(([,bone])=>bone.matrixWorld.clone());
+    for(const style of ['pony','none','bun']) {
+        hair.style(style,pose.frame);
+        rig.character.updateMatrixWorld(true);
+        arms.forEach(([name,bone],i)=>assert.ok(before[i].equals(bone.matrixWorld),name));
+    }
+});
+
+test('Front Hook Spin – beide Daumen oben, Armführung und Beinlinie', () => {
+    heels.release();
+    rig.reset();
+    const orientation=name=>rig.bones['DEF-'+name].getWorldQuaternion(new Quaternion());
+    const rest=Object.fromEntries(['handL','handR','forearmL001','forearmR001'].map(k=>[k,orientation(k)]));
+    const delta=k=>orientation(k).multiply(rest[k].clone().invert());
+    const pose=fullPoses['Front Hook Spin'];
+    const joint=name=>rig.position('DEF-'+name);
+    for(const style of ['bare','classic','overknee']) {
+        rig.apply(pose);
+        heels.update(pose,style!=='bare','#16121b',style);
+        const region=pattern=>rig.torso.flatMap(mesh=>{
+            const {skinWeight:w,skinIndex:s}=mesh.geometry.attributes;
+            return triangles(mesh,i=>{
+                let k=0;
+                for(let j=1;j<4;j++) if(w.getComponent(i,j)>w.getComponent(i,k)) k=j;
+                return pattern.test(mesh.skeleton.bones[s.getComponent(i,k)].name);
+            });
+        });
+        const arm=region(/forearmR|handR|upper_armR001/);
+        assert.ok(!intersects(arm,region(/spine|breast|pelvis/)));
+        assert.ok(!intersects(arm,triangles(rig.suit)));
+        const left=joint('upper_armL'), elbow=joint('forearmL'), wrist=joint('handL');
+        assert.ok(wrist.y-left.y>.48);
+        assert.ok(elbow.clone().sub(left).angleTo(wrist.clone().sub(elbow))<3*Math.PI/180);
+        assert.ok(joint('forearmR').z-joint('upper_armR').z>.20);
+        assert.ok(Math.abs(joint('handR').y-joint('spine003').y)<.16);
+        assert.ok(joint('shinL').distanceTo(joint('shinR'))>.5);
+        assert.ok(Math.abs(joint('shinL').y-joint('shinR').y)<.002);
+        for(const [side,other] of [['L','R'],['R','L']]) {
+            assert.ok(joint('thumb02'+side).y-joint('f_pinky01'+side).y>.05);
+            // Isolate axial twist relative to the distal forearm in the rest pose.
+            const hand='hand'+side;
+            const q=delta('forearm'+side+'001').invert().multiply(delta(hand));
+            const axis=new Vector3(0,1,0).applyQuaternion(rest[hand]);
+            const twist=2*Math.atan2(Math.abs(axis.dot(new Vector3(q.x,q.y,q.z))),Math.abs(q.w));
+            assert.ok(twist<10*Math.PI/180,style+' wrist twist '+side);
+            const incoming=joint(hand).sub(joint('forearm'+side));
+            const palm=joint('f_middle01'+side).sub(joint(hand));
+            assert.ok(incoming.angleTo(palm)<(side==='L'?57:33)*Math.PI/180,style+' wrist bend '+side);
+            const knee=joint('shin'+side), ankle=joint('foot'+side);
+            assert.ok(joint('thigh'+side).y-knee.y>.24);
+            assert.ok(Math.abs(knee.y-ankle.y)<.002);
+            const across=joint('foot'+other).sub(ankle).normalize();
+            assert.ok(joint('toe'+side).sub(ankle).normalize().dot(across)>.2,style+' '+side);
+        }
+        heels.release();
+    }
+});
