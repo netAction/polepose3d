@@ -26,7 +26,10 @@ export function contactShading(renderer,scene,camera) {
             }`,
         fragmentShader:`
             varying vec2 coord;
-            uniform sampler2D colorBuffer,depthBuffer;
+            // Mobile GPUs can round depth samples before pointAt reconstructs
+            // the surface, turning smooth gradients into visible AO contours.
+            uniform highp sampler2D depthBuffer;
+            uniform highp sampler2D colorBuffer;
             uniform mat4 inverseProjection;
             uniform vec2 resolution;
             uniform float strength;

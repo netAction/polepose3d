@@ -13,7 +13,7 @@ import { createHeels } from '../../assets/models/heels.js?v=gallery-r3b';
 import { createBun } from '../../assets/models/bun.js?v=pony2';
 import { createPortrait } from './portrait.js?v=skin2';
 import { setupStudio } from './studio.js?v=room2';
-import { contactShading } from './contact-shading.js?v=room2';
+import { contactShading } from './contact-shading.js?v=depth1';
 
 import { measurePose, centerView } from './framing.js';
 
