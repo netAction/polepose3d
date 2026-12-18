@@ -1,8 +1,17 @@
 import * as THREE from '../../vendor/three/three.module.js';
+import { panoramas } from './environments.js?v=room2';
+import { createClub } from './club.js';
+
+const sun=new THREE.Vector3(-.092,.062,-1).normalize();
 
 // Keep the sky at infinity while orbiting and zooming.
 function createSkybox() {
     const material = new THREE.ShaderMaterial({
+        uniforms: {
+            environmentId: {value:0},
+            sunDirection: {value:sun},
+            backdrop: {value:new THREE.Color()}
+        },
         side: THREE.BackSide,
         depthWrite: false,
         vertexShader: `
@@ -16,8 +25,8 @@ function createSkybox() {
         fragmentShader: `
             varying vec3 ray;
             float glow(float d) { return exp(-d * d); }
-            void main() {
-                vec3 d = normalize(ray);
+            ${panoramas}
+            vec3 galaxy(vec3 d) {
                 float az = atan(d.x, -d.z);
                 float height = d.y + .15;
                 float wave = .10 * sin(3. * az + .5) + .035 * cos(7. * az);
@@ -35,7 +44,11 @@ function createSkybox() {
                 float seed = fract(sin(dot(floor(p), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
                 float star = glow(11. * length(fract(p) - .5));
                 sky += vec3(.44, .68, 1.) * star * smoothstep(.72, 1., seed);
-                gl_FragColor = vec4(sky, 1.);
+                return sky;
+            }
+            void main() {
+                vec3 d=normalize(ray);
+                gl_FragColor=vec4(environmentId==0 ? galaxy(d) : panorama(d),1.);
                 #include <colorspace_fragment>
             }
         `
@@ -108,7 +121,26 @@ export function setupStudio(scene,renderer,stage,pole) {
         if(node.isMesh) node.receiveShadow=node.castShadow=true;
     });
     pole.castShadow=pole.receiveShadow=true;
-    scene.add(createSkybox(),createFloor(),key.target,key,rim,accent,bounce,fill,stage,pole);
+    const sky=createSkybox(), floor=createFloor();
+    const galaxyFloor=floor.material;
+    const shadows=new THREE.ShadowMaterial({opacity:.32,depthWrite:false});
+    let world,club;
+    function environment(name,color) {
+        if(world!==name) azimuth=undefined;
+        world=name;
+        if(name==='neon' && !club) {
+            club=createClub();
+            scene.add(club);
+        }
+        if(club) club.visible=name==='neon';
+        sky.visible=name!=='neon';
+        const uniforms=sky.material.uniforms;
+        uniforms.environmentId.value=['galaxy','dark','loft','neon','golden'].indexOf(name);
+        uniforms.backdrop.value.set(color);
+        floor.material=name==='galaxy' ? galaxyFloor : shadows;
+        floor.visible=name!=='neon';
+    }
+    scene.add(sky,floor,key.target,key,rim,accent,bounce,fill,stage,pole);
     let active,azimuth;
     function select(name) {
         active=presets[name];
@@ -124,7 +156,8 @@ export function setupStudio(scene,renderer,stage,pole) {
         azimuth=undefined;
     }
     function orient(camera,target) {
-        // Follow only the horizontal orbit. Zooming and panning reuse the map.
+        if (club?.visible) club.userData.update(camera);
+        const golden=world==='golden';
         const yaw=Math.atan2(camera.position.x-target.x,camera.position.z-target.z);
         if(azimuth===undefined || Math.abs(yaw-azimuth)>1e-5) {
             azimuth=yaw;
@@ -132,14 +165,19 @@ export function setupStudio(scene,renderer,stage,pole) {
                 const a=yaw+THREE.MathUtils.degToRad(angle);
                 light.position.set(4*Math.sin(a),1.1+height,4*Math.cos(a));
             }
-            place(key,-active.angle,active.elevation);
+            key.color.set(golden ? 0xffc089 : active.key);
+            key.intensity=active.power*(golden ? 1.24 : 1);
+            if(golden) key.position.copy(key.target.position).addScaledVector(sun,5);
+            else place(key,-active.angle,active.elevation);
             place(bounce,36,-.75);
-            place(rim,129,2.4);
+            // The sun becomes a backlight from the initial vantage point.
+            if(golden) place(rim,46,2.8);
+            else place(rim,129,2.4);
             place(accent,-143,1.3);
             renderer.shadowMap.needsUpdate=true;
         }
         return active.ao;
     }
     select('sculpt');
-    return {select,orient};
+    return {select,orient,environment};
 }

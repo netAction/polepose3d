@@ -141,14 +141,17 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
         first.setAttribute('aria-label',preset[0]);
         update();
     }
-    form.addEventListener('change', refresh);
+    form.addEventListener('change', event => {
+        if (!['world','backdrop','light'].includes(event.target.name)) refresh();
+    });
     form.addEventListener('reset', () => requestAnimationFrame(refresh));
 
     function openPanel(open) {
         panel.parentElement.classList.toggle('open', open);
         panel.inert = !open;
         toggle.setAttribute('aria-expanded', String(open));
-        if (!open) toggle.focus();
+        if (open) panel.querySelector('#close').focus({preventScroll:true});
+        else toggle.focus();
     }
     toggle.addEventListener('click', () => openPanel(panel.inert));
     panel.querySelector('#close').addEventListener('click', () => openPanel(false));

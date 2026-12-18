@@ -1,10 +1,10 @@
 # Pole Pose 3D
 
-[Galerie öffnen](http://127.0.0.1:8080/poses/index.html) bei laufendem Server. Für einen lokalen Start mit Docker im Projektverzeichnis `./Start-PolePose3D.ps1` ausführen. Alternativ das Projektverzeichnis per statischem Webserver bereitstellen.
+[Galerie öffnen](http://127.0.0.1:8080/index.html) bei laufendem Server. Für einen lokalen Start mit Docker im Projektverzeichnis `./Start-PolePose3D.ps1` ausführen. Alternativ das Projektverzeichnis per statischem Webserver bereitstellen.
 
 ## Galerie
 
-Die Galerie lädt nur [RealisticFemale.glb](assets/models/RealisticFemale.glb). Grundlage ist Blenders Realistic Female aus [Human Base Meshes 1.4.1](https://www.blender.org/download/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip/) mit Rigify A. Der Editor wurde bei der Umstellung ausgenommen und ist mit dem neuen Rig nicht kompatibel.
+Die Galerie lädt nur [RealisticFemale.glb](assets/models/RealisticFemale.glb). Grundlage ist Blenders Realistic Female aus [Human Base Meshes 1.4.1](https://www.blender.org/download/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip/) mit Rigify A.
 
 [poses.js](data/poses.js) ordnet den 16 Haltungen die Frames des Exports zu. [character.js](assets/models/character.js) wendet sie ohne Änderungen am Körpernetz an. [Metallic Wine](assets/models/wine.js) ist ein eigenständiges Netz mit begrenzter Querbreite, dessen Geometrie pro Haltung berechnet und wiederverwendet wird.
 
@@ -21,9 +21,13 @@ Die [Schnittmuster](assets/models/polewear.js) sind eigene Annäherungen an die 
 
 Die [Gesichtsmaterialien](poses/js/portrait.js) erzeugen Iris, Brauen und Make-up direkt im Shader. Bei „Puppe“ sind auch die Augen einfarbig. Die übrigen Hautfinishes ergänzen eine prozedurale Normalentextur und feine Unterschiede in Farbe und Rauheit.
 
-Unten in der Ansicht lässt sich das Licht wechseln. **Sculpt** betont als Standard die Körperformen durch seitliches Licht. **Soft Studio** hellt Schatten auf. **Stage** setzt farbige Akzente an den Konturen. Unter WebGL 2 ergänzt die Galerie die geworfenen Schatten um Kontaktschatten aus dem sichtbaren Tiefenbild.
+Unter **Look → Umgebung** stehen Galaxy, Dark Studio, White Loft, Neon Club und Golden Hour zur Wahl. In Dark Studio lässt sich die Hintergrundfarbe bei gleichbleibenden Lichtverläufen frei wählen. Golden Hour nutzt für die sichtbare Sonne und das Hauptlicht dieselbe feste Richtung. Beim Drehen der Kamera bleiben Sonne und Schatten ausgerichtet. Die Lichtwahl steuert weiterhin die Intensität und die zusätzlichen Lichtquellen.
 
-Mit der linken Maustaste drehst du die perspektivische Ansicht, mit der rechten verschiebst du sie. Das Mausrad zoomt. Ein Doppelklick setzt die Kamera zurück.
+Der [Neon Club](poses/js/club.js) ist ein achteckiger 3D-Raum mit Sitznischen, Tischen, Bar und Deckenleuchten. Die Bodenfliesen spiegeln das statische Inventar. Die übrigen Umgebungen entstehen als Panoramen im Shader.
+
+Unter **Look → Licht** lässt sich das Licht wechseln. **Sculpt** betont als Standard die Körperformen durch seitliches Licht. **Soft Studio** hellt Schatten auf. **Stage** setzt farbige Akzente an den Konturen. Unter WebGL 2 ergänzt die Galerie die geworfenen Schatten um Kontaktschatten aus dem sichtbaren Tiefenbild.
+
+Mit der linken Maustaste drehst du die perspektivische Ansicht, mit der rechten verschiebst du sie. Das Mausrad zoomt. Ein Doppelklick setzt die Kamera auf den Bildausschnitt der aktuellen Pose zurück.
 
 [Dutt](assets/models/bun.js) und [Pole Heels](assets/models/heels.js) sind abschaltbare, lokal erzeugte Netze. Die Heels passen die Zehengelenke an das Plateau an. Beim Back Hook Spin öffnet sich zusätzlich das freie rechte Knie um 16°, damit sich die Schuhe nicht schneiden. Bei Cupid kippt der linke Fuß mit Plateau um 3,75° nach außen, sodass der seitliche Sohlenrand den Kontakt des Vorfußes übernimmt. Beim Fireman Spin halten die Knöchel beidseitig; für die zusätzlichen Riemen und den Schaft werden die beiden Schienbeine um 0,4° bzw. 0,62° nach außen geführt. Ohne Schuhe gelten die unveränderten Frames aus der Messreferenz. [Studioreflexe](poses/js/finish.js) für Chrom und Lack entstehen aus einer einmal erzeugten Umgebungskarte.
 
@@ -31,7 +35,7 @@ Mit der linken Maustaste drehst du die perspektivische Ansicht, mit der rechten 
 
 | Ordner | Inhalt |
 | --- | --- |
-| [poses/](poses/) | Galerie, Bedienelemente, Beleuchtung und Umgebung |
+| [index.html](index.html) und [poses/](poses/) | Galerie, Bedienelemente, Beleuchtung und Umgebung |
 | [assets/](assets/) | Bühne sowie unter [models/](assets/models/) das Webmodell, die Wiedergabe und der Body |
 | [assets/models/blender/](assets/models/blender/) | Rigify-Vorlage, Python-Skripte und erzeugte Blender-Szene |
 | [data/](data/README.md) | Posen, Beschreibungen, Messwerte, Prüfprogramme und Tests |

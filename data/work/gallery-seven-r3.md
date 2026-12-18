@@ -1,6 +1,6 @@
 # Sechs Posen im Prüfstand R3
 
-Aufruf über `/poses/index.html?review=r3`. Der reguläre Katalog und R2 bleiben unverändert. Modell mit Blender 5.1 aus RigifyBase und build-gallery.py exportiert. Prüfung mit `node --test data/review-r3.test.mjs`.
+Aufruf über `/index.html?review=r3`. Der reguläre Katalog und R2 bleiben unverändert. Modell mit Blender 5.1 aus RigifyBase und build-gallery.py exportiert. Prüfung mit `node --test data/review-r3.test.mjs`.
 
 | Pose | Geometrie im Export |
 | --- | --- |

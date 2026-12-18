@@ -2,7 +2,7 @@
 
 **Historischer Stand:** Die R3-Nutzervorgaben (einschließlich Fußkontaktvarianten, Oberschenkelrichtung, Blick, Schulterrotation und Griffpolung) sind nicht durch diesen Bericht freigegeben.
 
-Die sechs Standbilder sind als Rigify-Frames 22–26 und 28 im gleichen Modell enthalten. Die letzte Galerie `fullPoses` bleibt unverändert. `fullPosesR2` ist über [R2-Prüfstand](http://127.0.0.1:8080/poses/index.html?review=r2&pose=Chair%20Spin) aufrufbar. Die zehn anderen Figuren bleiben unverändert. Kein poseabhängiges Verformen des Körpernetzes; die Winkel werden am Original-Rig eingestellt. Für Fireman und Crucifix wird mit Schuhen eine geringe Spreizung am Knie angewandt, um feste Schuhteile freizuhalten.
+Die sechs Standbilder sind als Rigify-Frames 22–26 und 28 im gleichen Modell enthalten. Die letzte Galerie `fullPoses` bleibt unverändert. `fullPosesR2` ist über [R2-Prüfstand](http://127.0.0.1:8080/index.html?review=r2&pose=Chair%20Spin) aufrufbar. Die zehn anderen Figuren bleiben unverändert. Kein poseabhängiges Verformen des Körpernetzes; die Winkel werden am Original-Rig eingestellt. Für Fireman und Crucifix wird mit Schuhen eine geringe Spreizung am Knie angewandt, um feste Schuhteile freizuhalten.
 
 ## Ergebnisse und offene Punkte
 
