@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "pose": "fireman-spin",
+  "revision": "r2",
+  "descriptionSha256": "9ec57c320da5c03a29c18d2ac89f9c1598bad7a848851b37c4db83fc632e6d80",
+  "state": "draft",
+  "poleFrontAxis": [
+    0,
+    0,
+    1
+  ],
+  "sideMapping": {
+    "innerArm": "L",
+    "innerLeg": "not-applicable",
+    "notes": "Chosen candidate mapping, not preflight-approved.",
+    "roles": {
+      "straightArm": "L",
+      "rearFoot": "L",
+      "frontFoot": "R"
+    }
+  },
+  "sources": [
+    {
+      "id": "user-r2",
+      "kind": "user",
+      "locator": "data/pose-descriptions.md#fireman-spin",
+      "observation": "User corrections; reference links in the same section require variant verification."
+    }
+  ],
+  "checklist": {
+    "variant": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "sides": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "torso": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "head": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftArm": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightArm": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftHand": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightHand": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftLeg": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightLeg": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "feet": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "relations": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "contacts": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "freeSpace": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "equipment": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "reachability": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    }
+  },
+  "requirements": [
+    {
+      "id": "ARM-LANG",
+      "priority": "P1",
+      "description": "Gestreckter Ellenbogen, Handgreifkontakt an der Pole; Position und Zugrichtung im Referenzabgleich festlegen. Diese Armseite mit der hinteren Fußseite koppeln.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "ARM-ANDERS",
+      "priority": "P1",
+      "description": "Der andere Unterarm hat eine längliche, zusammenhängende Kontaktfläche am Pole-Mantel; Handkontakt zusätzlich festlegen und eigenständig prüfen. Unterarmlängsachse, Hautseite, Längsanteil am Kontakt, Kontaktverlauf und Schutz von Ellenbogen/Handgelenk vorab spezifizieren. Ein Griff allein oder ein singulärer Mindestabstand am Unterarm reicht nicht.",
+      "contact": {
+        "extent": "long",
+        "minCount": 1,
+        "side": "any",
+        "region": "forearm"
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "UNTERSCHENKEL-L",
+      "priority": "P1",
+      "description": "Linker Unterschenkel berührt die Pole über einen langen Abschnitt.",
+      "contact": {
+        "extent": "long",
+        "minCount": 1,
+        "side": "L"
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "UNTERSCHENKEL-R",
+      "priority": "P1",
+      "description": "Rechter Unterschenkel berührt die Pole über einen langen Abschnitt.",
+      "contact": {
+        "extent": "long",
+        "minCount": 1,
+        "side": "R"
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "BEINE-KLEMME",
+      "priority": "P1",
+      "description": "Ein Unterschenkel auf der Vorder-, einer auf der Rückseite der vorab festgelegten Stangen-Trennebene. In mehreren Höhenquerschnitten einschließende Klemmung, überlappende Kontaktstrecke, erlaubte Nachgiebigkeit und freie Knie prüfen. Die Pole darf weder durch einen Knochen noch durch ein Bein hindurchlaufen.",
+      "pair": {
+        "minCount": 1,
+        "mode": "overlap",
+        "members": [
+          "UNTERSCHENKEL-L",
+          "UNTERSCHENKEL-R"
+        ]
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "FUSS-PAAR",
+      "priority": "P1",
+      "description": "Ein Fuß vor, ein Fuß hinter der Stange.",
+      "roleRelation": {
+        "kind": "different",
+        "roles": [
+          "frontFoot",
+          "rearFoot"
+        ]
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "ARM-FUSS-KOPPLUNG",
+      "priority": "P1",
+      "description": "Die anatomische Seite des hinteren Fußes ist dieselbe wie die des gestreckten Arms. Diese Zuordnung in beiden Projektionen und numerisch prüfen. Die anderen Seiten sind gekoppelt; bei Spiegelung das gesamte Paar spiegeln.",
+      "roleRelation": {
+        "kind": "same",
+        "roles": [
+          "straightArm",
+          "rearFoot"
+        ]
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "SCHUHE",
+      "priority": "P1",
+      "description": "Mit Heels und Overknees die Oberfläche der tatsächlich sichtbaren Schuhe/Unterschenkel als Kontaktträger prüfen. Beide Schuhmodelle behalten die gleichen Sohlen und Gelenkstellungen soweit möglich. Die langen Kontakte dürfen nicht auf Knöchel- oder Riemenpunkte zusammenschrumpfen. Keine Durchdringung von Absatz, Plateau oder Gegenbein.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "FREI",
+      "priority": "P1",
+      "description": "Kopf frei von den Oberarmen; Körper und Bühne frei von unzulässigen Durchdringungen. Die beiden Beinkontakte und der Unterarmkontakt bleiben gleichzeitig bestehen.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    }
+  ],
+  "contactPlan": [],
+  "pairChecks": [],
+  "conflicts": []
+}

@@ -1,0 +1,722 @@
+{
+  "name": "Crucifix",
+  "pose": {
+    "frame": 25,
+    "heelCalfSpread": [
+      1.8,
+      -2.5
+    ]
+  },
+  "modelSha256": "5c8169aed1d37a0c9389d7c858756a59f373dc3100a3b7ad9c2dcdaee3a5a8de",
+  "status": "blocked",
+  "variants": {
+    "bare": {
+      "regions": {
+        "shinR": -6.0479761280746205,
+        "footR": -4.22615199999481,
+        "toeR": 89.08042326380722,
+        "spine006": 162.02294214316237,
+        "spine005": 191.95563233548037,
+        "spine004": 212.88026100453328,
+        "shoulderR": 134.71714436194523,
+        "spine003": 268.1078959982775,
+        "upper_armR001": 352.65859824061135,
+        "forearmR": 454.184303037773,
+        "thighR": -6.810568104591375,
+        "digitsR": 667.4384599569202,
+        "handR": 679.3495813005476,
+        "shinL": -6.707873915530079,
+        "footL": -2.1294268568284105,
+        "toeL": 20.968964297811183,
+        "shoulderL": 132.62488537847568,
+        "upper_armL001": 348.31683150906196,
+        "forearmL": 447.9751327797108,
+        "thighL": -6.153235342919335,
+        "digitsL": 666.7150220750833,
+        "handL": 660.3196846397461,
+        "spine002": 39.298260820739735,
+        "spine001": 11.513742547643862,
+        "spine": 107.56344052163391,
+        "breastR": 69.22208882269781,
+        "upper_armR": 243.32487316138798,
+        "pelvisR": 13.830295083782168,
+        "breastL": 65.54908849417845,
+        "upper_armL": 234.34207421652218,
+        "pelvisL": 10.208098493333589
+      },
+      "contact": {
+        "shinR": {
+          "minGapMm": -6.0479761280746205,
+          "segmentIntervalMm": [
+            71.1471752419133,
+            410.37141972653086
+          ],
+          "heightIntervalMm": [
+            486.53069390627263,
+            825.6497712066575
+          ],
+          "spanMm": 339.22424448461754,
+          "trianglesWithin2mm": 57
+        },
+        "thighR": {
+          "minGapMm": -6.810568104591375,
+          "segmentIntervalMm": [
+            209.48885717831473,
+            418.46779915636137
+          ],
+          "heightIntervalMm": [
+            872.7466102129059,
+            1092.5877227515425
+          ],
+          "spanMm": 208.97894197804663,
+          "trianglesWithin2mm": 33
+        },
+        "shinL": {
+          "minGapMm": -6.707873915530079,
+          "segmentIntervalMm": [
+            -3.1017677959547085,
+            391.806694238761
+          ],
+          "heightIntervalMm": [
+            483.5467528875042,
+            877.6455697548575
+          ],
+          "spanMm": 394.9084620347157,
+          "trianglesWithin2mm": 79
+        },
+        "thighL": {
+          "minGapMm": -6.153235342919335,
+          "segmentIntervalMm": [
+            242.90087915255398,
+            399.7182386184013
+          ],
+          "heightIntervalMm": [
+            872.0106799511749,
+            1038.3833573869183
+          ],
+          "spanMm": 156.81735946584732,
+          "trianglesWithin2mm": 23
+        }
+      },
+      "footGapMm": 37.41113700597453,
+      "metrics": [
+        {
+          "id": "GESICHT",
+          "actual": 19.356329946885168,
+          "interval": [
+            0,
+            60
+          ],
+          "unit": "deg",
+          "method": "head local front vs pole direction",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-HINTEN-L",
+          "actual": -25.078188783802005,
+          "interval": [
+            -200,
+            -10
+          ],
+          "unit": "mm",
+          "method": "front axis follows chosen facing",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-VORN-R",
+          "actual": 48.658599434808615,
+          "interval": [
+            10,
+            200
+          ],
+          "unit": "mm",
+          "method": "front axis follows chosen facing",
+          "status": "pass"
+        },
+        {
+          "id": "OBERSCHENKEL-L",
+          "actual": 156.81735946584732,
+          "interval": [
+            90,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "UNTERSCHENKEL-L",
+          "actual": 394.9084620347157,
+          "interval": [
+            120,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "KNIE-L",
+          "actual": 25.280953074747497,
+          "interval": [
+            5,
+            30
+          ],
+          "unit": "deg",
+          "method": "slightly bent; 5–25° initial estimate, 30° review tolerance",
+          "status": "pass"
+        },
+        {
+          "id": "ARM-L",
+          "actual": 1.9536711707327725,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "elbow bend from straight",
+          "status": "pass"
+        },
+        {
+          "id": "OBERSCHENKEL-R",
+          "actual": 208.97894197804663,
+          "interval": [
+            90,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "UNTERSCHENKEL-R",
+          "actual": 339.22424448461754,
+          "interval": [
+            120,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "KNIE-R",
+          "actual": 28.024115263469863,
+          "interval": [
+            5,
+            30
+          ],
+          "unit": "deg",
+          "method": "slightly bent; 5–25° initial estimate, 30° review tolerance",
+          "status": "pass"
+        },
+        {
+          "id": "ARM-R",
+          "actual": 1.953676446110355,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "elbow bend from straight",
+          "status": "pass"
+        }
+      ],
+      "lengthErrorMm": 0.00019880563700835907,
+      "floorMm": 188.2366085858038,
+      "clothGapMm": 4.433326862800318,
+      "accessories": [],
+      "shoeVertexGapMm": null
+    },
+    "classic": {
+      "regions": {
+        "shinR": -0.05024901994412495,
+        "footR": 13.324857500031547,
+        "toeR": 103.963340991276,
+        "spine006": 162.02294214316237,
+        "spine005": 191.95563233548037,
+        "spine004": 212.88026100453328,
+        "shoulderR": 134.71714436194523,
+        "spine003": 268.1078959982775,
+        "upper_armR001": 352.65859824061135,
+        "forearmR": 454.184303037773,
+        "thighR": -6.921933962418122,
+        "digitsR": 667.4384599569202,
+        "handR": 679.3495813005476,
+        "shinL": -4.516166729418032,
+        "footL": 8.122621763163384,
+        "toeL": 37.48752379862667,
+        "shoulderL": 132.62488537847568,
+        "upper_armL001": 348.31683150906196,
+        "forearmL": 447.9751327797108,
+        "thighL": -6.257444791035495,
+        "digitsL": 666.7150220750833,
+        "handL": 660.3196846397461,
+        "spine002": 39.298260820739735,
+        "spine001": 11.513742547643862,
+        "spine": 107.56344052163391,
+        "breastR": 69.22208882269781,
+        "upper_armR": 243.32487316138798,
+        "pelvisR": 13.830295083782168,
+        "breastL": 65.54908849417845,
+        "upper_armL": 234.34207421652218,
+        "pelvisL": 10.208098493333589
+      },
+      "contact": {
+        "shinR": {
+          "minGapMm": -0.05024901994412495,
+          "segmentIntervalMm": [
+            96.00813256097236,
+            176.76191120304497
+          ],
+          "heightIntervalMm": [
+            718.4135449144846,
+            799.1638918601329
+          ],
+          "spanMm": 80.75377864207262,
+          "trianglesWithin2mm": 12
+        },
+        "thighR": {
+          "minGapMm": -6.921933962418122,
+          "segmentIntervalMm": [
+            209.48885717831473,
+            419.73412895113023
+          ],
+          "heightIntervalMm": [
+            871.3622675732146,
+            1092.5877227515425
+          ],
+          "spanMm": 210.2452717728155,
+          "trianglesWithin2mm": 33
+        },
+        "shinL": {
+          "minGapMm": -4.516166729418032,
+          "segmentIntervalMm": [
+            -4.148713868113561,
+            200.94259275730712
+          ],
+          "heightIntervalMm": [
+            675.5239890666753,
+            877.2619448386266
+          ],
+          "spanMm": 205.09130662542069,
+          "trianglesWithin2mm": 32
+        },
+        "thighL": {
+          "minGapMm": -6.257444791035495,
+          "segmentIntervalMm": [
+            242.90087915255398,
+            400.08077317053437
+          ],
+          "heightIntervalMm": [
+            871.5134416375561,
+            1038.3833573869183
+          ],
+          "spanMm": 157.1798940179804,
+          "trianglesWithin2mm": 23
+        }
+      },
+      "footGapMm": 65.5712330386027,
+      "metrics": [
+        {
+          "id": "GESICHT",
+          "actual": 19.356329946885168,
+          "interval": [
+            0,
+            60
+          ],
+          "unit": "deg",
+          "method": "head local front vs pole direction",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-HINTEN-L",
+          "actual": -25.078189267312155,
+          "interval": [
+            -200,
+            -10
+          ],
+          "unit": "mm",
+          "method": "front axis follows chosen facing",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-VORN-R",
+          "actual": 48.658598608960546,
+          "interval": [
+            10,
+            200
+          ],
+          "unit": "mm",
+          "method": "front axis follows chosen facing",
+          "status": "pass"
+        },
+        {
+          "id": "OBERSCHENKEL-L",
+          "actual": 157.1798940179804,
+          "interval": [
+            90,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "UNTERSCHENKEL-L",
+          "actual": 205.09130662542069,
+          "interval": [
+            120,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "KNIE-L",
+          "actual": 25.17302384504968,
+          "interval": [
+            5,
+            30
+          ],
+          "unit": "deg",
+          "method": "slightly bent; 5–25° initial estimate, 30° review tolerance",
+          "status": "pass"
+        },
+        {
+          "id": "ARM-L",
+          "actual": 1.9536711707327725,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "elbow bend from straight",
+          "status": "pass"
+        },
+        {
+          "id": "OBERSCHENKEL-R",
+          "actual": 210.2452717728155,
+          "interval": [
+            90,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "UNTERSCHENKEL-R",
+          "actual": 80.75377864207262,
+          "interval": [
+            120,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "fail"
+        },
+        {
+          "id": "KNIE-R",
+          "actual": 28.426316121762973,
+          "interval": [
+            5,
+            30
+          ],
+          "unit": "deg",
+          "method": "slightly bent; 5–25° initial estimate, 30° review tolerance",
+          "status": "pass"
+        },
+        {
+          "id": "ARM-R",
+          "actual": 1.953676446110355,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "elbow bend from straight",
+          "status": "pass"
+        }
+      ],
+      "lengthErrorMm": 0.00019730977890430879,
+      "floorMm": 137.01035434963018,
+      "clothGapMm": 4.433326862800318,
+      "accessories": [
+        {
+          "name": "",
+          "minGapMm": 12.411664675310373
+        },
+        {
+          "name": "",
+          "minGapMm": 4.448816249686894
+        },
+        {
+          "name": "",
+          "minGapMm": 67.18442252363575
+        },
+        {
+          "name": "",
+          "minGapMm": 8.355267553904648
+        },
+        {
+          "name": "",
+          "minGapMm": 20.624018729168004
+        },
+        {
+          "name": "",
+          "minGapMm": 73.08023257961402
+        }
+      ],
+      "shoeVertexGapMm": 54.488871675683335
+    },
+    "overknee": {
+      "regions": {
+        "shinR": -0.05024901994412495,
+        "footR": 13.324857500031547,
+        "toeR": 103.963340991276,
+        "spine006": 162.02294214316237,
+        "spine005": 191.95563233548037,
+        "spine004": 212.88026100453328,
+        "shoulderR": 134.71714436194523,
+        "spine003": 268.1078959982775,
+        "upper_armR001": 352.65859824061135,
+        "forearmR": 454.184303037773,
+        "thighR": -6.921933962418122,
+        "digitsR": 667.4384599569202,
+        "handR": 679.3495813005476,
+        "shinL": -4.516166729418032,
+        "footL": 8.122621763163384,
+        "toeL": 37.48752379862667,
+        "shoulderL": 132.62488537847568,
+        "upper_armL001": 348.31683150906196,
+        "forearmL": 447.9751327797108,
+        "thighL": -6.257444791035495,
+        "digitsL": 666.7150220750833,
+        "handL": 660.3196846397461,
+        "spine002": 39.298260820739735,
+        "spine001": 11.513742547643862,
+        "spine": 107.56344052163391,
+        "breastR": 69.22208882269781,
+        "upper_armR": 243.32487316138798,
+        "pelvisR": 13.830295083782168,
+        "breastL": 65.54908849417845,
+        "upper_armL": 234.34207421652218,
+        "pelvisL": 10.208098493333589
+      },
+      "contact": {
+        "shinR": {
+          "minGapMm": -0.05024901994412495,
+          "segmentIntervalMm": [
+            96.00813256097236,
+            176.76191120304497
+          ],
+          "heightIntervalMm": [
+            718.4135449144846,
+            799.1638918601329
+          ],
+          "spanMm": 80.75377864207262,
+          "trianglesWithin2mm": 12
+        },
+        "thighR": {
+          "minGapMm": -6.921933962418122,
+          "segmentIntervalMm": [
+            209.48885717831473,
+            419.73412895113023
+          ],
+          "heightIntervalMm": [
+            871.3622675732146,
+            1092.5877227515425
+          ],
+          "spanMm": 210.2452717728155,
+          "trianglesWithin2mm": 33
+        },
+        "shinL": {
+          "minGapMm": -4.516166729418032,
+          "segmentIntervalMm": [
+            -4.148713868113561,
+            200.94259275730712
+          ],
+          "heightIntervalMm": [
+            675.5239890666753,
+            877.2619448386266
+          ],
+          "spanMm": 205.09130662542069,
+          "trianglesWithin2mm": 32
+        },
+        "thighL": {
+          "minGapMm": -6.257444791035495,
+          "segmentIntervalMm": [
+            242.90087915255398,
+            400.08077317053437
+          ],
+          "heightIntervalMm": [
+            871.5134416375561,
+            1038.3833573869183
+          ],
+          "spanMm": 157.1798940179804,
+          "trianglesWithin2mm": 23
+        }
+      },
+      "footGapMm": 65.5712330386027,
+      "metrics": [
+        {
+          "id": "GESICHT",
+          "actual": 19.356329946885168,
+          "interval": [
+            0,
+            60
+          ],
+          "unit": "deg",
+          "method": "head local front vs pole direction",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-HINTEN-L",
+          "actual": -25.078189267312155,
+          "interval": [
+            -200,
+            -10
+          ],
+          "unit": "mm",
+          "method": "front axis follows chosen facing",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-VORN-R",
+          "actual": 48.658598608960546,
+          "interval": [
+            10,
+            200
+          ],
+          "unit": "mm",
+          "method": "front axis follows chosen facing",
+          "status": "pass"
+        },
+        {
+          "id": "OBERSCHENKEL-L",
+          "actual": 157.1798940179804,
+          "interval": [
+            90,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "UNTERSCHENKEL-L",
+          "actual": 205.09130662542069,
+          "interval": [
+            120,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "KNIE-L",
+          "actual": 25.17302384504968,
+          "interval": [
+            5,
+            30
+          ],
+          "unit": "deg",
+          "method": "slightly bent; 5–25° initial estimate, 30° review tolerance",
+          "status": "pass"
+        },
+        {
+          "id": "ARM-L",
+          "actual": 1.9536711707327725,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "elbow bend from straight",
+          "status": "pass"
+        },
+        {
+          "id": "OBERSCHENKEL-R",
+          "actual": 210.2452717728155,
+          "interval": [
+            90,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "pass"
+        },
+        {
+          "id": "UNTERSCHENKEL-R",
+          "actual": 80.75377864207262,
+          "interval": [
+            120,
+            450
+          ],
+          "unit": "mm",
+          "method": "extent of near-contact triangles, not continuity proof",
+          "status": "fail"
+        },
+        {
+          "id": "KNIE-R",
+          "actual": 28.426316121762973,
+          "interval": [
+            5,
+            30
+          ],
+          "unit": "deg",
+          "method": "slightly bent; 5–25° initial estimate, 30° review tolerance",
+          "status": "pass"
+        },
+        {
+          "id": "ARM-R",
+          "actual": 1.953676446110355,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "elbow bend from straight",
+          "status": "pass"
+        }
+      ],
+      "lengthErrorMm": 0.00019730977890430879,
+      "floorMm": 137.01035434963018,
+      "clothGapMm": 4.433326862800318,
+      "accessories": [
+        {
+          "name": "",
+          "minGapMm": 12.411664675310373
+        },
+        {
+          "name": "",
+          "minGapMm": 8.355267553904648
+        },
+        {
+          "name": "Sticky Overknees",
+          "minGapMm": -7.70600125988815
+        },
+        {
+          "name": "",
+          "minGapMm": 18.89175347560036
+        },
+        {
+          "name": "",
+          "minGapMm": 78.40469089026494
+        }
+      ],
+      "shoeVertexGapMm": 65.00577396839947
+    }
+  },
+  "selfIntersections": {
+    "count": 0,
+    "byDominantBonePair": {},
+    "triangles": [],
+    "method": "triangle crossings; adjacent welded vertices and neutral baseline excluded"
+  },
+  "visual": "Early R2 candidates viewed from front, right profile and back in the local preview. Arm and leg collision corrections followed. Final all-view approval not completed.",
+  "limitations": "No continuous contact-area, opposing-sector, anatomical twist, garment, shoe-pair triangle or full-reference validation. Preflight draft remains open. Do not equate these measurements with approval."
+}

@@ -1,0 +1,106 @@
+{
+  "status": "retrospective-review-only",
+  "note": "Intervals from the user description and initial tolerances; not a completed prior gate.",
+  "targets": [
+    {
+      "id": "grip-L",
+      "interval": [
+        -5,
+        2
+      ],
+      "unit": "mm",
+      "method": "dominant digit triangles, minimum gap only",
+      "priority": "P1"
+    },
+    {
+      "id": "grip-R",
+      "interval": [
+        -5,
+        2
+      ],
+      "unit": "mm",
+      "method": "dominant digit triangles, minimum gap only",
+      "priority": "P1"
+    },
+    {
+      "id": "ARM-INNEN-STRECKUNG",
+      "interval": [
+        0,
+        3
+      ],
+      "unit": "deg",
+      "method": "elbow bend from straight",
+      "priority": "P1"
+    },
+    {
+      "id": "ARM-INNEN-RICHTUNG",
+      "interval": [
+        0,
+        5
+      ],
+      "unit": "deg",
+      "method": "upper grip vs world up",
+      "priority": "P1"
+    },
+    {
+      "id": "KNIE-HOEHE",
+      "interval": [
+        0,
+        15
+      ],
+      "unit": "mm",
+      "method": "joint centres",
+      "priority": "P1"
+    },
+    {
+      "id": "UNTERSCHENKEL-L",
+      "interval": [
+        0,
+        5
+      ],
+      "unit": "deg",
+      "method": "shin vs horizontal",
+      "priority": "P1"
+    },
+    {
+      "id": "UNTERSCHENKEL-R",
+      "interval": [
+        0,
+        5
+      ],
+      "unit": "deg",
+      "method": "shin vs horizontal",
+      "priority": "P1"
+    },
+    {
+      "id": "HAKEN-THIGH",
+      "interval": [
+        -6,
+        2
+      ],
+      "unit": "mm",
+      "method": "triangle gap",
+      "priority": "P1"
+    },
+    {
+      "id": "HAKEN-CALF",
+      "interval": [
+        -5,
+        2
+      ],
+      "unit": "mm",
+      "method": "triangle gap",
+      "priority": "P1"
+    },
+    {
+      "id": "FUESSE",
+      "interval": [
+        0,
+        20
+      ],
+      "unit": "mm",
+      "method": "nearest surface vertex pair, not intersection proof",
+      "priority": "P1"
+    }
+  ]
+}

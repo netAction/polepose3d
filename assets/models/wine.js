@@ -1,7 +1,6 @@
 import * as THREE from '../../vendor/three/three.module.js';
 
-// Pattern making uses millimetres, Y up, Z forward. The same fitter runs
-// in the viewer and in the Blender build via wine-export.mjs.
+// Pattern coordinates in millimetres. Y up, Z forward.
 const V = THREE.Vector3;
 const rad = Math.PI / 180;
 const smooth = (a,b,t) => THREE.MathUtils.smoothstep(t,a,b);
@@ -64,17 +63,7 @@ function surface(vertices, faces) {
         if (temp.dot(face.normal) < 0 || best < 1e-10) p.copy(nearest).addScaledVector(face.normal,margin);
         else if (best < margin*margin) p.copy(nearest).addScaledVector(temp,margin/Math.sqrt(best));
     }
-    function cuts(a,b) {
-        const d=temp.subVectors(b,a).length();
-        const ray=new THREE.Ray(a,temp.clone().normalize());
-        function check(node) {
-            if(!ray.intersectsBox(node.box)) return false;
-            if(!node.items)return check(node.left)||check(node.right);
-            return node.items.some(t=>ray.intersectTriangle(t.a,t.b,t.c,false,temp)&&temp.distanceTo(a)<d);
-        }
-        return check(root);
-    }
-    return { hit, separate, cuts };
+    return {hit,separate};
 }
 
 export function winePattern(rest, triangles) {
@@ -84,8 +73,6 @@ export function winePattern(rest, triangles) {
     }));
     const {hit} = surface(rest,faces);
     const around = (angle,y) => hit(new V(0,y,18),new V(Math.sin(angle*rad),0,Math.cos(angle*rad)));
-    const waist = a => mix(mix(852,887,smooth(60,125,Math.abs(a))),961,
-        1-Math.pow(1-Math.abs(Math.sin(a*rad)),1.6));
     const pieces = [];
     function panel(name, cols, rows, point, lift=3.9, loop=false) {
         const grid = [];
@@ -96,44 +83,50 @@ export function winePattern(rest, triangles) {
         }
         pieces.push({name,grid,lift,loop});
     }
-    // Single wraparound upper panel. Lower edge curves upwards under
-    // each cup. The back is a narrow band below the crossed straps.
-    panel('Bust',192,20,(u,v)=>{
-        const a = Math.abs(u)*180;
-        const side = smooth(43,83,a);
-        const hem = mix(1158+15*Math.sin(Math.min(1,a/78)*Math.PI),1132,side);
-        const neckline = mix(1228+39*Math.sin(Math.min(1,a/79)*Math.PI),1162,side);
-        return around(u*180,mix(hem,neckline,v));
-    },4.85,true);
-    for (const sign of [-1,1]) {
-        panel('Shoulder'+sign,6,92,(u,t)=>{
-            const step = t*92;
-            const y = step < 13 ? mix(1240,1310,step/13) : mix(1310,1146,(step-54)/38);
-            const x = sign*(step < 54 ? 96 : mix(96,-91,(step-54)/38)) + 11*u;
-            if (step < 13 || step > 54) return hit(new V(x,y,0),new V(0,0,step<13?1:-1));
-            const a = Math.PI*(step-13)/41;
-            return hit(new V(x,1310,0),new V(0,Math.sin(a),Math.cos(a)));
-        },sign===1?4.7:4);
-        panel('Cross'+sign,8,66,(u,v)=>{
-            const t = 2*v-1, a = sign*t*(t<0?37:56) + u*6.4;
-            const start = waist(a)-3;
-            const y = t<0 ? mix(1022,start,-t) : mix(1022,1175,t);
-            return around(a,y);
-        },sign===1?5.5:4);
+    // Heartbreak: each cup tapers to its own outer wing. The centre is
+    // open except for two narrow laces running to the opposite neckline.
+    const front=(x,y)=>hit(new V(x,y,18),new V(0,0,1));
+    function ribbon(name,steps,width,path,lift) {
+        panel(name,4,steps,(_,t)=>path(t),lift);
+        pieces.at(-1).width=width;
     }
-    panel('Hip band',180,4,(u,v)=>{
-        const a = u*180;
-        const height = waist(a)+16*(v-.5);
-        // Allow the sides to slide up towards the waist if a flexed
-        // thigh closes the space between the leg and the torso.
-        const side = Math.min(Math.abs(a),180-Math.abs(a));
-        const rise = 94*smooth(43,75,side);
-        return {...around(a,height), high:around(a,height+rise)};
-    },6.1,true);
+    ribbon('Back',68,9,t=>around(95+170*t,1147),3.7);
+    for(const s of [-1,1]) {
+        const inner=v=>11+32*v**2.15+8*smooth(.25,.55,v)*(1-smooth(.6,1,v));
+        panel('Cup'+s,40,26,(u,v)=>{
+            const a=mix(inner(v),97,(u+1)/2);
+            const side=smooth(47,97,a);
+            const hem=mix(1151+14*smooth(10,36,a),1143,side);
+            return around(s*a,mix(hem,mix(1263,1151,side),v));
+        },4.1);
+        // Straps continue over the shoulder and cross down to the opposite hip.
+        ribbon('Shoulder'+s,112,8.5,t=>{
+            const j=t*112;
+            if(j<12) return front(s*88,mix(1253,1308,j/12));
+            if(j<=46) {
+                const a=(j-12)*Math.PI/34;
+                return hit(new V(s*88,1308,0),new V(0,Math.sin(a),Math.cos(a)));
+            }
+            if(j<=82) return hit(new V(s*mix(88,-47,(j-46)/36),mix(1308,1118,(j-46)/36),0),new V(0,0,-1));
+            return around(-s*mix(144,94,(j-82)/30),mix(1118,958,(j-82)/30));
+        },s===1?5.7:3.7);
+        ribbon('Neckline'+s,28,7,t=>front(s*mix(-31,88,t),mix(1181,1257,t)),s===1?6.3:4.3);
+        ribbon('Cross'+s,46,7.5,t=>front(s*mix(-30,27,t),mix(933,1159,t)),s===1?5.8:3.8);
+        for(const upper of [false,true]) {
+            ribbon((upper?'High hip':'Low hip')+s,58,upper?10:8,t=>{
+                const angle=mix(upper?41:22,upper?157:158,t);
+                const rise=Math.sin(t*Math.PI);
+                const y=upper?mix(940,939,t)+48*rise:mix(858,923,t)+45*rise;
+                const anchor=around(s*angle,y);
+                anchor.raised=around(s*angle,y+(upper?28:55)*rise);
+                return anchor;
+            },4.4);
+        }
+    }
     // Continuous front, gusset and rear. Construct rows from a centre
     // line, without borrowing moving thigh vertices as width anchors.
     const strip = [];
-    for (let j=0; j<=80; j++) {
+    for (let j=10; j<=80; j++) {
         const a = (j/80-.5)*Math.PI;
         const mid = hit(new V(0,852,0),new V(0,-Math.cos(a),Math.sin(a)));
         const y = mid.rest.y;
@@ -142,30 +135,42 @@ export function winePattern(rest, triangles) {
         const half = mix(gusset+.0048*tail*tail,19+.086*h+.00132*h*h,smooth(15,55,mid.rest.z));
         strip.push({mid,half});
     }
-    // Extend into the rising waistband at both ends.
-    for (let j=1; j<=8; j++) {
-        const t = j/8;
-        strip.unshift({mid:around(180,852+35*t),half:mix(10.3,20,t)});
+    // The lower arc and the upper scoop share the last three rows.
+    // Leave the front panel and the narrow part of the string unchanged.
+    const rearRows=22;
+    for(let j=1;j<=rearRows;j++) {
+        const theta=Math.min(j/(rearRows-3),1)*Math.PI/2;
+        const height=815+87*(1-(1-Math.sin(theta))**1.25)+5*Math.max(0,j-rearRows+3);
+        const half=3.8+52*(1-Math.cos(theta))**.87;
+        strip.unshift({mid:around(180,height),half});
     }
-    panel('Gusset',12,strip.length-1,(u,t)=>{
-        const j = Math.round(t*(strip.length-1)), {mid}=strip[j];
-        // Ease the back into the existing crease. Use rest coordinates so
-        // the taper stays on the same fabric even in an inverted split.
-        const tuck = (1-smooth(840,884,mid.rest.y))*(1-smooth(-55,-18,mid.rest.z));
-        const half = mix(strip[j].half,3.8,tuck);
-        const end = smooth(0,1,Math.max(1-j/12,1-(strip.length-1-j)/12));
-        const angle = Math.atan2(half*u,Math.abs(mid.rest.z-18))/rad;
-        const a = j<12 ? 180-angle : angle;
-        const y = mid.rest.y + end*(waist(a)-(j<12?887:852));
-        const anchor = end ? around(a,y) : mid;
+    for(let j=1;j<=12;j++) {
+        const t=j/12;
+        strip.push({mid:around(0,852+87*t),half:mix(36,101,t)});
+    }
+    panel('Gusset',24,strip.length-1,(u,t)=>{
+        const j=Math.round(t*(strip.length-1)), {mid}=strip[j];
+        const tuck=(1-smooth(815,847,mid.rest.y))*(1-smooth(-55,-18,mid.rest.z));
+        const half=j<rearRows?strip[j].half:mix(strip[j].half,3.8,tuck);
+        const end=smooth(0,1,Math.max(1-j/rearRows,1-(strip.length-1-j)/12));
+        const rear=j<rearRows;
+        const a=rear?180-28*u:48*u;
+        const y=mid.rest.y+Math.pow(end,.65)*(rear?(13+17*smooth(0,3,3-j))*u*u:9*u*u-32*(1-smooth(.06,.3,Math.abs(u))));
+        const anchor=end?around(a,y):mid;
         return {...anchor,offset:(1-end)*half*u, half, tuck};
     },4.9);
-    return {pieces,faces};
+    // Sew ribbons to the already fitted panels, including in deep folds.
+    const order=p=>!p.width?0:p.name.startsWith('Shoulder')?2:1;
+    pieces.sort((a,b)=>order(a)-order(b));
+    // Each side can slide up independently when the thigh approaches the waist.
+    const probes=[-1,1].map(s=>[around(s*90,980),around(s*90,850),
+        hit(new V(s*98,690,0),new V(s,0,0))]);
+    return {pieces,faces,probes};
 }
 
 export function fitWine(pattern,vertices) {
     const {faces,pieces} = pattern;
-    const {separate,cuts} = surface(vertices,faces);
+    const {separate} = surface(vertices,faces);
     const normals = vertices.map(()=>new V());
     const tmp = new V();
     for (const [a,b,c] of faces) {
@@ -180,50 +185,93 @@ export function fitWine(pattern,vertices) {
         });
         return p.addScaledVector(n.normalize(),lift);
     }
-    const hip = pieces.find(p=>p.name==='Hip band').grid[2];
-    const across = sample(hip[135],0).sub(sample(hip[45],0)).normalize();
+    const hip=pieces.filter(p=>p.name.startsWith('High hip'));
+    const across=sample(hip[1].grid[23][2],0).sub(sample(hip[0].grid[23][2],0)).normalize();
+    const flex=pattern.probes.map(probe=>{
+        const [waist,hip,leg]=probe.map(anchor=>sample(anchor,0));
+        return smooth(.25,1.35,leg.sub(hip).angleTo(hip.sub(waist)));
+    });
     const positions = [], indices = [[],[],[]], ranges = [];
-    for (const {name,grid,lift,loop} of pieces) {
+    for (const {name,grid,lift,loop,width} of pieces) {
         const rows=grid.length, cols=grid[0].length, start=positions.length;
         const gusset = name==='Gusset';
         // Keep clearance for the inner shell when it rounds the pelvis.
         const lifts = grid.map(row => gusset ? mix(lift,thickness+1.65,row[0].tuck) : lift);
         let cloth = grid.map((row,j)=>row.map(anchor=>{
             const p = sample(anchor,lifts[j]);
+            if (anchor.raised) p.lerp(sample(anchor.raised,lifts[j]),flex[name.endsWith('-1')?0:1]);
             if (anchor.offset) p.addScaledVector(across,anchor.offset);
             return p;
         }));
-        if (name==='Hip band') {
-            for (const start of [0,cols/2]) {
-                const end = start+cols/2;
-                const blocked = cloth.some(row=>{
-                    const hits = [];
-                    for(let i=start+1;i<end;i++) if(cuts(row[i-1],row[i])) hits.push(i);
-                    return hits.length>1 && hits.at(-1)-hits[0]>8;
-                });
-                if (blocked) {
-                    cloth.forEach((row,j)=>{
-                        for(let i=start;i<end;i++) row[i]=sample(grid[j][i].high,lift);
-                    });
-                }
+        // Parallel edges follow the centreline. A lifted shoulder can
+        // change its length but cannot pull the strap sideways.
+        const midCol=(cols-1)/2;
+        const centres=cloth.map(row=>row[midCol]);
+        if(width) {
+            function sew(end,panel,row,col) {
+                const r=ranges.find(r=>r.name===panel);
+                const target=positions[r.start+row*r.cols+col];
+                const delta=target.clone().sub(centres[end]);
+                for(let i=0;i<rows;i++) centres[i].addScaledVector(delta,1-smooth(0,10,Math.abs(i-end)));
+            }
+            const s=name.endsWith('-1')?-1:1;
+            const cup='Cup'+s;
+            const last=pieces.find(p=>p.name==='Gusset').grid.length-1;
+            if(name==='Back') {
+                sew(0,'Cup1',13,39);
+                sew(rows-1,'Cup-1',13,39);
+            } else if(name.startsWith('Neckline')) {
+                sew(0,'Cup'+(-s),7,1);
+                sew(rows-1,cup,25,1);
+            } else if(name.startsWith('Cross')) {
+                sew(0,'Gusset',last-1,12-s*4);
+                sew(rows-1,cup,2,1);
+            } else if(name.startsWith('Shoulder')) {
+                sew(0,cup,25,1);
+                sew(rows-1,'High hip'+(-s),23,2);
+            } else {
+                const upper=name.startsWith('High');
+                sew(0,'Gusset',last-(upper?1:10),12+s*10);
+                // Continue the upper rim and lower arc in their fitted directions.
+                const rear=ranges.find(r=>r.name==='Gusset');
+                const edge=(row,col)=>positions[rear.start+row*rear.cols+12+s*col];
+                const tangent=upper?edge(0,12).clone().sub(edge(0,9)):edge(3,12).clone().sub(edge(5,12));
+                const tip=edge(upper?0:3,12);
+                const up=edge(0,12).clone().sub(edge(3,12)).normalize();
+                const join=tip.clone().addScaledVector(up,(upper?-1:1)*width*.5);
+                // Blend into the existing hip path with matching tangents at
+                // both ends. Overlap the seam slightly to hide the lining.
+                tangent.normalize();
+                join.addScaledVector(tangent,-4);
+                const end=rows-1, span=13, far=centres[end-span];
+                const reach=join.distanceTo(far)/3;
+                const d=centres[end-span-1].clone().sub(far).normalize();
+                const curve=new THREE.CubicBezierCurve3(join,join.clone().addScaledVector(tangent,reach),
+                    far.clone().addScaledVector(d,-reach),far);
+                for(let k=0;k<span;k++) curve.getPoint(k/span,centres[end-k]);
             }
         }
-        // A tensioned chord between the supported left and right sides.
-        // Leave the central fabric free of all sternum skin weights.
-        const span = (cols/2)-20;
-        const up = name!=='Bust' ? null : cloth.at(-1)[span].clone().sub(cloth[0][span])
-            .add(cloth.at(-1)[cols-span]).sub(cloth[0][cols-span]).normalize();
+        if(width) {
+            // Relax only along the strap. Keep both seam points pinned.
+            for(let pass=0;pass<8;pass++) {
+                const prev=centres.map(v=>v.clone());
+                for(let j=1;j<rows-1;j++)
+                    centres[j].lerp(tmp.addVectors(prev[j-1],prev[j+1]).multiplyScalar(.5),.55);
+            }
+        }
+        const out=width?grid.map(row=>sample(row[midCol],1).sub(sample(row[midCol],0))):null;
+        // Use the fitted centre seam as the longitudinal axis. Skinning can
+        // otherwise flatten one half of the scoop during an inverted split.
+        const up=gusset?centres[0].clone().sub(centres[14]).normalize():null;
         function tension() {
-            for (let j=0;j<rows;j++) {
-                const row = cloth[j];
-                if (name==='Bust') {
-                    const ends = [row[span],row[cols-span]];
-                    for (let i=span+1;i<cols-span;i++) {
-                        const t = (i-span)/(cols-2*span);
-                        const dip=(8+17*j/(rows-1))*(1-smooth(0,.5,Math.abs(t-.5)));
-                        const chord=at(ends,t).addScaledVector(up,-dip);
-                        row[i].lerp(chord,smooth(0,.15,Math.min(t,1-t)));
-                    }
+            for(let j=0;j<rows;j++) {
+                const row=cloth[j];
+                if(width) {
+                    const tangent=centres[Math.min(rows-1,j+2)].clone().sub(centres[Math.max(0,j-2)]);
+                    const axis=tangent.cross(out[j]).normalize();
+                    row[midCol].lerp(centres[j],1-smooth(0,5,Math.min(j,rows-1-j)));
+                    for(let i=0;i<cols;i++) if(i!==midCol)
+                        row[i].copy(row[midCol]).addScaledVector(axis,width*(i/(cols-1)-.5));
                 }
                 if (gusset) {
                     const mid = (cols-1)/2;
@@ -235,6 +283,16 @@ export function fitWine(pattern,vertices) {
                         const bridge=.6*(1-grid[j][mid].tuck);
                         for (let i=1;i<cols-1;i++) row[i].lerp(at(ends,i/(cols-1)),bridge);
                     }
+                    if(j<18) {
+                        const blend=1-smooth(5,18,j);
+                        const depth=(13+17*(1-smooth(0,3,j)))*smooth(0,53,width);
+                        for(let i=0;i<cols;i++) {
+                            const u=Math.abs(i-mid)/mid;
+                            const rise=depth*u*u*(1.7-.7*u);
+                            const actual=tmp.subVectors(row[i],row[mid]).dot(up);
+                            row[i].addScaledVector(up,(rise-actual)*blend);
+                        }
+                    }
                     // Constrain the transverse arc length on both halves.
                     // The sloped ends flare out into the waistband.
                     const extra = Math.max(0,1-j/12,1-(rows-1-j)/12);
@@ -245,7 +303,7 @@ export function fitWine(pattern,vertices) {
                             dist += p.distanceTo(prev);
                             prev=p;
                         }
-                        const f = width*(1+extra*extra*.78)/dist;
+                        const f = width*(1+extra*extra*.12)/dist;
                         for (let k=1;k<=mid;k++) {
                             const p=row[mid+dir*k];
                             p.sub(row[mid]).multiplyScalar(f).add(row[mid]);
@@ -260,14 +318,14 @@ export function fitWine(pattern,vertices) {
                 const q = p.clone();
                 if (j>0 && j<rows-1)
                     q.lerp(tmp.addVectors(cloth[j-1][i],cloth[j+1][i]).multiplyScalar(.5),.34);
-                if (loop || i>0 && i<cols-1)
+                if (!width && (loop || i>0 && i<cols-1))
                     q.addScaledVector(tmp.addVectors(row[(i+1)%cols],row[(i-1+cols)%cols]).multiplyScalar(.5).sub(p),.32);
                 return q;
             }));
             tension();
             for (let j=0;j<rows;j++) for (const p of cloth[j]) separate(p,lifts[j]-.4);
         }
-        if (gusset) tension();
+        if (gusset || width) tension();
         const outer = cloth.flat();
         positions.push(...outer);
         const inside=start+outer.length;
@@ -283,7 +341,8 @@ export function fitWine(pattern,vertices) {
         for (let j=0;j<rows-1;j++) for (let i=0;i<cols-(loop?0:1);i++) {
             const a = i+j*cols, b = (i+1)%cols+j*cols, c=b+cols, d=a+cols;
             const border = loop ? (j===0||j===rows-2) : (i===0||i===cols-2);
-            const buckle = name.startsWith('Shoulder') && (j===9||j===11);
+            const buckle = (name.startsWith('Shoulder') && [2,4,80,82].includes(j)) ||
+                (name.startsWith('High hip') && [31,33].includes(j));
             const mat = buckle?2:border?1:0;
             const ring = flip ? [a,d,c,b] : [a,b,c,d];
             quad(mat,...ring.map(v=>v+start));
@@ -304,22 +363,6 @@ export function fitWine(pattern,vertices) {
         }
         ranges.push({name,start,rows,cols});
     }
-    // Brass eyelet resting on the crossover, oriented in the fabric plane.
-    const cross = ranges.find(r=>r.name==='Cross1');
-    const k = cross.start + (cross.rows*cross.cols-1)/2;
-    const axis = positions[k+1].clone().sub(positions[k-1]).normalize();
-    const normal = axis.clone().cross(positions[k+cross.cols].clone().sub(positions[k-cross.cols])).normalize();
-    const centre = positions[k].clone().addScaledVector(normal,1.3);
-    const ring = new THREE.TorusGeometry(10.5,1.9,8,36);
-    const rotation = new THREE.Quaternion().setFromUnitVectors(new V(0,0,1),normal);
-    const start = positions.length;
-    for (let i=0;i<36;i++) for (let j=0;j<8;j++) {
-        positions.push(new V().fromBufferAttribute(ring.attributes.position,j*37+i).applyQuaternion(rotation).add(centre));
-        const a=start+i*8, b=start+(i+1)%36*8, t=(j+1)%8;
-        indices[2].push(a+j,b+j,b+t, a+j,b+t,a+t);
-    }
-    ring.dispose();
-    ranges.push({name:'Eyelet',start,rows:36,cols:8,solid:true});
     return {positions,indices,ranges};
 }
 
@@ -360,6 +403,15 @@ export function wineSuit(meshes) {
     function update(frame) {
         if (!cache.has(frame)) {
             const {positions,indices} = fitMeshes(pattern,meshes);
+            // In Peter Pan and Bird of Paradise the back/torso presses on
+            // the pole. Radial projection there would bury the straps in skin.
+            if (frame!==5 && frame!==7) for (const p of positions) {
+                const radius=Math.hypot(p.x,p.z);
+                if (radius>0 && radius<22.5) {
+                    p.x*=22.5/radius;
+                    p.z*=22.5/radius;
+                }
+            }
             const g=new THREE.BufferGeometry();
             g.setFromPoints(positions.map(p=>p.multiplyScalar(.001)));
             g.setIndex(indices.flat());

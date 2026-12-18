@@ -72,11 +72,36 @@ test('Metallic Wine behält Stoffdicke und Schnittbreite', () => {
         });
         reference ??= widths;
         assert.ok(widths.every((w, j) => Math.abs(w - reference[j]) < .01), 'Breite in Frame ' + frame);
-        if (frame === 1) {
-            const bust = ranges.find(r => r.name === 'Bust');
-            const centre = positions[bust.start + bust.cols * 10 + bust.cols / 2];
-            const chest = pattern.pieces.find(p => p.name === 'Bust').grid[10][bust.cols / 2].rest;
-            assert.ok(centre.z - chest.z > 15, 'Stoff spannt über die Brustmitte');
+        for(const piece of pattern.pieces.filter(p=>p.width)) {
+            const panel=ranges.find(r=>r.name===piece.name);
+            for(let j=0;j<panel.rows;j++) {
+                const a=panel.start+j*panel.cols;
+                assert.ok(Math.abs(positions[a].distanceTo(positions[a+panel.cols-1])-piece.width)<.01,
+                    piece.name+' Breite in Frame '+frame);
+            }
+        }
+        // Measure the scoop in the posed panel plane, including inverted frames.
+        const rear=(j,i=0)=>positions[start+j*cols+(cols-1)/2+i];
+        const up=rear(0).clone().sub(rear(14)).normalize();
+        assert.ok(rear(0).distanceTo(rear(22))>95,'Rückteillänge '+frame);
+        for(const side of [-1,1]) {
+            const rise=i=>rear(0,side*i).clone().sub(rear(0)).dot(up);
+            assert.ok(rise(12)>25 && rise(6)>5 && rise(6)<rise(12)*.45,'Rundung '+frame);
+        }
+        const cups=ranges.filter(r=>r.name.startsWith('Cup'));
+        assert.equal(cups.length,2);
+        if(frame===1) {
+            // The rear seam starts almost vertically, then flares out into
+            // the lower straps. The centre of the upper rim is recessed.
+            for(const side of [-1,1]) {
+                const edge=j=>positions[start+j*cols+(side>0?cols-1:0)];
+                const slope=(a,b)=>side*(edge(b).x-edge(a).x)/(edge(b).y-edge(a).y);
+                assert.ok(slope(22,18)<.25);
+                assert.ok(slope(5,3)>1.5);
+                assert.ok(edge(0).y-positions[start+(cols-1)/2].y>12);
+            }
+            const [a,b]=cups.map(r=>positions[r.start+7*r.cols]);
+            assert.ok(b.x-a.x>40,'Offener Steg zwischen beiden Cups');
         }
     }
 });

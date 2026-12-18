@@ -1,16 +1,21 @@
 {
   "units": "m",
   "sha256": {
-    "assets/models/RealisticFemale.glb": "6258f35085ad5d23cc5b15baa7b8c77239304781c374dd33ba2d86f874311dd6",
-    "assets/models/character.js": "1c70d69a366b35186508acd956ae1ac576e623c0b7c54590cc647e182f13c0e6",
-    "assets/models/wine.js": "d2f5169115c951a35bee6d0f5bb5afd96a512c418846d17711f2487f3b3750b3",
+    "assets/models/RealisticFemale.glb": "a5e8e304be9d7b7766fb69f122a33189e373ea2c7b1405dbcce46305f5f67ad1",
+    "assets/models/character.js": "f0242be1626ef6d0d8a380c8829be8a91baffbb25bf890a007605118dee8b614",
+    "assets/models/wine.js": "d4b7b77efcf10168636fe666823833ae76a98c48d648d6476f13acea4b8f73c8",
+    "assets/models/tailor.js": "6e2ec2d476c98a8d4cff635201c85ea823dea1042524aee04d6d9407b3087419",
+    "assets/models/polewear.js": "8c23777d2f208a6e57534e1caf6cba3394ede408dde8310a117843b1deb45ca9",
     "assets/models/blender/RigifyBase.blend": "74d05dfa444d6ba32aa8305b9674f4e075ae3835048f96d141d305ad632fa489",
-    "assets/models/blender/build-gallery.py": "dfcb54c59b434715e7a1d9b4892127a97b1d6ba3bac879a5de59b1ff904773b6",
+    "assets/models/blender/build-gallery.py": "94b832c8d87a48e393789bad2aef5b2feedfddfde03688ee54a530951171da1c",
     "assets/models/blender/rig_controls.py": "fc56426441fc6eb7b6d82c42742fa6df04ba98d71d447687f77921eac7597f99",
-    "data/poses.js": "7ac18bbb52a38c8cd7253bfa3a6067cc6bcc055971864b247bf0201436b4f7ab",
-    "data/rig.mjs": "4947e3aa3447ee494097c01c623bfe0610477981fd98d2884c4b0c56a242585e",
-    "data/pole-contacts.mjs": "6509299fe429f0e943c710d5d1890880e3307b5e22f53b26faea0290ea0e83b8",
-    "data/geometry.mjs": "4b5bb7744d9f336b36996674fc6fe46de68837291af608213fe0263ed53fa8cd"
+    "data/poses.js": "05278e529aed89adc50566ca6949d6290fe7c6b381c5ba7661d2e8ec30d19d37",
+    "data/rig.mjs": "466b6e6a057669a02cfd256a436dbacced970df64440a2ab6cba61c65350ac01",
+    "data/pole-contacts.mjs": "bc4a0babc984990a3d483cfd301c0aa86e8984dda61971c6a5c4bd163babc1c7",
+    "data/geometry.mjs": "4b5bb7744d9f336b36996674fc6fe46de68837291af608213fe0263ed53fa8cd",
+    "assets/models/heels.js": "0d525d31e7a8a7da8165fc500e012e02e381595c50129492c2ab28cc34c673e7",
+    "data/direction-metrics.mjs": "0a6b5fa611e8c81e7b3d51c651b91bc5bb0177607a5f47768db0294d0162abd8",
+    "data/preflight.mjs": "09394a4cdb1aa066138c0225db0243f04b5744975e6469b21a4e0a4317b66012"
   },
   "pole": {
     "radius": 0.022,
@@ -43,8 +48,8 @@
         "DEF-handL"
       ],
       "lengths": [
-        0.2543266,
-        0.240786
+        0.2543267,
+        0.2407863
       ]
     },
     "legL": {
@@ -54,8 +59,8 @@
         "DEF-footL"
       ],
       "lengths": [
-        0.402245,
-        0.3803497
+        0.4022449,
+        0.3803498
       ]
     },
     "armR": {
@@ -65,8 +70,8 @@
         "DEF-handR"
       ],
       "lengths": [
-        0.2543266,
-        0.2407861
+        0.2543268,
+        0.2407863
       ]
     },
     "legR": {
@@ -76,7 +81,7 @@
         "DEF-footR"
       ],
       "lengths": [
-        0.4022448,
+        0.402245,
         0.3803498
       ]
     }
@@ -94,12 +99,12 @@
     ],
     "DEF-spine002": [
       0,
-      1.0639998,
+      1.0639999,
       0.018
     ],
     "DEF-spine003": [
       1e-7,
-      1.2029999,
+      1.2029998,
       0
     ],
     "DEF-spine004": [
@@ -110,12 +115,12 @@
     "DEF-spine005": [
       1e-7,
       1.4099998,
-      0.0230001
+      0.023
     ],
     "DEF-spine006": [
       1e-7,
-      1.4549997,
-      0.0470002
+      1.4549999,
+      0.047
     ],
     "DEF-pelvisL": [
       0,
@@ -134,28 +139,28 @@
     ],
     "DEF-thighL001": [
       0.0989999,
-      0.6520001,
+      0.6520002,
       -0.0004995
     ],
     "DEF-shinL": [
       0.1059998,
       0.4510001,
-      0.000001
+      9e-7
     ],
     "DEF-shinL001": [
       0.1159999,
-      0.2615001,
-      -0.0124994
+      0.2615002,
+      -0.0124995
     ],
     "DEF-footL": [
       0.126,
-      0.0720002,
-      -0.0249998
+      0.0720003,
+      -0.0249999
     ],
     "DEF-toeL": [
       0.151,
       0.021,
-      0.0830001
+      0.083
     ],
     "DEF-thighR": [
       -0.092,
@@ -164,28 +169,28 @@
     ],
     "DEF-thighR001": [
       -0.0989999,
-      0.6520001,
+      0.6520002,
       -0.0004995
     ],
     "DEF-shinR": [
       -0.1059998,
-      0.4510002,
-      0.000001
+      0.4510001,
+      9e-7
     ],
     "DEF-shinR001": [
       -0.1159999,
-      0.2615003,
-      -0.0124994
+      0.2615001,
+      -0.0124995
     ],
     "DEF-footR": [
       -0.126,
-      0.0720003,
-      -0.0249998
+      0.0720001,
+      -0.0249999
     ],
     "DEF-toeR": [
       -0.151,
-      0.021,
-      0.0830001
+      0.0209999,
+      0.083
     ],
     "DEF-shoulderL": [
       0.016,
@@ -194,122 +199,122 @@
     ],
     "DEF-upper_armL": [
       0.164,
-      1.3,
-      -0.0069999
+      1.3000003,
+      -0.007
     ],
     "DEF-upper_armL001": [
-      0.2035,
-      1.1800001,
-      -0.0214998
+      0.2034999,
+      1.1800003,
+      -0.0215002
     ],
     "DEF-forearmL": [
-      0.243,
-      1.0599999,
-      -0.0359996
+      0.2429999,
+      1.0600002,
+      -0.0360003
     ],
     "DEF-forearmL001": [
-      0.2925,
-      0.9579999,
-      0.0045002
+      0.2924998,
+      0.9580002,
+      0.0044999
     ],
     "DEF-handL": [
       0.3419999,
-      0.856,
+      0.8560002,
       0.045
     ],
     "DEF-f_index01L": [
       0.3909999,
-      0.7869999,
-      0.0900001
+      0.7870002,
+      0.09
     ],
     "DEF-f_index02L": [
-      0.4009999,
-      0.7629999,
-      0.1070002
+      0.4009998,
+      0.7630002,
+      0.107
     ],
     "DEF-f_index03L": [
-      0.4049999,
-      0.7409999,
-      0.1200002
+      0.4049998,
+      0.7410002,
+      0.12
     ],
     "DEF-thumb01L": [
-      0.3489999,
-      0.834,
-      0.0710001
+      0.349,
+      0.8340003,
+      0.071
     ],
     "DEF-thumb02L": [
-      0.3459999,
-      0.817,
-      0.0990001
+      0.346,
+      0.8170004,
+      0.099
     ],
     "DEF-thumb03L": [
-      0.3479999,
-      0.8030001,
-      0.1220001
+      0.348,
+      0.8030004,
+      0.122
     ],
     "DEF-palm01L": [
       0.35,
-      0.8369999,
+      0.8370003,
       0.073
     ],
     "DEF-f_middle01L": [
       0.3989999,
-      0.7819999,
-      0.069
+      0.7820003,
+      0.0689999
     ],
     "DEF-f_middle02L": [
-      0.4109998,
-      0.7489998,
-      0.0840001
+      0.4109999,
+      0.7490002,
+      0.0839999
     ],
     "DEF-f_middle03L": [
-      0.4139999,
-      0.7219998,
-      0.095
+      0.414,
+      0.7220002,
+      0.0949999
     ],
     "DEF-palm02L": [
-      0.3499999,
-      0.8369999,
-      0.057
+      0.35,
+      0.8370002,
+      0.0569999
     ],
     "DEF-f_ring01L": [
-      0.399,
-      0.776,
+      0.3989998,
+      0.7760002,
       0.048
     ],
     "DEF-f_ring02L": [
-      0.409,
-      0.7439998,
-      0.0560001
+      0.4089998,
+      0.7440002,
+      0.056
     ],
     "DEF-f_ring03L": [
-      0.41,
-      0.7179999,
-      0.0650001
+      0.4099998,
+      0.7180003,
+      0.065
     ],
     "DEF-palm03L": [
-      0.35,
-      0.837,
+      0.3499999,
+      0.8370002,
       0.041
     ],
     "DEF-f_pinky01L": [
-      0.389,
-      0.773,
+      0.3889998,
+      0.7730003,
       0.026
     ],
     "DEF-f_pinky02L": [
-      0.397,
-      0.745,
+      0.3969998,
+      0.7450003,
       0.024
     ],
     "DEF-f_pinky03L": [
-      0.401,
-      0.7259999,
+      0.4009998,
+      0.7260002,
       0.0240001
     ],
     "DEF-palm04L": [
-      0.35,
-      0.8369999,
+      0.3499999,
+      0.8370003,
       0.025
     ],
     "DEF-shoulderR": [
@@ -318,124 +323,124 @@
       0.0670001
     ],
     "DEF-upper_armR": [
-      -0.1639997,
+      -0.1639999,
       1.3000001,
-      -0.0069999
+      -0.007
     ],
     "DEF-upper_armR001": [
       -0.2034999,
-      1.1799999,
-      -0.0214996
+      1.18,
+      -0.0214999
     ],
     "DEF-forearmR": [
-      -0.2430001,
-      1.06,
-      -0.0359993
+      -0.2429999,
+      1.0599998,
+      -0.0359999
     ],
     "DEF-forearmR001": [
-      -0.2925001,
-      0.958,
-      0.0045003
+      -0.2924999,
+      0.9579998,
+      0.0045001
     ],
     "DEF-handR": [
-      -0.3420001,
-      0.8559999,
-      0.0449999
+      -0.3419999,
+      0.8559996,
+      0.045
     ],
     "DEF-f_index01R": [
-      -0.3910002,
-      0.787,
-      0.0899998
+      -0.391,
+      0.7869996,
+      0.09
     ],
     "DEF-f_index02R": [
-      -0.4010002,
-      0.7629999,
-      0.1069998
+      -0.401,
+      0.7629995,
+      0.107
     ],
     "DEF-f_index03R": [
-      -0.4050002,
-      0.741,
-      0.1199997
+      -0.4049999,
+      0.7409995,
+      0.12
     ],
     "DEF-thumb01R": [
-      -0.3490002,
-      0.8339999,
-      0.0709999
+      -0.349,
+      0.8339996,
+      0.0710001
     ],
     "DEF-thumb02R": [
-      -0.3460001,
-      0.8169999,
-      0.0989999
+      -0.3459999,
+      0.8169997,
+      0.0990001
     ],
     "DEF-thumb03R": [
-      -0.3480001,
-      0.8029998,
-      0.1219999
+      -0.3479999,
+      0.8029997,
+      0.1220002
     ],
     "DEF-palm01R": [
-      -0.3500002,
-      0.837,
-      0.0729999
+      -0.35,
+      0.8369997,
+      0.073
     ],
     "DEF-f_middle01R": [
-      -0.3990001,
-      0.782,
-      0.0689999
+      -0.3989999,
+      0.7819997,
+      0.069
     ],
     "DEF-f_middle02R": [
-      -0.411,
-      0.749,
-      0.0839999
+      -0.4109998,
+      0.7489996,
+      0.084
     ],
     "DEF-f_middle03R": [
-      -0.414,
-      0.722,
-      0.0949999
+      -0.4139999,
+      0.7219997,
+      0.095
     ],
     "DEF-palm02R": [
-      -0.35,
-      0.8369998,
-      0.0569999
+      -0.3499999,
+      0.8369995,
+      0.057
     ],
     "DEF-f_ring01R": [
-      -0.3990001,
-      0.7760001,
-      0.0479999
+      -0.399,
+      0.7759997,
+      0.048
     ],
     "DEF-f_ring02R": [
       -0.409,
-      0.7440001,
+      0.7439997,
       0.056
     ],
     "DEF-f_ring03R": [
       -0.41,
-      0.7180001,
-      0.065
+      0.7179997,
+      0.0649999
     ],
     "DEF-palm03R": [
-      -0.3500001,
-      0.8370001,
-      0.0409999
+      -0.3499999,
+      0.8369998,
+      0.041
     ],
     "DEF-f_pinky01R": [
-      -0.3890001,
-      0.773,
-      0.0259999
+      -0.389,
+      0.7729996,
+      0.026
     ],
     "DEF-f_pinky02R": [
-      -0.397,
-      0.7450001,
+      -0.3969999,
+      0.7449997,
       0.024
     ],
     "DEF-f_pinky03R": [
-      -0.401,
-      0.726,
+      -0.4009999,
+      0.7259996,
       0.024
     ],
     "DEF-palm04R": [
-      -0.3500001,
-      0.837,
-      0.0249999
+      -0.3499999,
+      0.8369997,
+      0.025
     ],
     "DEF-breastL": [
       0.0850001,
@@ -451,92 +456,162 @@
   "samples": {
     "Back Hook Spin": {
       "frame": 8,
-      "floor": 0.4481632,
+      "floor": 0.4481633,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035727,
+        "GEO-body_female_realistic_1": -0.0035729,
         "GEO-body_female_realistic_2": 0.0129934,
         "GEO-body_female_realistic_3": -0.0018889,
-        "Metallic Wine": 0.0086085
+        "Metallic Wine": 0.0093916
       }
     },
     "Hello Boys (Wrist Sit)": {
       "frame": 9,
-      "floor": 0.4906719,
+      "floor": 0.4906716,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035726,
+        "GEO-body_female_realistic_1": -0.0035725,
         "GEO-body_female_realistic_2": 0.0948436,
         "GEO-body_female_realistic_3": -0.0039642,
-        "Metallic Wine": 0.0911622
+        "Metallic Wine": 0.09123
       }
     },
     "Bird of Paradise": {
       "frame": 7,
       "floor": 0.2607724,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": 0.0009055,
+        "GEO-body_female_realistic_1": 0.0009056,
         "GEO-body_female_realistic_2": 0.0000971,
         "GEO-body_female_realistic_3": -0.0000245,
-        "Metallic Wine": -0.0034114
+        "Metallic Wine": -0.0021784
       }
     },
     "Forearm Stand": {
       "frame": 10,
-      "floor": 0.0005289,
+      "floor": 0.0005287,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0020087,
-        "GEO-body_female_realistic_2": 0.2040274,
-        "GEO-body_female_realistic_3": 0.1410303,
-        "Metallic Wine": 0.2114238
+        "GEO-body_female_realistic_1": -0.0020089,
+        "GEO-body_female_realistic_2": 0.2040273,
+        "GEO-body_female_realistic_3": 0.1410304,
+        "Metallic Wine": 0.2101512
       }
     },
     "Pole Sit": {
       "frame": 11,
-      "floor": 0.64933,
+      "floor": 0.6493296,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035427,
+        "GEO-body_female_realistic_1": -0.0035422,
         "GEO-body_female_realistic_2": 0.0480447,
         "GEO-body_female_realistic_3": -0.007119,
-        "Metallic Wine": 0.0396355
+        "Metallic Wine": 0.0397252
       }
     },
     "Peter Pan": {
       "frame": 5,
-      "floor": 0.4860045,
+      "floor": 0.4860046,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035425,
+        "GEO-body_female_realistic_1": -0.0035424,
         "GEO-body_female_realistic_2": -0.0031474,
         "GEO-body_female_realistic_3": -0.0026934,
-        "Metallic Wine": -0.0075647
+        "Metallic Wine": -0.0062576
       }
     },
     "Jasmine": {
       "frame": 12,
-      "floor": 0.6708755,
+      "floor": 0.6708753,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035422,
+        "GEO-body_female_realistic_1": -0.0035423,
         "GEO-body_female_realistic_2": 0.122351,
         "GEO-body_female_realistic_3": -0.0072728,
-        "Metallic Wine": 0.1154484
+        "Metallic Wine": 0.1169644
       }
     },
     "Cupid": {
       "frame": 13,
-      "floor": 0.2205368,
+      "floor": 0.2205369,
       "minPoleGap": {
         "GEO-body_female_realistic_1": -0.0027361,
-        "GEO-body_female_realistic_2": 0.2927984,
-        "GEO-body_female_realistic_3": -0.0030525,
-        "Metallic Wine": 0.2187316
+        "GEO-body_female_realistic_2": 0.2927983,
+        "GEO-body_female_realistic_3": -0.0030524,
+        "Metallic Wine": 0.2187294
       }
     },
     "Ayesha": {
       "frame": 14,
-      "floor": 0.4369707,
+      "floor": 0.4369709,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035729,
+        "GEO-body_female_realistic_1": -0.0035725,
         "GEO-body_female_realistic_2": 0.1556843,
-        "GEO-body_female_realistic_3": 0.3556925,
-        "Metallic Wine": 0.1845152
+        "GEO-body_female_realistic_3": 0.3556924,
+        "Metallic Wine": 0.186689
+      }
+    },
+    "Chair Spin": {
+      "frame": 15,
+      "floor": 0.3112707,
+      "minPoleGap": {
+        "GEO-body_female_realistic_1": -0.0035727,
+        "GEO-body_female_realistic_2": 0.0685132,
+        "GEO-body_female_realistic_3": 0.1916978,
+        "Metallic Wine": 0.1479436
+      }
+    },
+    "Front Hook Spin": {
+      "frame": 16,
+      "floor": 0.4159248,
+      "minPoleGap": {
+        "GEO-body_female_realistic_1": -0.0035722,
+        "GEO-body_female_realistic_2": 0.0909005,
+        "GEO-body_female_realistic_3": -0.0031215,
+        "Metallic Wine": 0.0873054
+      }
+    },
+    "Fireman Spin": {
+      "frame": 17,
+      "floor": 0.2513123,
+      "minPoleGap": {
+        "GEO-body_female_realistic_1": -0.0035724,
+        "GEO-body_female_realistic_2": 0.19679,
+        "GEO-body_female_realistic_3": 0.0136864,
+        "Metallic Wine": 0.1913647
+      }
+    },
+    "Crucifix": {
+      "frame": 18,
+      "floor": 0.1974517,
+      "minPoleGap": {
+        "GEO-body_female_realistic_1": -0.0023451,
+        "GEO-body_female_realistic_2": 0.0670811,
+        "GEO-body_female_realistic_3": -0.0054186,
+        "Metallic Wine": 0.0316463
+      }
+    },
+    "Inverted Crucifix": {
+      "frame": 19,
+      "floor": 0.6785907,
+      "minPoleGap": {
+        "GEO-body_female_realistic_1": -0.0023451,
+        "GEO-body_female_realistic_2": 0.0670809,
+        "GEO-body_female_realistic_3": -0.0054186,
+        "Metallic Wine": 0.0316462
+      }
+    },
+    "Chopper": {
+      "frame": 20,
+      "floor": 0.9090009,
+      "minPoleGap": {
+        "GEO-body_female_realistic_1": -0.0048414,
+        "GEO-body_female_realistic_2": -0.0009408,
+        "GEO-body_female_realistic_3": 0.01567,
+        "Metallic Wine": 0.0120457
+      }
+    },
+    "Butterfly": {
+      "frame": 21,
+      "floor": 0.6626701,
+      "minPoleGap": {
+        "GEO-body_female_realistic_1": -0.0035728,
+        "GEO-body_female_realistic_2": 0.1312857,
+        "GEO-body_female_realistic_3": -0.0003091,
+        "Metallic Wine": 0.1244991
       }
     }
   }

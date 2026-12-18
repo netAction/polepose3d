@@ -1,12 +1,15 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createCharacter, modelUrl } from '../../assets/models/character.js?v=wardrobe4';
+import { createCharacter, modelUrl } from '../../assets/models/character.js?v=wardrobe8';
 import { createStage, stageHeight } from '../../assets/stage.js';
-import { fullPoses } from '../../data/poses.js?v=rigify2';
-import { setupLooks } from './looks.js?v=wardrobe4';
+import { fullPoses as stablePoses, fullPosesR2, fullPosesR3, fullPosesR4 } from '../../data/poses.js?v=gallery-r4b';
+const review = new URLSearchParams(location.search).get('review');
+const fullPoses = review === 'r4' ? fullPosesR4 : review === 'r3' ? fullPosesR3 : review === 'r2' ? fullPosesR2 : stablePoses;
+if (['r2','r3','r4'].includes(review)) document.title = review.toUpperCase()+'-Prüfstand | Pole Pose 3D';
+import { setupLooks } from './looks.js?v=wardrobe6';
 import { reflectionStudio } from './finish.js';
-import { createHeels } from '../../assets/models/heels.js?v=wardrobe4';
+import { createHeels } from '../../assets/models/heels.js?v=gallery-r3b';
 import { createBun } from '../../assets/models/bun.js';
 import { createPortrait } from './portrait.js';
 import { setupStudio } from './studio.js';
@@ -30,7 +33,7 @@ async function startViewer() {
     // Keep stage, pole and garment in the same fixed coordinate space.
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .01, 20);
     const render = () => renderer.render(scene, camera);
-    const rig = createCharacter(await new GLTFLoader().loadAsync(modelUrl.href),envMap);
+    const rig = createCharacter(await new GLTFLoader().loadAsync(modelUrl.href+'?v=gallery-r4b'),envMap);
     scene.add(rig.character);
     rig.apply({frame:1},'sport');
     const controls = new OrbitControls(camera, canvas);

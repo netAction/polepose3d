@@ -1,0 +1,206 @@
+{
+  "world": "XYZ, Y up. Angles in degrees, lengths in mm unless labelled.",
+  "origin": "data/pose-descriptions.md",
+  "targets": [
+    {
+      "id": "elbowL",
+      "priority": "P1",
+      "key": "elbowL",
+      "interval": [
+        0,
+        3
+      ],
+      "unit": "deg"
+    },
+    {
+      "id": "elbowR",
+      "priority": "P1",
+      "key": "elbowR",
+      "interval": [
+        0,
+        3
+      ],
+      "unit": "deg"
+    },
+    {
+      "id": "kneeL",
+      "priority": "P1",
+      "key": "kneeL",
+      "interval": [
+        0,
+        12
+      ],
+      "unit": "deg"
+    },
+    {
+      "id": "kneeR",
+      "priority": "P1",
+      "key": "kneeR",
+      "interval": [
+        0,
+        12
+      ],
+      "unit": "deg"
+    },
+    {
+      "id": "spine006.y-thighL.y",
+      "priority": "P1",
+      "key": "spine006.y-thighL.y",
+      "interval": [
+        450,
+        750
+      ],
+      "unit": "mm"
+    }
+  ],
+  "poleContacts": [
+    {
+      "id": "L-medial-thigh",
+      "mesh": "GEO-body_female_realistic_3",
+      "region": "thighMedial",
+      "role": "clamp",
+      "triangles": [
+        778,
+        779,
+        783,
+        789,
+        808,
+        809,
+        812,
+        813,
+        836,
+        837,
+        838,
+        839,
+        840,
+        841,
+        906,
+        907,
+        912,
+        913,
+        928,
+        929,
+        994,
+        995,
+        1018,
+        1019,
+        1028,
+        1042,
+        1043,
+        1048,
+        1049,
+        1060,
+        1061,
+        1064,
+        1065,
+        1090,
+        1091,
+        1098,
+        1099
+      ]
+    },
+    {
+      "id": "L-medial-calf",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "calf",
+      "role": "clamp",
+      "triangles": [
+        14400,
+        14476,
+        14477,
+        14478,
+        14479,
+        14480,
+        14481,
+        14542,
+        14543,
+        14544,
+        14545,
+        14548,
+        14549,
+        14584,
+        14585,
+        14628,
+        14629,
+        14682,
+        14683,
+        14716,
+        14717
+      ]
+    },
+    {
+      "id": "R-medial-thigh",
+      "mesh": "GEO-body_female_realistic_3",
+      "region": "thighMedial",
+      "role": "clamp",
+      "triangles": [
+        214,
+        215,
+        218,
+        224,
+        244,
+        245,
+        248,
+        249,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        342,
+        343,
+        348,
+        349,
+        364,
+        365,
+        430,
+        431,
+        454,
+        455,
+        465,
+        478,
+        479,
+        484,
+        485,
+        497,
+        500,
+        501,
+        526,
+        527,
+        534,
+        535
+      ]
+    },
+    {
+      "id": "R-medial-calf",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "calf",
+      "role": "clamp",
+      "triangles": [
+        5903,
+        5976,
+        5978,
+        5979,
+        5980,
+        5981,
+        5982,
+        5983,
+        6044,
+        6045,
+        6046,
+        6047,
+        6050,
+        6051,
+        6086,
+        6087,
+        6130,
+        6131,
+        6184,
+        6185,
+        6218,
+        6219
+      ]
+    }
+  ]
+}

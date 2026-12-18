@@ -6,21 +6,22 @@
 
 Die Galerie lädt nur [RealisticFemale.glb](assets/models/RealisticFemale.glb). Grundlage ist Blenders Realistic Female aus [Human Base Meshes 1.4.1](https://www.blender.org/download/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip/) mit Rigify A. Der Editor wurde bei der Umstellung ausgenommen und ist mit dem neuen Rig nicht kompatibel.
 
-[poses.js](data/poses.js) ordnet den neun Haltungen die Frames des Exports zu. [character.js](assets/models/character.js) wendet sie ohne Änderungen am Körpernetz an. Sport ist die im Modell enthaltene Materialbelegung. [Metallic Wine](assets/models/wine.js) ist ein eigenständiges Netz mit begrenzter Querbreite, dessen Geometrie pro Haltung berechnet und wiederverwendet wird.
+[poses.js](data/poses.js) ordnet den 16 Haltungen die Frames des Exports zu. [character.js](assets/models/character.js) wendet sie ohne Änderungen am Körpernetz an. [Metallic Wine](assets/models/wine.js) ist ein eigenständiges Netz mit begrenzter Querbreite, dessen Geometrie pro Haltung berechnet und wiederverwendet wird.
 
 Unter **Outfit** bleiben Schnitt, Schuhe, Farben und Hautfinish beim Posenwechsel erhalten. Das erste Farbfeld wählt jeweils die Originalfarbe des Schnitts.
 
 | Schnitt | Merkmale |
 | --- | --- |
+| [Heartbreak · Metallic Wine](https://eu.polejunkie.com/collections/bodysuits/products/baddie-strings-heartbreak-bodysuit-metallic-wine) | Zwei Cups, doppelte Kreuzung vorne, überkreuzte Rückenträger und doppelte Hüftbänder |
 | [Nova Sticky](https://www.polesportshop.de/Nova-Polewear-Seamless-Sticky-Leggings-Lila) | Leggings mit hohem Bund, Grip-Muster, Racerback und vorne wie hinten gekreuzten Bändern |
-| [Gigi](https://www.polesportshop.de/Paradise-Chick-Shorts-Gigi-Butterfly-Schwarz) | Zweiteiler mit seitlich offenen Shorts und Ausschnitten vorne und hinten am Top |
-| [Imogen](https://www.polesportshop.de/Lunalae-Bodysuit-Imogen-Diamante-Schwarz) | Body mit Strassmuster, tiefem Rückenausschnitt und freier Taille an beiden Seiten |
+| [Gigi](https://www.polesportshop.de/Paradise-Chick-Shorts-Gigi-Butterfly-Schwarz) | Zweiteiler mit hoch ausgeschnittenen, seitlich offenen Shorts und Ausschnitten vorne und hinten am Top |
+| [Imogen](https://www.polesportshop.de/Lunalae-Bodysuit-Imogen-Diamante-Schwarz) | Body mit Strassmuster, tiefem Rückenausschnitt und seitlichen Taillenausschnitten, breiteren Hüftstegen und Beinbändern |
 
-Die [Schnittmuster](assets/models/polewear.js) sind eigene Annäherungen an die verlinkten Fotos. [tailor.js](assets/models/tailor.js) schneidet separate Stoffflächen am Grundmodell zu und verankert sie über baryzentrische Koordinaten auf dessen Dreiecken. Die zusätzliche Dicke nimmt an der Pole ab. Die Overknees nutzen dieselbe Sohle, denselben Absatz und dieselben Gelenkstellungen wie die klassischen Heels. Schaft und Kappe ersetzen die Riemchen. Nova und die Lackstiefel gelten in der Galerie als griffig. Eine dynamische Reibungs- oder Stoffsimulation findet nicht statt.
+Die [Schnittmuster](assets/models/polewear.js) sind eigene Annäherungen an die verlinkten Fotos. [tailor.js](assets/models/tailor.js) schneidet separate Stoffflächen am Grundmodell zu und verankert sie über baryzentrische Koordinaten auf dessen Dreiecken. Bei jedem Posenwechsel wird die Dehnung der Oberfläche quer zum Träger und ausgehend von der Schrittmitte gemessen. Der Zuschnitt der drei flächigen Outfits wird daran angepasst. Die Bänder des Heartbreak folgen eigenen Mittellinien mit festen Breiten. Die Overknees nutzen dieselbe Sohle, denselben Absatz und dieselben Gelenkstellungen wie die klassischen Heels. Schaft und Kappe ersetzen die Riemchen. Nova und die Lackstiefel gelten in der Galerie als griffig. Eine dynamische Reibungs- oder Stoffsimulation findet nicht statt.
 
 Die [Gesichtsmaterialien](poses/js/portrait.js) erzeugen Iris, Brauen und Make-up direkt im Shader. Bei „Puppe“ sind auch die Augen einfarbig. Ein Doppelklick auf die Ansicht setzt Drehung und Zoom zurück.
 
-[Dutt](assets/models/bun.js) und [Pole Heels](assets/models/heels.js) sind abschaltbare, lokal erzeugte Netze. Die Heels passen die Zehengelenke an das Plateau an. Beim Back Hook Spin öffnet sich zusätzlich das freie rechte Knie um 16°, damit sich die Schuhe nicht schneiden. Bei Cupid kippt der linke Fuß mit Plateau um 3,75° nach außen, sodass der seitliche Sohlenrand den Kontakt des Vorfußes übernimmt. Ohne Schuhe gelten die unveränderten Frames aus der Messreferenz. [Studioreflexe](poses/js/finish.js) für Chrom und Lack entstehen aus einer einmal erzeugten Umgebungskarte.
+[Dutt](assets/models/bun.js) und [Pole Heels](assets/models/heels.js) sind abschaltbare, lokal erzeugte Netze. Die Heels passen die Zehengelenke an das Plateau an. Beim Back Hook Spin öffnet sich zusätzlich das freie rechte Knie um 16°, damit sich die Schuhe nicht schneiden. Bei Cupid kippt der linke Fuß mit Plateau um 3,75° nach außen, sodass der seitliche Sohlenrand den Kontakt des Vorfußes übernimmt. Beim Fireman Spin halten die Knöchel beidseitig; für die zusätzlichen Riemen und den Schaft werden die beiden Schienbeine um 0,4° bzw. 0,62° nach außen geführt. Ohne Schuhe gelten die unveränderten Frames aus der Messreferenz. [Studioreflexe](poses/js/finish.js) für Chrom und Lack entstehen aus einer einmal erzeugten Umgebungskarte.
 
 ## Projektstruktur
 
@@ -35,7 +36,7 @@ Die [Gesichtsmaterialien](poses/js/portrait.js) erzeugen Iris, Brauen und Make-u
 
 ## Erzeugen und prüfen
 
-Der Export liest [RigifyBase.blend](assets/models/blender/RigifyBase.blend) und die Steuerfunktionen in [rig_controls.py](assets/models/blender/rig_controls.py). Die Vorlage enthält die Frames 1 bis 7 einschließlich Peter Pan und Bird of Paradise. [build-gallery.py](assets/models/blender/build-gallery.py) ergänzt die weiteren Posen und überschreibt die erzeugten Dateien [RealisticFemale.blend](assets/models/blender/RealisticFemale.blend) und [RealisticFemale.glb](assets/models/RealisticFemale.glb). Der Body wird in der Webansicht erzeugt. Die Blender-Datei enthält die Sportvariante. Voraussetzung sind Blender 5.1 und Node.js 24.
+Der Export liest [RigifyBase.blend](assets/models/blender/RigifyBase.blend) und die Steuerfunktionen in [rig_controls.py](assets/models/blender/rig_controls.py). Die Vorlage enthält die Frames 1 bis 7 einschließlich Peter Pan und Bird of Paradise. [build-gallery.py](assets/models/blender/build-gallery.py) ergänzt die weiteren Posen und überschreibt die erzeugten Dateien [RealisticFemale.blend](assets/models/blender/RealisticFemale.blend) und [RealisticFemale.glb](assets/models/RealisticFemale.glb). Der Body wird in der Webansicht erzeugt. Die Materialgruppen im Blender-Modell dienen intern als Basis für die vier Web-Outfits. Voraussetzung sind Blender 5.1 und Node.js 24.
 
 ```powershell
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 assets/models/blender/RigifyBase.blend --python assets/models/blender/build-gallery.py

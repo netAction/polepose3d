@@ -1,3 +1,4 @@
+import { Vector3 } from '../vendor/three/three.module.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRig, pole } from './rig.mjs';
@@ -106,3 +107,58 @@ for(const [name,pose] of Object.entries(fullPoses)) {
         for(const layer of rig.outfit.suit.children) assert.ok(gap(layer)>-.008);
     });
 }
+
+// Compare real surface edges at the same pattern height after posing.
+function transverseSpan(mesh,y,side) {
+    const {index,attributes:{position:p,pattern:q}}=mesh.geometry;
+    const values=[];
+    for(let i=0;i<index.count;i+=3) {
+        const ids=[0,1,2].map(j=>index.getX(i+j));
+        if(ids.every(k=>q.getW(k)===0))continue;
+        for(let j=0;j<3;j++) {
+            const a=ids[j],b=ids[(j+1)%3];
+            if((q.getY(a)>y)===(q.getY(b)>y))continue;
+            const t=(y-q.getY(a))/(q.getY(b)-q.getY(a));
+            const x=q.getX(a)*(1-t)+q.getX(b)*t,z=q.getZ(a)*(1-t)+q.getZ(b)*t;
+            // Exclude the separate Imogen suspender at the outside of each thigh.
+            if(!side && Math.abs(x)>110)continue;
+            if(z<0 || (side && side*x<=0))continue;
+            values.push({x,p:new Vector3().fromBufferAttribute(p,a).lerp(new Vector3().fromBufferAttribute(p,b),t)});
+        }
+    }
+    values.sort((a,b)=>a.x-b.x);
+    return values.at(-1).p.distanceTo(values[0].p)*1000;
+}
+
+for (const cut of styles) {
+    test(cut+' – Breite bei angehobenen Schultern und in der Grätsche',()=>{
+        heels.release();
+        function widths(frame) {
+            rig.apply({frame},cut);
+            const mesh=rig.outfit.suit.children[0];
+            const values=[-1,1].map(side=>transverseSpan(mesh,1320,side));
+            // Nova is continuous from waist to ankle, without a leg opening.
+            if(cut!=='nova') for(const y of [774,788]) values.push(transverseSpan(mesh,y,0));
+            return values;
+        }
+        const neutral=widths(1);
+        for(const name of ['Peter Pan','Bird of Paradise','Ayesha','Chopper','Butterfly']) {
+            widths(fullPoses[name].frame).forEach((width,i)=>{
+                const factor=width/neutral[i];
+                assert.ok(factor>=.83 && factor<=1.09,name+' '+i+' '+width+' / '+neutral[i]);
+            });
+        }
+    });
+}
+
+test('Höhere Beinausschnitte und Imogen-Seitenbänder',()=>{
+    for(const sign of [-1,1]) {
+        for(const cut of ['imogen','gigi']) {
+            assert.ok(cuts[cut]({x:sign*80,y:820,z:-98})<0);
+            assert.ok(cuts[cut]({x:sign*25,y:850,z:-98})>0);
+        }
+        assert.ok(cuts.imogen({x:sign*148,y:932,z:43})>0);
+        assert.ok(cuts.imogen({x:sign*169,y:800,z:48})>0);
+        assert.ok(cuts.imogen({x:sign*125,y:706,z:88})>0);
+    }
+});

@@ -51,13 +51,23 @@ function protection(mesh) {
 }
 
 const epsilonMm = 1e-6; // nur Gleitkommafehler
+const visible = mesh => { for(let m=mesh;m;m=m.parent)if(m.visible===false)return false;return true; };
 
 // Einmal je Flächenauswahl vorbereiten. Nach jedem rig.apply() check() aufrufen.
 // Alle sichtbaren Meshes werden geprüft, auch wenn keine Kontakte angegeben sind.
-export function preparePoleCheck(rig, contacts = []) {
+export function preparePoleCheck(rig, contacts = [], equipmentMeshes = []) {
     const plan = new Map(rig.meshes.map(mesh => [mesh.name, {
-        mesh, assigned: new Map(), protectedIds: protection(mesh)
+        mesh, assigned: new Map(), protectedIds: protection(mesh), compressionRegions: null
     }]));
+    // Equipment is explicit: generated shoe meshes may be unnamed. Register unique
+    // stable IDs, including free rigid parts, and actual visible geometry. Only
+    // calibrated soft shaft/upper regions may opt in to visual compression.
+    for (const { id, mesh, compressionRegions = [] } of equipmentMeshes) {
+        if(typeof id!=='string'||!id.trim()||plan.has(id)||[...plan.values()].some(p=>p.mesh===mesh)||!mesh?.geometry?.index||
+            !Array.isArray(compressionRegions)||compressionRegions.some(r=>!['calf','thighMedial','kneeBack','ankle','shinFront'].includes(r)))
+            throw new Error('Invalid equipment surface '+id);
+        plan.set(id,{mesh,assigned:new Map(),protectedIds:new Set(),compressionRegions:new Set(compressionRegions)});
+    }
     const ids = new Set();
     const patches = contacts.map(({ id, mesh, region, role, triangles }) => {
         if (typeof id !== 'string' || !id.trim() || ids.has(id)) throw new Error('Ungültige Kontakt-ID ' + id);
@@ -65,7 +75,7 @@ export function preparePoleCheck(rig, contacts = []) {
         const item = plan.get(mesh);
         if (!item || !Array.isArray(triangles) || !triangles.length) throw new Error('Kontaktfläche fehlt für ' + id);
         const limits = contactLimits(region, role);
-        if (limits.maxMm > 0 && !rig.torso.includes(item.mesh)) {
+        if (limits.maxMm > 0 && (item.compressionRegions ? !item.compressionRegions.has(region) : !rig.torso.includes(item.mesh))) {
             throw new Error('Keine Kompression auf ' + mesh);
         }
         const patch = { id, mesh, region, role, ...limits };
@@ -85,8 +95,8 @@ export function preparePoleCheck(rig, contacts = []) {
     return function check() {
         const violations = [];
         const results = new Map(patches.map(p => [p.id, { ...p, minGapMm: null, triangle: null }]));
-        for (const { mesh, assigned } of plan.values()) {
-            if (!mesh.visible) continue;
+        for (const [meshId,{ mesh, assigned }] of plan) {
+            if (!visible(mesh)) continue;
             const points = rig.vertices(mesh);
             if (!points.every(p => Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z))) {
                 throw new Error('Ungültige Geometrie in ' + mesh.name);
@@ -98,7 +108,7 @@ export function preparePoleCheck(rig, contacts = []) {
                 const patch = assigned.get(t);
                 const maxMm = patch?.maxMm ?? 0;
                 if (gapMm < -maxMm - epsilonMm) {
-                    violations.push({ id: patch?.id ?? null, mesh: mesh.name, triangle: t,
+                    violations.push({ id: patch?.id ?? null, mesh: meshId, triangle: t,
                         depthMm: -gapMm, maxMm, excessMm: -gapMm - maxMm });
                 }
                 if (!patch) continue;
@@ -129,7 +139,7 @@ export function preparePoleCheck(rig, contacts = []) {
                 result.status = gap > 2 + epsilonMm ? 'missing' :
                     gap < -result.maxMm - epsilonMm ? 'tooDeep' : 'ok';
             }
-            if (!plan.get(result.mesh).mesh.visible) result.status = 'hidden';
+            if (!visible(plan.get(result.mesh).mesh)) result.status = 'hidden';
         }
         const contacts = [...results.values()];
         return { depthCheckPassed: !violations.length && contacts.every(c => c.status === 'ok'),

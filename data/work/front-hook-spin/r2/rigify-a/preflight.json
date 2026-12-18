@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "pose": "front-hook-spin",
+  "revision": "r2",
+  "descriptionSha256": "3fd264fa425d2b5249494f840af497f745883ba0c3b61224410972b4712dfd40",
+  "state": "draft",
+  "poleFrontAxis": [
+    0,
+    0,
+    1
+  ],
+  "sideMapping": {
+    "innerArm": "L",
+    "innerLeg": "L",
+    "notes": "Chosen candidate mapping, not preflight-approved.",
+    "roles": {}
+  },
+  "sources": [
+    {
+      "id": "user-r2",
+      "kind": "user",
+      "locator": "data/pose-descriptions.md#front-hook-spin",
+      "observation": "User corrections; reference links in the same section require variant verification."
+    }
+  ],
+  "checklist": {
+    "variant": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "sides": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "torso": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "head": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftArm": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightArm": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftHand": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightHand": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftLeg": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightLeg": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "feet": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "relations": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "contacts": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "freeSpace": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "equipment": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "reachability": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    }
+  },
+  "requirements": [
+    {
+      "id": "ARM-INNEN-STRECKUNG",
+      "priority": "P1",
+      "description": "Innerer Ellenbogen an der kalibrierten Streckgrenze.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "ARM-INNEN-RICHTUNG",
+      "priority": "P1",
+      "description": "Hand über der Schulter, direkte Schulter–Ellenbogen–Hand-Linie senkrecht nach oben zur Pole. Zuggriff mit Umschluss.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "ARM-AUSSEN",
+      "priority": "P1",
+      "description": "Äußerer Arm stabilisiert mit Handkontakt. Ellenbogenlage und Griffhöhe vorab anhand der zur Vorgabe passenden Referenz festlegen; nicht vom alten R1-Griff übernehmen.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "KNIE-HOEHE",
+      "priority": "P1",
+      "description": "Beide Kniegelenkzentren auf gleicher Welt-Y-Höhe (Starttoleranz ±15 mm für die Differenz).",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "HAKEN",
+      "priority": "P1",
+      "description": "Die Pole liegt in der Beuge des inneren Beins. Kniekehle und Kontaktseite der Wade getrennt prüfen, keine Penetration des Knies oder Schienbeins.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "UNTERSCHENKEL-L",
+      "priority": "P1",
+      "description": "Gerichteter linker Knie–Sprunggelenk-Vektor nahezu horizontal (höchstens 5° gegenüber der Horizontalebene).",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "UNTERSCHENKEL-R",
+      "priority": "P1",
+      "description": "Gerichteter rechter Knie–Sprunggelenk-Vektor ebenfalls nahezu horizontal (höchstens 5°). Beide Knie und Fußpositionen gemeinsam lösen.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "FUESSE",
+      "priority": "P1",
+      "description": "Fuß-/Schuhoberflächen fast aneinander; Zielspalt vor dem Lösen festlegen (Startvorschlag 0–20 mm); Abstand zwischen den Sprunggelenkzentren allein genügt nicht. Keine Durchdringung der Schuhe, Absätze und Plateaus.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "FREI",
+      "priority": "P1",
+      "description": "Kopf, Rumpf und freie Beinteile nicht durch Pole oder andere Körperteile. Griff und Haken haben unabhängig prüfbare Flächen.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    }
+  ],
+  "contactPlan": [],
+  "pairChecks": [],
+  "conflicts": []
+}

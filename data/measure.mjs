@@ -6,8 +6,9 @@ import { triangleGaps } from './geometry.mjs';
 
 const rig = await loadRig();
 const inputs = ['assets/models/RealisticFemale.glb','assets/models/character.js','assets/models/wine.js',
+    'assets/models/tailor.js','assets/models/polewear.js',
     'assets/models/blender/RigifyBase.blend','assets/models/blender/build-gallery.py',
-    'assets/models/blender/rig_controls.py','data/poses.js','data/rig.mjs','data/pole-contacts.mjs','data/geometry.mjs'];
+    'assets/models/blender/rig_controls.py','data/poses.js','data/rig.mjs','data/pole-contacts.mjs','data/geometry.mjs','assets/models/heels.js','data/direction-metrics.mjs','data/preflight.mjs'];
 const sha256 = Object.fromEntries(inputs.map(path => {
     const bytes = readFileSync(new URL('../'+path,import.meta.url));
     const binary = /\.(glb|blend)$/.test(path);

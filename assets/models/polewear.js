@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import { tailor } from './tailor.js';
+import { tailor, fabricStrain } from './tailor.js?v=fit2';
 
 const {min,max,abs,hypot}=Math;
 const mix=THREE.MathUtils.lerp;
@@ -12,23 +12,24 @@ function tank({x,y,z},cut) {
     x=abs(x);
     const back=z<0, nova=cut==='nova', body=cut==='imogen';
     const racer=nova && back;
-    const strap=body?19:24;
-    const centre=racer?96*ramp(1265,1352,y):96;
+    const strap=body?16:nova?26:15;
+    const centre=racer?92*ramp(1250,1350,y):nova?85:98;
     const arm=mix(145,centre+strap,ramp(racer?1140:1200,racer?1250:1310,y));
     // A curved cut below the armpit prevents the shoulder weights from
     // pulling a triangular flap up the arm when the hand is overhead.
-    const underarm=1163-y+.008*(z+5)**2;
+    const underarm=1156-y+.008*(z+5)**2;
     const edge=(centre+strap-x)*2;
     const curve=.5*(underarm+edge+hypot(underarm-edge,19));
     const armhole=min(arm-x,curve);
-    const scoop=back?(body?1150:1198):(body?1199:nova?1227:1216);
-    const neck=racer?max(1295-y,x-centre+strap):
-        max(scoop-y+54*(x/80)**2,x-96+strap);
-    const base=body?980:nova?1128:1110;
+    const scoop=back?(body?1150:1212):(body?1203:nova?1300:1230);
+    const curveNeck=scoop-y+(nova?35:68)*(x/80)**2;
+    const inner=x-centre+strap;
+    const neck=racer?max(1295-y,inner):.5*(curveNeck+inner+hypot(curveNeck-inner,16));
+    const base=body?980:nova?1125:1110;
     let top=min(armhole,neck,y-base);
     if (nova && back) top=min(top,-oval(x,y-1120,78,59));
     if (cut==='gigi') {
-        const window=back?oval(x,y-1157,92,29):min(y-1132,oval(x,y-1131,62,47));
+        const window=back?oval(x,y-1155,108,25):min(y-1132,oval(x,y-1131,61,38));
         top=min(top,-window);
     }
     return top;
@@ -37,34 +38,39 @@ function tank({x,y,z},cut) {
 // A shallow X on both sides, with the upper wrap sitting over the lower.
 function wrap({x,y,z},side) {
     const slope=x/hypot(x,z-35);
-    return min(140-abs(x),14-abs(y-1100-side*34*slope));
+    return min(140-abs(x),16-abs(y-1100-side*34*slope));
 }
 
 function briefs({x,y,z},body) {
     x=abs(x);
     const front=ramp(-34,52,z);
-    const side=ramp(30,168,x);
-    const leg=mix(748+115*ramp(28,170,x),750+116*ramp(16,154,x),front);
-    const crotch=23*(1-ramp(0,28,x));
+    // High-cut rear with a narrow centre taper and a continuous gusset.
+    const rear=757+(body?147:130)*ramp(1,body?112:94,x);
+    const leg=mix(rear,755+(body?145:113)*ramp(8,145,x),front);
+    const crotch=24*(1-ramp(5,32,x));
     if (body) return y-leg+crotch;
     const angle=Math.atan2(x,z-14);
-    const rise=mix(870,958,ramp(0,1.58,angle))-39*ramp(1.58,3.14,angle);
+    const rise=mix(867,958,ramp(0,1.58,angle))-31*ramp(1.58,3.14,angle);
     // Keep at least 19 mm of strap on both sides of each tapered opening.
-    const opening=oval(110*(angle-1.6),y-rise+40,95,21);
-    return min(y-min(leg,rise-80)+crotch,rise-y,-opening);
+    const opening=oval(110*(angle-1.6),y-rise+40,106,21);
+    const hem=.5*(leg+rise-79-hypot(leg-rise+79,14));
+    return min(y-hem+crotch,rise-y,-opening);
 }
 
 export const cuts={
-    nova:p=>max(min(p.y-111,1027-p.y),tank(p,'nova'),wrap(p,-1)),
+    nova:p=>max(min(p.y-94,1030+14*ramp(35,120,abs(p.x))-p.y),tank(p,'nova'),wrap(p,-1)),
     gigi:p=>max(briefs(p,false),tank(p,'gigi')),
     imogen:p=>{
         const {y,z}=p;
         // The hole goes right around the flank. No backing, piping or
         // decorative layer covers the side of the waist at pole height.
         const flank=Math.atan2(z-43,abs(p.x));
-        const width=mix(133,86,ramp(-.4,.65,flank));
-        const waist=oval(100*flank,y-1030+.6*(z-43),width,104);
-        return min(briefs(p,true),max(min(1085-y,160-abs(p.x)),tank(p,'imogen')),-waist);
+        const width=mix(77,66,ramp(-.4,.65,flank));
+        const waist=oval(100*flank,y-1034+.24*(z-43),width,72);
+        const suit=min(briefs(p,true),max(min(1085-y,160-abs(p.x)),tank(p,'imogen')),-waist);
+        const thigh=min(5-abs(y-706),abs(p.x)-1);
+        const tab=min(6-abs(z-38-.11*(y-706)),y-706,905-y,abs(p.x)-120);
+        return max(suit,thigh,tab);
     }
 };
 
@@ -83,22 +89,23 @@ const prints={
         float stripe=max(abs(q.y)-.3, max(abs(q.x)-.37,abs(fract(q.x*4.+.5)-.5)*.25-.064));
         float ink=1.-smoothstep(-.018,.025+min(.19,fwidth(stripe)),stripe);
         ink*=.55+.45*smoothstep(0.,6.,abs(p.y-800.));
+        ink*=.45+.55*smoothstep(0.,5.,abs(p.x)-18.+.18*abs(p.y-766.));
         diffuseColor.rgb*=1.-.33*ink;
         roughnessFactor=mix(roughnessFactor,.115,ink);
-        diffuseColor.rgb*=1.-.14*(1.-smoothstep(0.,1.4,abs(p.y-966.)));
+        diffuseColor.rgb*=1.-.14*(1.-smoothstep(0.,1.4,abs(p.y-946.-14.*smoothstep(35.,120.,abs(p.x)))));
     `,
     gigi:`
-        float bib=step(1210.+.006*p.x*p.x,p.y)*step(40.,p.z);
-        float mesh=max(bib,step(1116.,p.y)*step(p.y,1127.));
+        float bib=step(1236.+.0018*p.x*p.x,p.y)*step(40.,p.z);
+        float mesh=max(max(bib,step(1116.,p.y)*step(p.y,1127.)),step(70.,abs(p.x))*step(850.,p.y)*step(p.y,950.));
         float weave=.5+.5*cos(p.x*3.)*cos(p.y*3.);
         diffuseColor.rgb+=mesh*vec3(.047,.031,.026)*(.66+.34*weave);
     `,
     imogen:`
-        vec2 uv=vec2(36.*atan(p.x,p.z-28.)/6.2831853,p.y/21.);
+        vec2 uv=vec2(32.*atan(p.x,p.z-28.)/6.2831853,p.y/21.);
         uv.x+=.5*mod(floor(uv.y),2.);
         float d=length(fract(uv)-.5);
         float aa=clamp(fwidth(d),.01,.22);
-        float jewel=(1.-smoothstep(.076-aa,.076+aa,d))*smoothstep(3.,7.,patternPos.w)
+        float jewel=step(780.,p.y)*(1.-smoothstep(.076-aa,.076+aa,d))*smoothstep(3.,7.,patternPos.w)
                     *min(1.,.092/aa);
         float flash=pow(abs(dot(normal,normalize(vec3(.4,.6,.75)))),12.);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.73,.76,.82),jewel);
@@ -123,21 +130,68 @@ function printedMaterial(cut,envMap) {
     return material;
 }
 
+// Shift cut lines along the surface, never the underlying skin. In the
+// shoulder zone measure from each strap centre, at the gusset from x=0.
+// Ease out towards the cups, waistband and the two independent legs.
+function measureCloth(cut,{dx,dy},form,body) {
+    // At the pelvis a local derivative misses the motion of the *opposite*
+    // leg. Track the sagittal seam, then measure each half from that seam.
+    const seam=[];
+    form.points.forEach(({p},id)=>{
+        if(abs(p.x)<2 && p.y>730 && p.y<928)
+            seam.push({p,id,angle:Math.atan2(p.z,900-p.y)});
+    });
+    seam.sort((a,b)=>a.angle-b.angle);
+    const posed=new THREE.Vector3(),centre=new THREE.Vector3(),rest=new THREE.Vector3();
+    function fromSeam(p,ids,w) {
+        const angle=Math.atan2(p.z,900-p.y);
+        let i=1;
+        while(i<seam.length-1 && seam[i].angle<angle) i++;
+        const a=seam[i-1],b=seam[i];
+        const t=THREE.MathUtils.clamp((angle-a.angle)/(b.angle-a.angle),0,1);
+        rest.lerpVectors(a.p,b.p,t);
+        centre.lerpVectors(body.positions[a.id],body.positions[b.id],t);
+        posed.set(0,0,0);
+        for(let j=0;j<3;j++) posed.addScaledVector(body.positions[ids[j]],w.getComponent(j));
+        const length=1000*posed.distanceTo(centre);
+        const ratio=length/max(1,p.distanceTo(rest));
+        return THREE.MathUtils.clamp(ratio,.9,3);
+    }
+    return (p,ids,w)=>{
+        const {x,y,z}=p;
+        if(y<650) return p;
+        const local=a=>a[ids[0]]*w.x+a[ids[1]]*w.y+a[ids[2]]*w.z;
+        const uv=p.clone(),side=Math.sign(x);
+        if(y>1200) {
+            const centre=cut==='nova'?(z<0?92*ramp(1250,1350,y):85):98;
+            const distance=x-side*centre;
+            const weight=ramp(1200,1280,y)*(1-ramp(35,75,abs(distance)));
+            uv.x+=distance*(local(dx)-1)*weight;
+        } else if(y<920) {
+            const weight=ramp(716,750,y)*(1-ramp(810,900,y))*(1-ramp(76,119,abs(x)));
+            if(weight>0) uv.x+=x*(fromSeam(p,ids,w)-1)*weight;
+            if(cut==='imogen') uv.y+=(y-706)*(local(dy)-1)*(1-ramp(8,28,abs(y-706)));
+        } else if(cut==='nova') {
+            uv.y+=(y-1100)*(local(dy)-1)*(1-ramp(46,102,abs(y-1100)));
+        }
+        return uv;
+    };
+}
+
 export function polewear(form,cut,envMap) {
     const material=printedMaterial(cut,envMap);
     material.userData.sticky=cut==='nova';
     const suit=new THREE.Group(), panels=[];
     suit.name=cut;
     function panel(field,offset) {
-        const layer=tailor(form,field,(p,d)=>{
+        const mesh=new THREE.Mesh(new THREE.BufferGeometry(),material);
+        mesh.castShadow=true;
+        suit.add(mesh);
+        panels.push({mesh,field,lift:(p,d)=>{
             // Span the centre front with a little extra ease.
             const bridge=13*(1-ramp(0,55,abs(p.x)))*ramp(1135,1175,p.y)*(1-ramp(1220,1255,p.y))*ramp(83,122,p.z);
             return offset+bridge+.5*(1-ramp(0,3,d));
-        },{bounds:p=>p.y>(cut==='nova'?60:650)});
-        const mesh=new THREE.Mesh(layer.geometry,material);
-        mesh.castShadow=true;
-        suit.add(mesh);
-        panels.push(layer);
+        }});
     }
     panel(cuts[cut],1.85);
     if(cut==='nova') panel(p=>wrap(p,1),3.1);
@@ -145,7 +199,13 @@ export function polewear(form,cut,envMap) {
     function update(poseKey) {
         if (key===poseKey) return;
         const body=form.sample();
-        for(const layer of panels) layer.fit(body);
+        const coordinates=measureCloth(cut,fabricStrain(form,body),form,body);
+        for(const {mesh,field,lift} of panels) {
+            const layer=tailor(form,field,lift,{coordinates,bounds:p=>p.y>(cut==='nova'?60:650)});
+            layer.fit(body);
+            mesh.geometry.dispose();
+            mesh.geometry=layer.geometry;
+        }
         key=poseKey;
     }
     return {suit,material,update};

@@ -202,22 +202,9 @@ button[type=reset] svg { width: 16px; }
     .heading h1 { font-size:.95rem; }
 }
 
-.cuts .nova { grid-column:1 / -1; display:flex; align-items:center; }
-.cuts .nova span {
-    margin-left:auto;
-    padding:2px 8px;
-    background:#a486e025;
-    color:#d5bbff;
-    border-radius:5px;
-    font-size:.75rem;
-}
 .footwear { grid-template-columns:1fr 1fr 1.3fr; }
 #finishes .footwear + fieldset { margin-top:5px; }
 #finishes .footwear + fieldset legend { border:0; padding-top:3px; }
 @media (max-width:720px) {
-    .cuts .nova { padding-inline:6px; }
     .footwear { grid-template-columns:1fr; }
-}
-@media (max-width:520px) {
-    .cuts .nova span { display:none; }
 }

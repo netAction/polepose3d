@@ -1,8 +1,8 @@
 # Beschreibung der Posen
 
-**Aktueller Stand der Galerie.** Die neun Haltungen verwenden Rigify A mit Metallic Wine oder Sport. Dutt und Heels sind optional. Die Messreferenz beschreibt die barfüßige Figur. Ältere Hinweise auf Stiefel und Editor-Kopplungen gelten nicht für diesen Export. Maßgeblich für die neue Geometrie sind [Rig und Messgrundlage](rig-notes.md) und die [Messwerte](rig-reference.json). Die Beschreibungen sind Zielvorgaben und keine Abnahmeberichte.
+**Aktueller Stand der Galerie.** Die Galerie verwendet Rigify A mit Heartbreak, Nova Sticky, Gigi oder Imogen. Dutt, Heels und Overknees sind optional. Die sieben neueren Frames 15–21 sind R1-Prüfstände; die Revision 2 ihrer Vorgaben gilt für neue Lösungen. Die Messreferenz beschreibt die barfüßige Figur. Ältere Hinweise auf Stiefel und Editor-Kopplungen gelten nicht für diesen Export. Maßgeblich für die neue Geometrie sind [Rig und Messgrundlage](rig-notes.md) und die [Messwerte](rig-reference.json). Die Beschreibungen sind Zielvorgaben und keine Abnahmeberichte.
 
-Hier stehen die fachlichen Vorgaben für alle Varianten. Pro Variante einen eigenen Abschnitt mit stabiler ID anlegen. Die Felder unter „Vorlage“ kopieren. Keine Knochenrotationen eintragen. Das Ergebnis muss sich an dieser Beschreibung prüfen lassen, auch wenn ein anderes Rig verwendet wird.
+Hier stehen die fachlichen Vorgaben für alle Varianten. Pro Variante einen eigenen Abschnitt mit stabiler ID anlegen. Die Felder unter „Vorlage“ kopieren. Keine Knochenrotationen eintragen. Jedes unterscheidbare Pflichtmerkmal (z. B. seitenspezifische Streckung, Höhe, Fußstaffelung oder Kontaktstrecke) erhält eine eigene ID, auch wenn mehrere Merkmale zu demselben Körperteil gehören. Bei langen oder breiten Pflichtkontakten kann die maschinenlesbare Ergänzung am Ende der ID-Zeile einen Mindestumfang des Kontaktplans vorgeben: `<!-- preflight: {"contact":{"extent":"long","minCount":1,"side":"L"}} -->`. Diese Anmerkung gehört zur Spezifikation. Das Ergebnis muss sich an dieser Beschreibung prüfen lassen, auch wenn ein anderes Rig verwendet wird.
 
 **Schreibweise.** Links und rechts gehören der Figur. Für Höhen, Richtungen und Winkel immer Bezugspunkt und Bezugsrahmen nennen. Zwischen „muss“, „bevorzugt“, „frei variierbar“ und „unbekannt“ unterscheiden. Ein ausdrücklich freies Körperteil hat keinen Stangenkontakt. „Unbekannt“ ist keine Erlaubnis, eine tragende Fläche zu erfinden. Bei mehreren möglichen Ausführungen die gewählte Variante abgrenzen. Angaben, die entfallen, als solche kennzeichnen.
 
@@ -133,12 +133,12 @@ Revision 1 · statisch · Heels · rechtes Knie oben · linke Hand unten · rech
 
 ### cupid – Cupid
 
-Revision 1 · freihändig mit rechtem Kniehaken und linkem Fuß als Gegenlager
+Revision 2 · freihändig mit rechtem Kniehaken und linkem Fuß als Gegenlager
 
 **Bildgrundlage.** [Gianna Locher, Cupid](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-cupid) zeigt den Kniehaken und den Fußdruck. [POSA 2026 B006, Seite 120](https://www.posaitalia.org/wp-content/uploads/2026/04/POSA-Pole-Sport_2026-2.pdf#page=120) beschreibt das gestreckte untere Bein und die freien Hände. Die Seite, die asymmetrische Armführung und die Ausführung mit Plateau sind für die Figur gewählt.
 
 - **HAKEN** – Die rechte Hüfte liegt höher. Das rechte Knie reicht in der Frontansicht über die Stange hinaus. Oberschenkelrückseite am Knie vor der Achse (+Z), obere Wade dahinter (−Z). Die Pole liegt im Beugewinkel. Der Unterschenkel fällt schräg nach hinten ab. Aus beiden Profilen und von oben prüfen.
-- **FUSS** – Das linke Bein ist bis auf eine kleine Restbeugung gestreckt. Deutlich unter dem Haken drückt die Innenseite des Vorfußes zur Pole. Mit Heels übernimmt die innere Plateaukante den Kontakt. Absatz und rechter Fuß bleiben frei.
+- **FUSS** - Das linke Bein ist bis auf eine kleine Restbeugung gestreckt. Deutlich unter dem Haken besitzt der linke Fuß einen tragenden Gegenkontakt. Barfuß liegt der Vorfuß/die Sohle gemäß Referenz an. Bei Heels/Overknees die tatsächliche lackierte Schuhseite, Plateaukante oder Sohle als Gegenfläche nach Referenz vorab wählen und Fuß-/Knielage separat lösen. Beide Schuhtypen gleiche Soll-Gelenkstellung; Schaftgrip wie nacktes Bein. Nicht die Barfuß-Sohle hinter dem Schuh messen. Absatz und rechter Fuß bleiben frei. <!-- preflight: {"contact":{"extent":"any","minCount":1,"side":"L","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"L"} -->
 - **LINIE / FREI** – Oberkörper aufwärts von der Pole weg, Hüfte in der Diagonale. Rechter Arm frei nach oben, linker Arm nach außen abwärts geöffnet. Hände frei von Pole und Beinen. Kopf, Rumpf, Kleidung und Bühne ohne weitere Kontakte.
 - **Prüfstand** – [Ziele](work/cupid/r1/rigify-a/targets.json) und [Messungen](work/cupid/r1/rigify-a/checks.json).
 
@@ -152,3 +152,150 @@ Revision 1 · invertierter Straddle im Basic Grip
 - **ZUG** – Rechter Griff deutlich höher, Daumenseite oben. Der rechte Ellenbogen bleibt leicht gebeugt und seitlich frei. Griffseiten, Handballen, Fingerfolge und Daumen beider Hände einzeln am Mantel und in Achsrichtung prüfen.
 - **STRADDLE / FREI** – Kopf unterhalb beider Schultern, Becken oben und von der Stange abgesetzt. Beide Beine aus der Hüfte nach außen und etwas zur Pole hin geöffnet. Knie fast gerade, Fußspitzen etwa auf gleicher Höhe. Nur die Hände halten. Beide Beine, Rumpf, Kopf, Kleidung und Schuhe bleiben frei von der Pole und der Bühne.
 - **Prüfstand** – [Ziele](work/ayesha/r1/rigify-a/targets.json) und [Messungen](work/ayesha/r1/rigify-a/checks.json).
+
+
+### chair-spin - Chair Spin
+
+Revision 3 · seitlich an der Pole in Sitzposition · Heels
+
+**Verbindliche Nutzervorgabe (nach Besichtigung von R1).** Der äußere Ellenbogen liegt vor dem Bauch; der innere Arm geht schräg nach oben. Die Rollen werden relativ zur Pole in der gewählten Variante zugeordnet, nicht anhand der alten Frame-Seiten.
+
+- **ARM-INNEN** - Der innere Arm verläuft von der Schulter schräg aufwärts zur Pole. Schulter, Ellenbogen und Handgelenk als getrennte räumliche Ziele festlegen; die Hand greift die Pole. Neigung zur Vertikalen und Beugung aus der Referenz bestimmen.
+- **ARM-AUSSEN** - Der äußere Ellenbogen liegt vor dem Bauch (positive Projektion auf die lokale Vorderachse des Bauchs, vor dessen Oberfläche), ungefähr im Bauch-/Taillenbereich. Nicht hinter dem Rücken, nicht über der Schulter. Unterarm zur Pole; Hand am Mantel. In Bauchquerschnitt und Profil prüfen.
+- **GRIFF-RECHTS-VON-VORN** - Rechte Hand greift von vorne an der Pole (Anmarsch-/Handballenseite im vorab definierten Stangensystem), Daumen oben in Welt-Y; Handfläche, Fingerumschluss und Richtung der Handachse individuell prüfen. Nicht den umgekehrten oder von hinten kommenden Referenzgriff übernehmen. <!-- preflight: {"checkTypes":["gripApproach","gripPolarity"],"checkSide":"R","constraints":{"gripApproach":{"expected":"front"},"gripPolarity":{"expected":"thumb-up"}}} -->
+- **SCHULTER-LINKS** - Die linke Schulter bleibt anatomisch korrekt angehoben, ohne erzwungenen Längsdrall oder Kollaps. Beugeachsen, Schulterblatt-/Schlüsselbeinbewegung, Oberarm-Twist relativ zur kalibrierten Ruhelage, Ellbogenbeugeebene und sichtbare Achselform einzeln prüfen; keine 180°-Verdrehung als Ersatz für den Griff. <!-- preflight: {"checkTypes":["shoulderTwist","shoulderAlignment","shoulderSurface"],"checkSide":"L"} -->
+- **SITZ** - Beide Knie angehoben, Oberschenkel annähernd waagerecht, Unterschenkel abwärts; Beine nahe beieinander. Kein Beinkontakt zur Pole in dieser Variante.
+- **GRIFFE** - Beide Hände haben eigenständigen Griffumschluss. Innere/äußere Rollen und Griffhöhen dürfen nicht vertauscht werden.
+- **FREI** - Kopf, Rumpf, Arme abseits der Hände, Beine, Schuhe und Bühne frei von unzulässigen Durchdringungen; kein Oberarm durch Kopf oder Brust.
+
+**Referenz zur Formenprüfung:** [PoleFreaks](https://www.polefreaks.com/move-from-a-chair-spin/). Vor R3 prüfen, welche Bildvariante exakt zu den beiden Armrollen passt. Seitenwahl und genaue Winkel sind noch festzulegen. [R1-Stand (historisch)](work/chair-spin/r1/rigify-a/checks.json).
+
+### front-hook-spin - Front Hook Spin
+
+Revision 3 · Kniehaken und geschlossene Beinlinie · Heels
+
+**Verbindliche Nutzervorgabe.** Beide Knie gleich hoch, Füße fast aneinander, beide Unterschenkel waagerecht; der innere Arm ist gestreckt und geht senkrecht nach oben an die Pole.
+
+- **SCHULTER-LINKS** - Drehung des linken Oberarms und Achselkontur bei senkrechtem Griff prüfen. Eine gestreckte Linie allein belegt keinen korrekten Schulterwinkel. <!-- preflight: {"checkTypes":["shoulderTwist","shoulderAlignment","shoulderSurface"],"checkSide":"L"} -->
+- **ARM-INNEN-STRECKUNG** - Innerer Ellenbogen an der kalibrierten Streckgrenze.
+- **ARM-INNEN-RICHTUNG** - Hand über der Schulter, direkte Schulter–Ellenbogen–Hand-Linie senkrecht nach oben zur Pole. Zuggriff mit Umschluss.
+- **ARM-AUSSEN** - Der äußere (rechte) Arm verläuft vor der Brust zur Körpermitte und greift die Pole. Ober- und Unterarm einzeln in Brustprofil und Frontansicht prüfen: Ellenbogen/Unterarm sichtbar vor der Brustoberfläche, keine Führung durch Brust oder hinter dem Rücken. Griffhöhe und Beugung aus der passenden Variante bestimmen. <!-- preflight: {"checkTypes":["armTorsoRelation","elbowPosition"],"checkSide":"R"} -->
+- **RUMPF-HINTEN** - Der Rumpf liegt gegenüber dem zur Brustmitte geführten äußeren Arm etwas weiter hinten, sodass der Arm vor der Brust Platz hat. Vorab die lokale Brustvorderachse, Rumpftiefe relativ zur Pole und Mindestabstand für die Armführung bestimmen; nicht den Arm durch ein Verschieben des Ellenbogens in die Brust passend machen. <!-- preflight: {"checkTypes":["torsoPoleDepth","armClearance"]} -->
+- **KNIE-RECHTS-AUSSEN** - Das rechte (äußere) Knie ist nach außen abgespreizt, nicht zur Körpermitte eingedreht. Seitliche Projektion von rechter Hüfte zum rechten Knie auf die anatomische Rechtsachse und Beugeebene getrennt prüfen; Winkel-/Abstandsintervall aus der Referenz. Innerer Kniehaken und gleiche Kniehöhe bleiben erhalten. <!-- preflight: {"checkTypes":["kneeOutward","kneeBendPlane"],"checkSide":"R","constraints":{"kneeOutward":{"minExclusive":0}}} -->
+- **FUESSE-ZUEINANDER** - Die Füße bzw. die vorderen Schuhspitzen zeigen zueinander, nicht parallel in dieselbe Richtung. Für jede Seite die gerichtete Fersen-/Sprunggelenk-zu-Zehen-Achse auf den anderen Fuß projizieren; Richtung und Winkel sowie wirklichen Schuhoberflächenspalt gemeinsam prüfen. <!-- preflight: {"checkTypes":["footConvergenceLeft","footConvergenceRight"],"constraints":{"footConvergenceLeft":{"minExclusive":0},"footConvergenceRight":{"minExclusive":0}}} -->
+- **KNIE-HOEHE** - Beide Kniegelenkzentren auf gleicher Welt-Y-Höhe (Starttoleranz ±15 mm für die Differenz).
+- **HAKEN** - Die Pole liegt in der Beuge des inneren Beins. Kniekehle und Kontaktseite der Wade getrennt prüfen, keine Penetration des Knies oder Schienbeins.
+- **UNTERSCHENKEL-L** - Gerichteter linker Knie–Sprunggelenk-Vektor nahezu horizontal (höchstens 5° gegenüber der Horizontalebene).
+- **UNTERSCHENKEL-R** - Gerichteter rechter Knie–Sprunggelenk-Vektor ebenfalls nahezu horizontal (höchstens 5°). Beide Knie und Fußpositionen gemeinsam lösen.
+- **FUESSE** - Fuß-/Schuhoberflächen fast aneinander; Zielspalt vor dem Lösen festlegen (Startvorschlag 0–20 mm); Abstand zwischen den Sprunggelenkzentren allein genügt nicht. Keine Durchdringung der Schuhe, Absätze und Plateaus.
+- **FREI** - Kopf, Rumpf und freie Beinteile nicht durch Pole oder andere Körperteile. Griff und Haken haben unabhängig prüfbare Flächen.
+
+**Referenz zur Formenprüfung:** [Online Pole Studio](https://www.onlinepolestudio.com/moves/pole/beginner/front-hook-spin/). Die gewählte Variante muss beide waagerechten Unterschenkel zeigen; widersprechende Bilder nicht als Zielvorlage verwenden. [R1-Stand (historisch)](work/front-hook-spin/r1/rigify-a/checks.json).
+
+### fireman-spin - Fireman Spin
+
+Revision 3 · gegenläufige Fußlage und längliche Arm-/Beinkontakte · Heels
+
+**Verbindliche Nutzervorgabe.** Ein Arm ist am Ellenbogen gestreckt, der andere Unterarm hat einen langen Haltepunkt an der Pole. Die Pole wird entlang beider Unterschenkel eingeklemmt. Ein Fuß vor und einer hinter der Pole; der Fuß auf der Seite des gestreckten Arms liegt hinter der Pole.
+
+- **SCHULTER-LINKS** - Die linke Schulter folgt einer durchgehenden Linie ohne zweiten Knick. Schlüsselbein, Achselkontur und Oberarmdrall aus mehreren Richtungen prüfen. <!-- preflight: {"checkTypes":["shoulderTwist","shoulderAlignment","shoulderSurface"],"checkSide":"L"} -->
+- **ARM-LANG** - Gestreckter Ellenbogen, Handgreifkontakt an der Pole; Position und Zugrichtung im Referenzabgleich festlegen. Diese Armseite mit der hinteren Fußseite koppeln.
+- **ARM-ANDERS** - Der andere Unterarm hat eine längliche, zusammenhängende Kontaktfläche am Pole-Mantel; Handkontakt zusätzlich festlegen und eigenständig prüfen. Unterarmlängsachse, Hautseite, Längsanteil am Kontakt, Kontaktverlauf und Schutz von Ellenbogen/Handgelenk vorab spezifizieren. Ein Griff allein oder ein singulärer Mindestabstand am Unterarm reicht nicht. <!-- preflight: {"contact":{"extent":"long","minCount":1,"side":"any","region":"forearm"}} -->
+- **UNTERSCHENKEL-L** - Linker Unterschenkel berührt die Pole über einen langen Abschnitt. <!-- preflight: {"contact":{"extent":"long","minCount":1,"side":"L"}} -->
+- **UNTERSCHENKEL-R** - Rechter Unterschenkel berührt die Pole über einen langen Abschnitt. <!-- preflight: {"contact":{"extent":"long","minCount":1,"side":"R"}} -->
+- **BEINE-KLEMME** - Ein Unterschenkel auf der Vorder-, einer auf der Rückseite der vorab festgelegten Stangen-Trennebene. In mehreren Höhenquerschnitten einschließende Klemmung, überlappende Kontaktstrecke, erlaubte Nachgiebigkeit und freie Knie prüfen. Die Pole darf weder durch einen Knochen noch durch ein Bein hindurchlaufen. <!-- preflight: {"pair":{"minCount":1,"mode":"overlap","members":["UNTERSCHENKEL-L","UNTERSCHENKEL-R"]}} -->
+- **FUSS-PAAR** - Ein Fuß vor, ein Fuß hinter der Stange. <!-- preflight: {"roleRelation":{"kind":"different","roles":["frontFoot","rearFoot"]}} -->
+- **FUSS-KONTAKT-L** - Großflächiger tragender Kontakt des linken Fußes mit Mindestbreite und Mindestfläche zur Pole: barfuß an der referenzgemäßen Fußoberfläche; bei Heels und Overknees an der tatsächlichen äußeren Schuhoberfläche (Sohle, Plateauseite oder griffige Oberseite nach Referenz). Fußstellung, Zehenrichtung, Mantelseite, Kontaktspalt und Kontaktfunktion für jede Schuhvariante vorab festlegen. Der Fußkontakt darf nicht durch bloßen Wadenkontakt ersetzt werden; Platte/Absatz nicht durch die Pole führen. <!-- preflight: {"contact":{"extent":"patch-or-long","broad":true,"minCount":1,"side":"L","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"L"} -->
+- **FUSS-KONTAKT-R** - Großflächiger tragender Kontakt des rechten Fußes mit Mindestbreite und Mindestfläche zur Pole: barfuß an der referenzgemäßen Fußoberfläche; bei Heels und Overknees an der tatsächlichen äußeren Schuhoberfläche (Sohle, Plateauseite oder griffige Oberseite nach Referenz). Fußstellung, Zehenrichtung, Mantelseite, Kontaktspalt und Kontaktfunktion für jede Schuhvariante vorab festlegen. Der Fußkontakt darf nicht durch bloßen Wadenkontakt ersetzt werden; Platte/Absatz nicht durch die Pole führen. <!-- preflight: {"contact":{"extent":"patch-or-long","broad":true,"minCount":1,"side":"R","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"R"} -->
+- **ARM-FUSS-KOPPLUNG** - Die anatomische Seite des hinteren Fußes ist dieselbe wie die des gestreckten Arms. Diese Zuordnung in beiden Projektionen und numerisch prüfen. Die anderen Seiten sind gekoppelt; bei Spiegelung das gesamte Paar spiegeln. <!-- preflight: {"roleRelation":{"kind":"same","roles":["straightArm","rearFoot"]}} -->
+- **SCHUHE** - Drei separat geprüfte Ausführungen: bare Fußkontakte / Heels-Schuhkontakte / Overknees-Schuhkontakte. Heels und Overknees haben dieselbe Soll-Gelenkstellung und Fuß-/Schuhkontakte; der Stiefelschaft ersetzt die nackte Haut mit derselben angenommenen Griffigkeit. Geometrie des sichtbaren Schafts separat prüfen. Keine Verkürzung der langen Unterschenkelkontakte, kein Verlust der Fußkontakte, keine Durchdringung von Absatz, Plateau oder Gegenbein.
+- **FREI** - Kopf frei von den Oberarmen; Körper und Bühne frei von unzulässigen Durchdringungen. Die beiden Beinkontakte und der Unterarmkontakt bleiben gleichzeitig bestehen.
+
+**Referenz zur Formenprüfung:** [Super Fly Honey](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-fireman). Die R1-Variante mit beiden Knöcheln als einzigen Beinkontakten und zwei gebeugten Armen ist nicht zulässig. [R1-Stand (historisch)](work/fireman-spin/r1/rigify-a/checks.json).
+
+### crucifix - Crucifix
+
+Revision 3 · aufrecht, zur Pole gewandt · Heels
+
+**Verbindliche Nutzervorgabe.** Gesicht zur Pole. Ein Fuß vor und ein Fuß hinter der Pole. Beide unteren Unterschenkel und beide Oberschenkel bilden lange Kontaktflächen.
+
+- **GESICHT** - Gesicht zur Pole (lokale Gesichts-Vorderachse in Richtung der Stange); Kopf und Rumpf nicht von der Kameraorientierung ableiten. Die Körperausrichtung in der Referenz prüfen. Keine Kopfpenetration.
+- **FUSS-PAAR** - Ein Fuß vor, ein Fuß hinter der Pole; anatomische Seiten und Trennebene vor der Lösung fixieren. Fußpositionen allein beweisen die Klemmung nicht. <!-- preflight: {"roleRelation":{"kind":"different","roles":["frontFoot","rearFoot"]}} -->
+- **FUSS-KONTAKT-L** - Großflächiger tragender Kontakt des linken Fußes mit Mindestbreite und Mindestfläche zur Pole: barfuß an der referenzgemäßen Fußoberfläche; bei Heels und Overknees an der tatsächlichen äußeren Schuhoberfläche (Sohle, Plateauseite oder griffige Oberseite nach Referenz). Fußstellung, Zehenrichtung, Mantelseite, Kontaktspalt und Kontaktfunktion für jede Schuhvariante vorab festlegen. Der Fußkontakt darf nicht durch bloßen Wadenkontakt ersetzt werden; Platte/Absatz nicht durch die Pole führen. <!-- preflight: {"contact":{"extent":"patch-or-long","broad":true,"minCount":1,"side":"L","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"L"} -->
+- **FUSS-KONTAKT-R** - Großflächiger tragender Kontakt des rechten Fußes mit Mindestbreite und Mindestfläche zur Pole: barfuß an der referenzgemäßen Fußoberfläche; bei Heels und Overknees an der tatsächlichen äußeren Schuhoberfläche (Sohle, Plateauseite oder griffige Oberseite nach Referenz). Fußstellung, Zehenrichtung, Mantelseite, Kontaktspalt und Kontaktfunktion für jede Schuhvariante vorab festlegen. Der Fußkontakt darf nicht durch bloßen Wadenkontakt ersetzt werden; Platte/Absatz nicht durch die Pole führen. <!-- preflight: {"contact":{"extent":"patch-or-long","broad":true,"minCount":1,"side":"R","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"R"} -->
+- **OBERSCHENKEL-L** - Linker Oberschenkel mit länglichem, zusammenhängendem Polekontakt. Mediale bzw. referenzgemäß zugewandte Weichteilfläche, Länge, Richtung und Klemmung im Querschnitt bestimmen. Schambein und Knochenflächen frei von Druck. <!-- preflight: {"contact":{"extent":"long","minCount":1,"side":"L"}} -->
+- **OBERSCHENKEL-R** - Rechter Oberschenkel mit eigenem länglichen Polekontakt und denselben Prüfarten. <!-- preflight: {"contact":{"extent":"long","minCount":1,"side":"R"}} -->
+- **UNTERSCHENKEL-L** - Unterer Abschnitt des linken Unterschenkels mit langer Kontaktstrecke. Beginn/Ende in anatomischen Segmentkoordinaten und Gegenflächen vorab definieren. <!-- preflight: {"contact":{"extent":"long","minCount":1,"side":"L"}} -->
+- **UNTERSCHENKEL-R** - Unterer Abschnitt des rechten Unterschenkels mit langer Kontaktstrecke, separat prüfen. <!-- preflight: {"contact":{"extent":"long","minCount":1,"side":"R"}} -->
+- **BEINE-KLEMME** - Gegenkontakte der unteren Unterschenkel und der Oberschenkel sowie überlappende Achsenstrecken nach Referenz bestimmen. Keine Klemmung ausschließlich an den oberen Waden.
+- **ARME** - Freihändig, beide Arme auf Schulterhöhe seitwärts und annähernd gestreckt, offene Hände; keine zusätzlichen Griffe. Neigungswinkel des Rumpfs und Kniebeugung nach der passenden Referenz wählen, damit alle vier Beinflächen zugleich tragen.
+- **FREI** - Schuhe dürfen die vorgesehenen Flächen unterstützen, nicht durch Pole oder Gegenbein clippen; Kopf, Körper außerhalb der vorgesehenen Beinflächen und Bühne frei.
+
+**Referenz zur Formenprüfung:** [Studio Pole](https://www.studiopole.com.au/pole-levels). Die bisherige Körperrichtung mit dem Rücken zur Pole ist für R3 ausgeschlossen. [R1-Stand (historisch)](work/crucifix/r1/rigify-a/checks.json).
+
+### inverted-crucifix - Inverted Crucifix
+
+Revision 3 · invertiert, zur Pole gewandt · Heels
+
+**Verbindliche Nutzervorgabe.** Knie leicht gebeugt, damit beide Waden und beide Oberschenkel große Kontaktflächen haben. Gesicht zur Pole.
+
+- **GESICHT** - Kopf unter Becken und Schultern; lokale Gesichts-Vorderachse zeigt zur Pole, unabhängig von oben/unten in der Kamera. Gesicht und Dutt bleiben außerhalb der Stange. Nicht lediglich den alten Rücken-zur-Pole-Frame bzw. den aufrechten Crucifix umdrehen.
+- **KNIE-L** - Linkes Knie leicht gebeugt; nicht bis zur Streckgrenze durchdrücken. Beugung und Beugeebene aus der referenzkonformen Klemmposition bestimmen (Startvorschlag 5–25° ab Streckung; keine endgültige Winkelfestlegung ohne Referenz/Flächenprüfung).
+- **KNIE-R** - Rechtes Knie ebenfalls leicht gebeugt; unabhängig prüfen. Beide Kniebeugungen müssen die geforderten Kontaktstrecken gleichzeitig ermöglichen.
+- **OBERSCHENKEL-L** - Linker Oberschenkel bildet einen großen, flächigen bzw. länglichen Kontaktbereich an der Pole. Umfangsseite, Streckenanteil, Druckgrenzen und gegenseitige Klemmung in mehreren Querschnitten definieren und prüfen. <!-- preflight: {"contact":{"extent":"patch-or-long","minCount":1,"side":"L","broad":true}} -->
+- **OBERSCHENKEL-R** - Rechter Oberschenkel bildet einen eigenen großen Kontaktbereich; dieselben Kriterien unabhängig prüfen. <!-- preflight: {"contact":{"extent":"patch-or-long","minCount":1,"side":"R","broad":true}} -->
+- **WADE-L** - Linke Wade mit großer Kontaktfläche; nicht nur punktuell am oberen Rand. Vorab Mindestanteil an Kontaktlänge/-fläche definieren; Haut bzw. griffiger Schaft bei Overknees. <!-- preflight: {"contact":{"extent":"patch-or-long","minCount":1,"side":"L","broad":true}} -->
+- **WADE-R** - Rechte Wade mit eigener großer Kontaktfläche und gleicher Prüfart. <!-- preflight: {"contact":{"extent":"patch-or-long","minCount":1,"side":"R","broad":true}} -->
+- **FUSS-PAAR** - Die Fußstaffelung relativ zur Pole entsprechend der invertierten Referenz und Nutzeranforderung vorab bestimmen; beide Füße bilden getrennte Gegenkontakte. Keine ausschließlich an Oberschenkeln/Waden getragene Lösung.
+- **FUSS-KONTAKT-L** - Großflächiger tragender Kontakt des linken Fußes mit Mindestbreite und Mindestfläche zur Pole: barfuß am linken Fußrücken zwischen Sprunggelenk und Zehenansatz (Rist, keine Innenkante oder Sohle); bei Heels und Overknees am festen Schuhkörper. Riemen und Schaft allein genügen nicht. Fußstellung, Zehenrichtung, Mantelseite, Kontaktspalt und Kontaktfunktion für jede Schuhvariante vorab festlegen. Der Fußkontakt darf nicht durch bloßen Wadenkontakt ersetzt werden; Platte/Absatz nicht durch die Pole führen. <!-- preflight: {"contact":{"extent":"patch-or-long","broad":true,"minCount":1,"side":"L","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"L"} -->
+- **FUSS-KONTAKT-R** - Großflächiger tragender Kontakt des rechten Fußes mit Mindestbreite und Mindestfläche zur Pole: barfuß am rechten Gegenfuß; bei Heels und Overknees am festen Schuhkörper. Riemen und Schaft allein genügen nicht. Fußstellung, Zehenrichtung, Mantelseite, Kontaktspalt und Kontaktfunktion für jede Schuhvariante vorab festlegen. Der Fußkontakt darf nicht durch bloßen Wadenkontakt ersetzt werden; Platte/Absatz nicht durch die Pole führen. <!-- preflight: {"contact":{"extent":"patch-or-long","broad":true,"minCount":1,"side":"R","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"R"} -->
+- **ARME** - Freihändig, offene seitliche Streckung wie beim gewünschten Crucifix; keine zusätzliche Handstütze, sofern die Referenz dies bestätigt.
+- **FREI** - Abstand Kopf/Dutt zur Bühne, keine unzulässigen Durchdringungen. Fußstaffelung relativ zur Pole aus der invertierten Referenz bestimmen, nicht aus R1 übernehmen.
+
+**Referenz zur Formenprüfung:** [Super Fly Honey](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-inverted-crucifix). [R1-Stand (historisch)](work/inverted-crucifix/r1/rigify-a/checks.json).
+
+### chopper - Chopper (Inverted V)
+
+Revision 4 · Fotostudie mit zwei Griffen und gestreckten Armen
+
+[Messpunkte und Quellen](work/chopper/r4/photos.json) · [Fotovergleich](work/chopper/r4/index.html). Die Profilachse steht horizontal senkrecht zur Verbindung der Hüftgelenke. Die Stangenmitte ist der Nullpunkt. Die Kopfseite hat negative Werte. Beide Seiten der Figur immer getrennt messen.
+
+- **ARM-L** - Linker Arm gestreckt, Ellenbogen unter 5° Beugung. Linke Hand greift oben.
+- **ARM-R** - Rechter Arm gestreckt, Ellenbogen unter 5° Beugung. Rechte Hand greift unten.
+- **GRIFF-L** - Finger und Daumen der linken Hand umschließen die Pole. <!-- preflight: {"contact":{"extent":"any","minCount":1,"side":"L","region":"hand"}} -->
+- **GRIFF-R** - Rechte Hand mit eigenem Kontakt, kein Schnitt zwischen den Griffen. Unterarm und Mittelhand bilden eine möglichst gerade Linie. <!-- preflight: {"contact":{"extent":"any","minCount":1,"side":"R","region":"hand"}} -->
+- **RUMPF** - Im Profil fällt die Linie von der Hüftmitte zur Schultermitte grob 45° ab. Becken und Brustkorb ähnlich neigen, ohne Hohlkreuz oder Knick in der Lendenwirbelsäule. Bauch nach oben, Kopf und Gesäß auf verschiedenen Seiten der Pole.
+- **BLICK-WEG** - Gesicht nach oben und von der Pole weg. <!-- preflight: {"checkTypes":["headFacing"],"constraints":{"headFacing":{"minExclusive":90,"max":180}}} -->
+- **KNIE-LINIE-KOPFSEITE** - Beide Kniezentren müssen in der Profilprojektion jenseits der kopfseitigen Stangenkante liegen. Eine Verschiebung zum Kopf relativ zur Hüfte allein genügt nicht. <!-- preflight: {"checkTypes":["kneeLineHeadward"],"constraints":{"kneeLineHeadward":{"minExclusive":0}}} -->
+- **FUESSE** - Beine lang und frei, Grätsche etwa 110°. Im Profil liegen die Füße grob über dem Kopf. Höhe und horizontalen Versatz je Seite prüfen.
+- **SCHRITT-POLE** - Schritt nahe an der Pole ohne Druck auf das Schambein. <!-- preflight: {"checkTypes":["pelvisPoleProximity"]} -->
+- **ARME-AM-KOERPER-L** - Linker Ellenbogen am Rumpf. Brust und Oberarm auf Überschneidungen prüfen. <!-- preflight: {"checkTypes":["armTorsoRelation","armClearance"],"checkSide":"L"} -->
+- **ARME-AM-KOERPER-R** - Rechter Ellenbogen am Rumpf. Brust und Oberarm auf Überschneidungen prüfen. <!-- preflight: {"checkTypes":["armTorsoRelation","armClearance"],"checkSide":"R"} -->
+- **TAILLE** - Rechte Taille seitlich an der Stange. <!-- preflight: {"contact":{"extent":"any","minCount":1,"side":"R","region":"waist"}} -->
+- **UNTERARM-R** - An derselben Höhe liegt der rechte Unterarm auf der gegenüberliegenden Seite des Mantels. <!-- preflight: {"contact":{"extent":"any","minCount":1,"side":"R","region":"forearm"}} -->
+
+### butterfly - Butterfly
+
+Revision 3 · invertiert, innerer Fuß hinter der Pole und innerer Griff unterhalb des Oberschenkels · Heels
+
+**Verbindliche Nutzervorgabe.** Linker Fuß oben hinter der Pole mit eigenem Fußkontakt und zusätzlichem Wadenkontakt; linke Hand unter dem linken Oberschenkel an der Pole, Ellenbogen gestreckt.
+
+- **FUSS-KONTAKT-L** - Barfuß liegt der linke Fuß an, mit Heels oder Overknees der feste Schuhkörper. Schaft und Wade separat messen. <!-- preflight: {"contact":{"extent":"any","minCount":1,"side":"L","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"L"} -->
+- **FUSS-INNEN-HINTEN** - Der innere Fuß liegt auf der Rückseite der vorab festgelegten Stangen-Trennebene.
+- **FUSS-INNEN-OBEN** - Der innere Fuß liegt oben; relative Höhen zum inneren Knie und zu den Rumpflandmarken für die invertierte Variante aus der Referenz festlegen.
+- **WADE-INNEN** - Die innere Wade hat einen Pflichtkontakt. Die Pole muss an der richtigen Wade anliegen, nicht durch den Oberschenkel oder Unterschenkel hindurchlaufen. Ausgehend von der Referenz Knie-/Fußlage, Beugeebene und weitere etwaige Kontaktflächen am Knie definieren. <!-- preflight: {"contact":{"extent":"any","minCount":1,"side":"innerLeg","region":"calf"}} -->
+- **GRIFF-INNEN-HOEHE** - Die linke Hand greift unter dem linken Oberschenkel. An der Pole muss die Oberkante der Finger unter der Unterseite des Oberschenkels liegen. Welt-Y der Oberflächen vergleichen und einen Schnitt der Hand mit dem Bein ausschließen.
+- **ARM-VORNE** - Der Oberkörper neigt sich deutlich nach unten. Der linke Arm verläuft vor dem Körper nach oben zur Pole. Das linke Bein führt außen um die Hand. Oberhalb des Griffs den Verlauf des Oberschenkels und den Wadenkontakt prüfen. Oberarm und Unterarm gegen die Körpervorderseite und gegen das gehakte Bein prüfen. <!-- preflight: {"checkTypes":["armTorsoRelation","armClearance"],"checkSide":"L"} -->
+- **ELLENBOGEN-INNEN** - Innerer Ellenbogen an der kalibrierten Streckgrenze.
+- **SEITENKOPPLUNG** - Hand, Knie und Fuß der inneren Seite sind gleichseitig und fest gekoppelt. <!-- preflight: {"roleRelation":{"kind":"same","roles":["innerArm","innerLeg"]}} -->
+- **ARM-AUSSEN** - Äußerer Arm greift getrennt an der Pole; Position, Polarität und Beugung aus einer Referenz mit der verlangten oberen inneren Hand ableiten. R1-Zuordnung (innerer Stützgriff weit unten) ist ausgeschlossen.
+- **OBERSCHENKEL-INNEN-OBEN** - Der innere Oberschenkel verläuft von der Hüfte schräg nach oben: Welt-Y(Knie) > Welt-Y(Hüfte) mit deutlicher positiver Steigung und horizontaler Komponente. Den gerichteten Hüfte→Knie-Vektor prüfen, nicht die Lage des Fußes oder der Wade; Winkelbereich aus der Referenz vor dem Lösen festlegen. <!-- preflight: {"checkTypes":["thighElevation"],"checkSide":"innerLeg","constraints":{"thighElevation":{"minExclusive":0,"maxExclusive":90}}} -->
+- **OBERSCHENKEL-AUSSEN-OBEN** - Der äußere Oberschenkel verläuft ebenfalls schräg aufwärts; dieselbe unabhängige Richtungsprüfung auf der äußeren Seite. Kein nach unten zeigender Oberschenkel, auch wenn Fuß/Kniehaken passen. <!-- preflight: {"checkTypes":["thighElevation"],"checkSide":"opposite:innerLeg","constraints":{"thighElevation":{"minExclusive":0,"maxExclusive":90}}} -->
+- **BEIN-AUSSEN** - Äußeres Bein lang nach außen/hinten in der invertierten Position. Knie nahezu gestreckt; Höhe und Richtung nach Referenz. Kein Kontakt am freien Bein.
+- **FREI** - Kopf, Rumpf und übrige Beinbereiche von der Pole abgesetzt; Haken, Hand und Wade berühren sich nur wie vorgesehen. Beide Schuhvarianten frei von unzulässigen Durchdringungen.
+
+**Referenzen zur Formenprüfung:** [PolePlace](https://watch.poleplace.com/programs/butterfly-normal-grip), [The Pole Dancer](https://thepoledancer.com/tutorials/how-to-effortless-butterfly/). Nur die Variante mit oberem, gestrecktem innerem Arm und innerem Fuß auf der Rückseite verwenden. [R1-Stand (historisch)](work/butterfly/r1/rigify-a/checks.json).
+
+---
+
+Bei den sieben korrigierten Einträgen gilt **R3** als neue Spezifikation; für Cupid gilt R2. Die alten Frames und R1-/R2-Berichte sind historische Prüfstände, keine Freigabe der aktuellen Vorgaben. Neue Läufe pro Schuhvariante beginnen mit dem Vorabgleich. Referenzlinks sind Suchansätze, keine bereits verifizierten Bildbelege für die korrigierten Varianten. Nutzervorgaben haben Vorrang. Genaue Richtungen, Winkel, Flächenanteile, Seitenwahl und Ausstattungsvarianten vor der IK fixieren.

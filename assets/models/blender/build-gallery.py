@@ -54,7 +54,7 @@ def bend(start,end,hint,a,b):
     elbow=start+along*v+math.sqrt(max(0,a*a-along*along))*(plane-plane.dot(v)*v).normalized()
     return elbow-start,start+v*dist-elbow
 
-def arm(s,height,radial,hint,down=False,roll=0):
+def arm(s,height,radial,hint,down=False,roll=0,grip=None):
     # Use Peter Pan's calibrated hand, reflected across the body's sagittal
     # plane for the opposite side. Move the entire grip around the axis.
     flip = I if s=='L' else Matrix.Diagonal((-1,1,1))
@@ -62,8 +62,13 @@ def arm(s,height,radial,hint,down=False,roll=0):
     in_plane=transform @ handle
     rot=align(Z,(in_plane.x,in_plane.y,0),Z,web((radial[0],0,radial[1]))) @ transform
     target=rot @ handle
-    target.z=height
     p=point('upper_arm.'+s)
+    if grip:
+        target,rot=grip(target,rot)
+        # Recompute reach after tilting the grip around the fingers.
+        a,b=[pb[k+'_fk.'+s].bone.length*1000 for k in ('upper_arm','forearm')]
+        height=p.z+math.sqrt(a*a+b*b+2*a*b*math.cos(math.radians(3))-(p.x-target.x)**2-(p.y-target.y)**2)
+    target.z=height
     u,v=bend(p,target,web(hint),*[pb[k+'_fk.'+s].bone.length*1000 for k in ('upper_arm','forearm')])
     limb(s,True,u,v,roll,rot @ template['hand_fk'] @ flip)
     for k in digits:
@@ -149,12 +154,228 @@ def ayesha():
     pb['root'].matrix=R(Z,49).to_4x4() @ pb['root'].matrix
     update()
 
+
+def chair():
+    start((-390,1000,0),(1,-.22,0),(.22,1,0),(1,-.25,0),(.25,1,0),(-8,24))
+    leg('L',(52,10,395),(-25,-375,-10))
+    leg('R',(-52,-8,395),(25,-375,-12))
+    arm('L',1110,(.5,.8660254),(-257.7,1376.6,268.9),True)
+    arm('R',1820,(-1,0),(-559.4,1697.1,-220.5))
+
+def front_hook():
+    start((-290,1115,213.5),(.49,-.14,-.86),(.14,1,.08),(.1,-.20,-.98),(.18,1,.10),(-9,24))
+    leg('L',(381,90,-84),(-144,-200,-290))
+    leg('R',(-75,-376,100),(30,-60,-374))
+    arm('L',1320,(-1,0),(-387.7,1480.2,27.8),True)
+    arm('R',1930,(-1,.65),(-245,1850,500))
+
+def fireman():
+    start((0,1170,-342),(1,0,0),(0,1,-.12),(1,0,0),(0,1,-.12),(-20,20))
+    leg('L',(-12,-249,330),(-31,-380,2))
+    leg('R',(12,-238,335),(31,-380,-2))
+    arm('L',1810,(.63,-.78),(450,1530,-340))
+    arm('R',1960,(-.63,-.78),(-400,1800,-200))
+
+def cross_arms():
+    for s,sign in [('L',1),('R',-1)]:
+        limb(s,True,web((sign*250,0,12)),web((sign*238,-3,19)))
+
+def crucifix(invert=False):
+    start((0,1250,150),(1,0,0),(0,1,.10),(1,0,0),(0,1,.20))
+    leg('L',(-27,-380,-130),(-6,-352,-144))
+    leg('R',(26.4,-380,-130),(6,-350,-155))
+    cross_arms()
+    if invert:
+        pb['root'].matrix=Matrix.Translation(Z*2.85) @ R(X,180).to_4x4() @ pb['root'].matrix
+        update()
+
+def inv_crucifix(): crucifix(True)
+
+
+def butterfly():
+    start((-245,1650,42.4),(0,0,1),(-.38,-1,0),(0,0,1),(-.38,-1,0),(18,15))
+    leg('L',(381,90,-84),(-144,-200,-290))
+    long_leg('R',(-590,345,-125),(-295,182,-64))
+    split_grip('L',(-.81,.59),(-330,920,130),True,5)
+    split_grip('R',(-.85,-.53),(-400,1430,-265),False,43)
+
+# R2: revised pose identity. The historic R1 samples remain as hidden rollback frames.
+def radial_at(s):
+    p=xyz(point('upper_arm.'+s))
+    return (p[0],p[2])
+
+def chair_r2():
+    start((-315,1000,-45),(.85,-.13,-.53),(.12,1,.04),(.8,-.13,-.59),(.10,1,.04),(-10,14))
+    leg('L',(215,10,335),(5,-375,-10))
+    leg('R',(185,-8,355),(-5,-375,-12))
+    split_grip('L',(-1,-.45),(-30,1600,-80),False,15)
+    arm('R',1184.0643840285188,(math.cos(2.0636225846331024),math.sin(2.0636225846331024)),(-421.57572524513523,1229.699698555437,444.17314433775323),True,-5.18112076411116)
+
+def horiz_leg(s,foot_xz,knee_y,hint_xz):
+    # A horizontal lower leg imposes equal knee and ankle height. Intersect
+    # the projected thigh-reach circle with the shin-reach circle in XZ.
+    p=point('thigh.'+s)
+    h=web((xyz(p)[0],knee_y,xyz(p)[2]))
+    end=web((foot_xz[0],knee_y,foot_xz[1]))
+    a,b=[pb[k+'_fk.'+s].bone.length*1000 for k in ('thigh','shin')]
+    projected=math.sqrt(a*a-(p.z-h.z)**2)
+    u,v=bend(h,end,web((hint_xz[0],knee_y,hint_xz[1])),projected,b)
+    limb(s,False,h+u-p,v)
+
+def front_hook_r2():
+    x,z,yaw,delta,phi,psi,dx,dz=(-252.20934560119372,111.5832598384353,18.62591845846547,261.66926321176277,-.33628650088420625,-2.0508253781413397,-102.47176292709796,50.92212000155146)
+    t=math.radians(yaw)
+    start((x,1160,z),(math.cos(t),0,math.sin(t)),(.10,1,0),(1,-.1,-.24),(.24,1,.01),(14,7))
+    # Both knees share one height, both shins in the world-horizontal plane.
+    p=point('thigh.L')
+    a,b=[pb[k+'_fk.L'].bone.length*1000 for k in ('thigh','shin')]
+    h=math.sqrt(a*a-delta*delta)
+    u=web((h*math.cos(phi),-delta,h*math.sin(phi)))
+    v=web((b*math.cos(psi),0,b*math.sin(psi)))
+    limb('L',False,u,v)
+    f=xyz(point('foot.L'))
+    horiz_leg('R',(f[0]+dx,f[2]+dz),xyz(p+u)[1],(-90,330))
+    split_grip('L',radial_at('L'),(-70,1800,120),False,2.4)
+    arm('R',1355.5864197530857,(math.cos(2.9959327846364876),math.sin(2.9959327846364876)),(-271.8124142661179,1303.5253772290803,359.36556927297676),True,1.2671467764060362)
+
+def upright_leg(s, kx,kz,fx,fz):
+    p=point('thigh.'+s)
+    a,b=[pb[k+'_fk.'+s].bone.length*1000 for k in ('thigh','shin')]
+    h=xyz(p)
+    u=V((kx-h[0],0,kz-h[2]))
+    v=V((fx-kx,0,fz-kz))
+    u.y=-math.sqrt(a*a-u.length_squared)
+    v.y=-math.sqrt(b*b-v.length_squared)
+    limb(s,False,web(u),web(v))
+
+def fireman_r2():
+    yaw=math.radians(29.691291669525768)
+    start((-44.794614431752194,1170,-263.369663810299),(math.cos(yaw),0,math.sin(yaw)),(0,1,.09759611211127589),(1,0,-.28),(0,1,.04),(-14,18))
+    upright_leg('L',92.1905745756487,19.397322366170116,42.77924804939818,-25.033345184011083)
+    upright_leg('R',-45.008282048639416,-29.26936366634733,-46.07413187140435,29.45642368721964)
+    split_grip('L',(.55,-.84),(190,1750,-160),False,2.4)
+    arm('R',1848.229683642532,(math.cos(-2.9716797759153266),math.sin(-2.9716797759153266)),(-13.755935420122213,1607.229683642532,-72.52066496252567),False,6.295729835581438)
+
+def crucifix_r2(invert=False):
+    # Face the pole; stagger the two lower legs in depth.
+    yaw=math.radians(4.11117373880721)
+    start((-7.839000210473646,1250,-131.0),(math.cos(yaw),0,math.sin(yaw)),(0,1,-.35106189011293454),(1,0,0),(0,1,-.35106189011293454))
+    upright_leg('L',70.94148578413126,11.170785397922607,41.73944295965626,-25.07410403250789)
+    upright_leg('R',-65.27215604055465,49.35219938810056,-52.98707750573064,48.653762353807906)
+    cross_arms()
+    if invert:
+        pb['root'].matrix=Matrix.Translation(Z*2.85) @ R(X,180).to_4x4() @ pb['root'].matrix
+        update()
+
+def inv_crucifix_r2(): crucifix_r2(True)
+
+
+def butterfly_r2():
+    x,z,yaw,kx,kz,fx,fz=(-189.90638731921635,100.18840826493732,20.376185010714106,92.11999708747345,110.074024983053,82.50748258187807,-104.3184218175551)
+    t=math.radians(yaw)
+    start((x,1590,z),(0,0,1),(-.42,-.9,0),(0,0,1),(-.70,-.714,0),(12,12))
+    p=xyz(point('thigh.L'))
+    a,b=[pb[k+'_fk.L'].bone.length*1000 for k in ('thigh','shin')]
+    u=V((kx-p[0],0,kz-p[2]));v=V((fx-kx,0,fz-kz))
+    u.y=-math.sqrt(a*a-u.length_squared);v.y=math.sqrt(b*b-v.length_squared)
+    limb('L',False,web(u),web(v))
+    long_leg('R',(-520,435,-180),(-260,225,-88))
+    split_grip('L',(-1,-.10),(-230,1430,390),False,2.4)
+    split_grip('R',(-.86,-.5),(-420,1160,-180),True,8)
+
+# R3: use the calibrated upright grip on both sides. The elbow plane of
+# elevated arms follows the raised shoulder girdle, including near extension.
+def chair_r3():
+    start((-315,1000,-45),(.85,-.13,-.53),(.12,1,.04),(.8,-.13,-.59),(.10,1,.04),(29,0))
+    leg('L',(215,10,335),(5,-375,-10))
+    leg('R',(185,-8,355),(-5,-375,-12))
+    split_grip('L',(-1,-.45),(-90,1650,-410),False,12)
+    arm('R',1230,(-.60,1),(-410,1190,520))
+
+def front_hook_r3():
+    start((-202.823,1160,-173.443),(.95959,0,.28141),(.10,1,0),(1,-.1,.29),(.18,1,.19),(27,1))
+    leg('L',(49.65,-282.06,282.45),(-13.36,0,-380.12))
+    horiz_leg('R',(-185,-133),xyz(point('shin.L'))[1],(-650,300))
+    split_grip('L',radial_at('L'),(120,1860,-450),False,2.4)
+    arm('R',1500,(-1,.22),(-400,1430,410))
+
+def fireman_r3():
+    fireman_r2()
+    move_abs('shoulder.L',rotation('chest') @ R(Y,-29))
+    update()
+    split_grip('L',(.55,-.84),(340,1750,-410),False,2.4)
+
+def chopper_r4():
+    # Original side study in data/work/chopper/r4. Local +Z points toward
+    # the pelvis, +X across the straddle. Solve from neutral, in mm.
+    # Keep pelvic and thoracic pitch close and share the turn with the shoulders.
+    start((115,1550,187),(1,.06,.04),(0,-1.44,-1),(1,.54,.21),(.32,-1.22,-1))
+    c=rotation('chest')
+    move_abs('neck',c @ R(X,16) @ R(Z,7))
+    move_abs('head',c @ R(X,32) @ R(Z,15))
+    move_abs('shoulder.L',c @ R(Z,-12.5) @ R(Y,26))
+    move_abs('shoulder.R',c @ R(Z,5.5) @ R(Y,-6))
+    update()
+    for s,k in [('L',1),('R',-1)]:
+        long_leg(s,(350*k,-16,-231),(163*k,9,-143))
+
+    def lower_grip(target,rot):
+        # Tilt the entire grip about the middle knuckle, keeping thumb and
+        # fingers together. Offsets in mm align the pads with the cylinder.
+        target.z=0
+        palm=rot @ (template['hand_fk'] @ (pb['f_middle.01.L'].bone.head_local-pb['hand_fk.L'].bone.head_local))
+        palm.z=0
+        axis=R(Z,-26) @ palm.cross(Z).normalized()
+        tilt=R(axis,26)
+        pivot=Z*33
+        wrist=tilt @ (target-pivot)+pivot+target.normalized()+palm.normalized()*14
+        return wrist,tilt @ rot
+
+    split_grip('L',(1,.385),(251,1470,-302),False,3,152)
+    arm('R',None,(-1,-1.69),(-118,1450,55),roll=92,grip=lower_grip)
+    # 90 degrees gives the profile, plus 53 for the initial three-quarter view.
+    pb['root'].matrix=R(Z,143).to_4x4() @ pb['root'].matrix
+    update()
+
+def inv_crucifix_r3(shoes=False):
+    inv_crucifix_r2()
+    # World XYZ in the viewer, then the lower leg correction about the knee.
+    def place(s,x,y,z,kz,kx):
+        foot,shin='foot_fk.'+s,'shin_fk.'+s
+        f=rotation(foot)
+        k=R(X,kx) @ R(-Y,kz)
+        move_abs(shin,k @ rotation(shin))
+        update()
+        move_abs(foot,k @ R(X,x) @ R(Z,y) @ R(-Y,z) @ f)
+        update()
+    if shoes:
+        place('L',10.44,13.99,2.125,-.368,1.411)
+        place('R',-22.56,-15.2,2.82,-.591,2.132)
+    else:
+        place('L',18.34,50.78,15.31,-1.564,-.424)
+
+def butterfly_r3():
+    start((-276,1550,4),(0,0,1),(-.36,-1,0),(0,0,1),(-.38,-1,0),(14,10))
+    move_abs('shoulder.L',rotation('chest') @ R(Z,-32) @ R(Y,-4))
+    move_abs('shoulder.R',rotation('chest') @ R(Z,21) @ R(Y,28))
+    update()
+    leg('L',(372,143,-12),(-22,350,-89))
+    long_leg('R',(-520,435,-180),(-260,225,-88))
+    split_grip('L',(-.47,1),(-390,1320,260),False,4,-94)
+    split_grip('R',(-.34,-1),(-320,910,-390),True,8,90)
+
 scene.frame_set(7)
 record(7)
 gallery = [
     ('Back Hook Spin',hook), ('Hello Boys (Wrist Sit)',wrist),
     ('Forearm Stand',forearm), ('Pole Sit',sit), ('Jasmine',jasmine),
-    ('Cupid',cupid), ('Ayesha',ayesha)
+    ('Cupid',cupid), ('Ayesha',ayesha),
+    ('Chair Spin',chair), ('Front Hook Spin',front_hook), ('Fireman Spin',fireman),
+    ('Crucifix',crucifix), ('Inverted Crucifix',inv_crucifix), ('Chopper',chopper_r4), ('Butterfly',butterfly),
+    ('Chair Spin R2',chair_r2), ('Front Hook Spin R2',front_hook_r2), ('Fireman Spin R2',fireman_r2),
+    ('Crucifix R2',crucifix_r2), ('Inverted Crucifix R2',inv_crucifix_r2), ('Inverted Crucifix R3',inv_crucifix_r3), ('Butterfly R2',butterfly_r2),
+    ('Chair Spin R3',chair_r3), ('Front Hook Spin R3',front_hook_r3), ('Fireman Spin R3',fireman_r3),
+    ('Inverted Crucifix R3 Heels',lambda: inv_crucifix_r3(True)), ('Butterfly R3',butterfly_r3),
 ]
 scene.frame_end = 7 + len(gallery)
 for i,(title,fn) in enumerate(gallery,8):
@@ -163,7 +384,10 @@ for i,(title,fn) in enumerate(gallery,8):
     record(i)
     scene.timeline_markers.new(title,frame=i)
 
+# Matrix assignment can leave unkeyed scale on the controls of the last sample.
+for k in controls: pb[k].scale=(1,1,1)
 scene.frame_set(7)
+output = Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else src.parent
 bpy.ops.object.select_all(action='DESELECT')
 bpy.context.view_layer.objects.active=rig
 rig.select_set(True)
@@ -172,9 +396,9 @@ for obj in scene.objects:
     if obj.name.startswith(body.name+'.eye.'): obj.select_set(True)
 bpy.context.preferences.filepaths.save_version = 0
 bpy.context.preferences.filepaths.file_preview_type = 'NONE'
-bpy.ops.wm.save_as_mainfile(filepath=str(src/'RealisticFemale.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(output / ('blender/RealisticFemale.blend' if output == src.parent else 'RealisticFemale.blend')),compress=True)
 bpy.ops.export_scene.gltf(
-    filepath=str(src.parent/'RealisticFemale.glb'), export_format='GLB', use_selection=True,
+    filepath=str(output/'RealisticFemale.glb'), export_format='GLB', use_selection=True,
     export_def_bones=True, export_animations=True, export_animation_mode='SCENE',
     export_frame_range=True, export_force_sampling=True, export_rest_position_armature=True,
     export_optimize_animation_size=False, export_influence_nb=4, export_materials='EXPORT')

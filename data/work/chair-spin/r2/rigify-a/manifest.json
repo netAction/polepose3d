@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "chair-spin",
+  "revision": "r2",
+  "run": "rigify-a",
+  "status": "blocked",
+  "descriptionSha256": "5257328aa914c59d9c7dd14505a7c500f677d43f6e38831bac4714a7df9daf40",
+  "modelSha256": "5c8169aed1d37a0c9389d7c858756a59f373dc3100a3b7ad9c2dcdaee3a5a8de",
+  "rigReferenceSha256": "0eda98be4e86e7e6fc568bc5f44c79c9e1f6c5ef81083c6629dd7acbddd5761e",
+  "poleContactsSha256": "6509299fe429f0e943c710d5d1890880e3307b5e22f53b26faea0290ea0e83b8",
+  "solverSha256": "40266f4386c71c0d65c97950339146791fc9421a7c88837d3287d6d4ea191bf7",
+  "solver": "mesh-supported two-segment IK / Rigify A",
+  "limitations": "No continuous contact-area, opposing-sector, anatomical twist, garment, shoe-pair triangle or full-reference validation. Preflight draft remains open. Do not equate these measurements with approval."
+}

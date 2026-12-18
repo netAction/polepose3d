@@ -1,4 +1,6 @@
 // Farbe in sRGB, Rauheit, Metallanteil. Die erste Wahl ist jeweils der Startwert.
+import { poseForFootwear } from '../../data/poses.js?v=gallery-r3b';
+
 const palettes = [
     {
         name: 'fabric', label: 'Outfit',
@@ -96,19 +98,19 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
     const form = panel.querySelector('form');
     const toggle = document.querySelector('#toggle');
     const [fabric, shoes, skin, iris, hair] = palettes.map(palette => addPalette(form, palette));
-    const defaults = rig.sport.map(mat => mat.clone());
     let current;
     function update() {
         const cut = form.elements.cut.value;
         heels.release();
-        rig.apply(current, cut);
+        const style=form.elements.footwear.value;
+        const pose=poseForFootwear(current,style);
+        rig.apply(pose, cut);
         rig.skin.setValues(skin());
         const hairColor=hair().color;
         bun.root.visible=form.elements.bunOn.checked;
         bun.setColor(hairColor);
         portrait(Number(form.elements.styleLevel.value),iris().color,hairColor);
-        const style=form.elements.footwear.value;
-        heels.update(current,style!=='bare',shoes().color,style);
+        heels.update(pose,style!=='bare',shoes().color,style);
         const finish = fabric();
         if (rig.outfit) {
             rig.outfit.material.setValues(finish);
@@ -118,14 +120,6 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
             binding.setValues(finish);
             binding.color.multiplyScalar(.6);
             binding.roughness += .07;
-        } else {
-            rig.sport.forEach((mat, i) => {
-                if (form.elements.fabric.value === '0') mat.copy(defaults[i]);
-                else {
-                    mat.setValues(finish);
-                    if (i) mat.color.multiplyScalar(.55);
-                }
-            });
         }
         render();
     }
@@ -135,7 +129,6 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
     function refresh() {
         const preset = {
             wine:['Weinrot · Metallic','#941639',.32,.26],
-            sport:['Petrol · Sport','#2d7376',.63,0],
             nova:['Lila · Sticky','#56416f',.48,.06],
             gigi:['Schwarz · Mesh','#17151d',.65,0],
             imogen:['Schwarz · Strass','#10151c',.48,.07]

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "pose": "butterfly",
+  "revision": "r2",
+  "descriptionSha256": "0e687223b12aefb282308d21b0fff9406496c90bed7b5522e1b66f9eca5d23c3",
+  "state": "draft",
+  "poleFrontAxis": [
+    0,
+    0,
+    1
+  ],
+  "sideMapping": {
+    "innerArm": "L",
+    "innerLeg": "L",
+    "notes": "Chosen candidate mapping, not preflight-approved.",
+    "roles": {}
+  },
+  "sources": [
+    {
+      "id": "user-r2",
+      "kind": "user",
+      "locator": "data/pose-descriptions.md#butterfly",
+      "observation": "User corrections; reference links in the same section require variant verification."
+    }
+  ],
+  "checklist": {
+    "variant": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "sides": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "torso": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "head": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftArm": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightArm": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftHand": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightHand": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftLeg": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightLeg": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "feet": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "relations": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "contacts": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "freeSpace": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "equipment": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "reachability": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    }
+  },
+  "requirements": [
+    {
+      "id": "FUSS-INNEN-HINTEN",
+      "priority": "P1",
+      "description": "Der innere Fuß liegt auf der Rückseite der vorab festgelegten Stangen-Trennebene.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "FUSS-INNEN-OBEN",
+      "priority": "P1",
+      "description": "Der innere Fuß liegt oben; relative Höhen zum inneren Knie und zu den Rumpflandmarken für die invertierte Variante aus der Referenz festlegen.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "WADE-INNEN",
+      "priority": "P1",
+      "description": "Die innere Wade hat einen Pflichtkontakt. Die Pole muss an der richtigen Wade anliegen, nicht durch den Oberschenkel oder Unterschenkel hindurchlaufen. Ausgehend von der Referenz Knie-/Fußlage, Beugeebene und weitere etwaige Kontaktflächen am Knie definieren.",
+      "contact": {
+        "extent": "any",
+        "minCount": 1,
+        "side": "innerLeg",
+        "region": "calf"
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "GRIFF-INNEN-HOEHE",
+      "priority": "P1",
+      "description": "Die innere Hand greift oberhalb des inneren Knies (Welt-Y der Griffmitte über innerem Kniezentrum; positive Mindestdifferenz vorab bestimmen). Invertierte Körperachse darf die Welt-Höhenreihenfolge nicht umkehren.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "ELLENBOGEN-INNEN",
+      "priority": "P1",
+      "description": "Innerer Ellenbogen an der kalibrierten Streckgrenze.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "SEITENKOPPLUNG",
+      "priority": "P1",
+      "description": "Hand, Knie und Fuß der inneren Seite sind gleichseitig und fest gekoppelt.",
+      "roleRelation": {
+        "kind": "same",
+        "roles": [
+          "innerArm",
+          "innerLeg"
+        ]
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "ARM-AUSSEN",
+      "priority": "P1",
+      "description": "Äußerer Arm greift getrennt an der Pole; Position, Polarität und Beugung aus einer Referenz mit der verlangten oberen inneren Hand ableiten. R1-Zuordnung (innerer Stützgriff weit unten) ist ausgeschlossen.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "BEIN-AUSSEN",
+      "priority": "P1",
+      "description": "Äußeres Bein lang nach außen/hinten in der invertierten Position. Knie nahezu gestreckt; Höhe und Richtung nach Referenz. Kein Kontakt am freien Bein.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "FREI",
+      "priority": "P1",
+      "description": "Kopf, Rumpf und übrige Beinbereiche von der Pole abgesetzt; Haken, Hand und Wade berühren sich nur wie vorgesehen. Beide Schuhvarianten frei von unzulässigen Durchdringungen.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    }
+  ],
+  "contactPlan": [],
+  "pairChecks": [],
+  "conflicts": []
+}

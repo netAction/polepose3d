@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "pose": "crucifix",
+  "revision": "r2",
+  "descriptionSha256": "52165311f7b892101087992785eb46bba27edd59017a01863a4efca97428531d",
+  "state": "draft",
+  "poleFrontAxis": [
+    0,
+    0,
+    1
+  ],
+  "sideMapping": {
+    "innerArm": "not-applicable",
+    "innerLeg": "not-applicable",
+    "notes": "Chosen candidate mapping, not preflight-approved.",
+    "roles": {
+      "rearFoot": "L",
+      "frontFoot": "R"
+    }
+  },
+  "sources": [
+    {
+      "id": "user-r2",
+      "kind": "user",
+      "locator": "data/pose-descriptions.md#crucifix",
+      "observation": "User corrections; reference links in the same section require variant verification."
+    }
+  ],
+  "checklist": {
+    "variant": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "sides": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "torso": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "head": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftArm": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightArm": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftHand": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightHand": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "leftLeg": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "rightLeg": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "feet": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "relations": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "contacts": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "freeSpace": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "equipment": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    },
+    "reachability": {
+      "state": "unknown",
+      "notes": "",
+      "targetIds": []
+    }
+  },
+  "requirements": [
+    {
+      "id": "GESICHT",
+      "priority": "P1",
+      "description": "Gesicht zur Pole (lokale Gesichts-Vorderachse in Richtung der Stange); Kopf und Rumpf nicht von der Kameraorientierung ableiten. Die Körperausrichtung in der Referenz prüfen. Keine Kopfpenetration.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "FUSS-PAAR",
+      "priority": "P1",
+      "description": "Ein Fuß vor, ein Fuß hinter der Pole; anatomische Seiten und Trennebene vor der Lösung fixieren. Fußpositionen allein beweisen die Klemmung nicht.",
+      "roleRelation": {
+        "kind": "different",
+        "roles": [
+          "frontFoot",
+          "rearFoot"
+        ]
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "OBERSCHENKEL-L",
+      "priority": "P1",
+      "description": "Linker Oberschenkel mit länglichem, zusammenhängendem Polekontakt. Mediale bzw. referenzgemäß zugewandte Weichteilfläche, Länge, Richtung und Klemmung im Querschnitt bestimmen. Schambein und Knochenflächen frei von Druck.",
+      "contact": {
+        "extent": "long",
+        "minCount": 1,
+        "side": "L"
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "OBERSCHENKEL-R",
+      "priority": "P1",
+      "description": "Rechter Oberschenkel mit eigenem länglichen Polekontakt und denselben Prüfarten.",
+      "contact": {
+        "extent": "long",
+        "minCount": 1,
+        "side": "R"
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "UNTERSCHENKEL-L",
+      "priority": "P1",
+      "description": "Unterer Abschnitt des linken Unterschenkels mit langer Kontaktstrecke. Beginn/Ende in anatomischen Segmentkoordinaten und Gegenflächen vorab definieren.",
+      "contact": {
+        "extent": "long",
+        "minCount": 1,
+        "side": "L"
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "UNTERSCHENKEL-R",
+      "priority": "P1",
+      "description": "Unterer Abschnitt des rechten Unterschenkels mit langer Kontaktstrecke, separat prüfen.",
+      "contact": {
+        "extent": "long",
+        "minCount": 1,
+        "side": "R"
+      },
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "BEINE-KLEMME",
+      "priority": "P1",
+      "description": "Gegenkontakte der unteren Unterschenkel und der Oberschenkel sowie überlappende Achsenstrecken nach Referenz bestimmen. Keine Klemmung ausschließlich an den oberen Waden.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "ARME",
+      "priority": "P1",
+      "description": "Freihändig, beide Arme auf Schulterhöhe seitwärts und annähernd gestreckt, offene Hände; keine zusätzlichen Griffe. Neigungswinkel des Rumpfs und Kniebeugung nach der passenden Referenz wählen, damit alle vier Beinflächen zugleich tragen.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    },
+    {
+      "id": "FREI",
+      "priority": "P1",
+      "description": "Schuhe dürfen die vorgesehenen Flächen unterstützen, nicht durch Pole oder Gegenbein clippen; Kopf, Körper außerhalb der vorgesehenen Beinflächen und Bühne frei.",
+      "state": "unknown",
+      "observation": "",
+      "sourceIds": [],
+      "targetIds": []
+    }
+  ],
+  "contactPlan": [],
+  "pairChecks": [],
+  "conflicts": []
+}

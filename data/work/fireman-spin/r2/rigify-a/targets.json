@@ -1,0 +1,86 @@
+{
+  "status": "retrospective-review-only",
+  "note": "Intervals from the user description and initial tolerances; not a completed prior gate.",
+  "targets": [
+    {
+      "id": "grip-L",
+      "interval": [
+        -5,
+        2
+      ],
+      "unit": "mm",
+      "method": "dominant digit triangles, minimum gap only",
+      "priority": "P1"
+    },
+    {
+      "id": "grip-R",
+      "interval": [
+        -5,
+        2
+      ],
+      "unit": "mm",
+      "method": "dominant digit triangles, minimum gap only",
+      "priority": "P1"
+    },
+    {
+      "id": "ARM-LANG",
+      "interval": [
+        0,
+        3
+      ],
+      "unit": "deg",
+      "method": "elbow bend from straight",
+      "priority": "P1"
+    },
+    {
+      "id": "ARM-ANDERS",
+      "interval": [
+        100,
+        450
+      ],
+      "unit": "mm",
+      "method": "extent of near-contact triangles, not continuity proof",
+      "priority": "P1"
+    },
+    {
+      "id": "UNTERSCHENKEL-L",
+      "interval": [
+        120,
+        450
+      ],
+      "unit": "mm",
+      "method": "extent of near-contact triangles, not continuity proof",
+      "priority": "P1"
+    },
+    {
+      "id": "UNTERSCHENKEL-R",
+      "interval": [
+        120,
+        450
+      ],
+      "unit": "mm",
+      "method": "extent of near-contact triangles, not continuity proof",
+      "priority": "P1"
+    },
+    {
+      "id": "FUSS-HINTEN-L",
+      "interval": [
+        -200,
+        -10
+      ],
+      "unit": "mm",
+      "method": "+Z front in chosen pose",
+      "priority": "P1"
+    },
+    {
+      "id": "FUSS-VORN-R",
+      "interval": [
+        10,
+        200
+      ],
+      "unit": "mm",
+      "method": "+Z front in chosen pose",
+      "priority": "P1"
+    }
+  ]
+}

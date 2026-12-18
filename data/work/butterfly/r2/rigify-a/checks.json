@@ -1,0 +1,4189 @@
+{
+  "name": "Butterfly",
+  "pose": {
+    "frame": 28
+  },
+  "modelSha256": "5c8169aed1d37a0c9389d7c858756a59f373dc3100a3b7ad9c2dcdaee3a5a8de",
+  "status": "blocked",
+  "variants": {
+    "bare": {
+      "regions": {
+        "shinR": 426.2437752388278,
+        "footR": 736.2235403244451,
+        "toeR": 797.9455744842004,
+        "spine006": 419.14114481505436,
+        "spine005": 433.1526236065144,
+        "spine004": 418.7440717527141,
+        "shoulderR": 312.10106603449685,
+        "spine003": 386.859093575681,
+        "upper_armR001": 212.6161247968036,
+        "forearmR": 48.386757874983495,
+        "thighR": 95.77200534746227,
+        "digitsR": -3.5725619970478246,
+        "handR": 2.0134647293599817,
+        "shinL": -1.4887423391578767,
+        "footL": 69.3788453243962,
+        "toeL": 189.93132957899056,
+        "shoulderL": 315.3893466555311,
+        "upper_armL001": 254.89247639930502,
+        "forearmL": 43.769606940531425,
+        "thighL": 52.24067444409169,
+        "digitsL": -3.5422543143687446,
+        "handL": 1.9652219003961566,
+        "spine002": 147.65914062718326,
+        "spine001": 100.81196637832777,
+        "spine": 189.70342238665245,
+        "breastR": 180.04991249129733,
+        "upper_armR": 318.0785202203355,
+        "pelvisR": 84.77035822513166,
+        "breastL": 226.9962587752007,
+        "upper_armL": 374.42102070002267,
+        "pelvisL": 118.27688660555025
+      },
+      "contact": {
+        "shinL": {
+          "minGapMm": -1.4887423391578767,
+          "segmentIntervalMm": [
+            149.89144531758225,
+            248.75194883491207
+          ],
+          "heightIntervalMm": [
+            1426.3999066757535,
+            1536.4603073471037
+          ],
+          "spanMm": 98.86050351732982,
+          "trianglesWithin2mm": 18
+        }
+      },
+      "footGapMm": 877.3515819588091,
+      "metrics": [
+        {
+          "id": "grip-L",
+          "actual": -3.5422543143687446,
+          "interval": [
+            -5,
+            2
+          ],
+          "unit": "mm",
+          "method": "dominant digit triangles, minimum gap only",
+          "status": "pass"
+        },
+        {
+          "id": "grip-R",
+          "actual": -3.5725619970478246,
+          "interval": [
+            -5,
+            2
+          ],
+          "unit": "mm",
+          "method": "dominant digit triangles, minimum gap only",
+          "status": "pass"
+        },
+        {
+          "id": "ELLENBOGEN-INNEN",
+          "actual": 2.399919034892419,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "elbow bend from straight",
+          "status": "pass"
+        },
+        {
+          "id": "GRIFF-INNEN-HOEHE",
+          "actual": 44.099173658680215,
+          "interval": [
+            20,
+            350
+          ],
+          "unit": "mm",
+          "method": "wrist above knee",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-INNEN-HINTEN",
+          "actual": -104.33003986253797,
+          "interval": [
+            -250,
+            -20
+          ],
+          "unit": "mm",
+          "method": "+Z front, chosen plane",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-INNEN-OBEN",
+          "actual": 314.02188332186796,
+          "interval": [
+            150,
+            400
+          ],
+          "unit": "mm",
+          "method": "ankle above knee",
+          "status": "pass"
+        },
+        {
+          "id": "WADE-INNEN",
+          "actual": -1.4887423391578767,
+          "interval": [
+            -5,
+            2
+          ],
+          "unit": "mm",
+          "method": "calf triangle gap",
+          "status": "pass"
+        },
+        {
+          "id": "BEIN-AUSSEN",
+          "actual": 2.3998167568896056,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "knee bend from straight",
+          "status": "pass"
+        }
+      ],
+      "lengthErrorMm": 0.0003288390800770813,
+      "floorMm": 692.916622399448,
+      "clothGapMm": 87.89148812704798,
+      "accessories": [],
+      "shoeVertexGapMm": null
+    },
+    "classic": {
+      "regions": {
+        "shinR": 426.2437752388278,
+        "footR": 736.2235403244451,
+        "toeR": 771.9501153968349,
+        "spine006": 419.14114481505436,
+        "spine005": 433.1526236065144,
+        "spine004": 418.7440717527141,
+        "shoulderR": 312.10106603449685,
+        "spine003": 386.859093575681,
+        "upper_armR001": 212.6161247968036,
+        "forearmR": 48.386757874983495,
+        "thighR": 95.77200534746227,
+        "digitsR": -3.5725619970478246,
+        "handR": 2.0134647293599817,
+        "shinL": -1.4887423391578767,
+        "footL": 69.3788453243962,
+        "toeL": 190.84587792254908,
+        "shoulderL": 315.3893466555311,
+        "upper_armL001": 254.89247639930502,
+        "forearmL": 43.769606940531425,
+        "thighL": 52.24067444409169,
+        "digitsL": -3.5422543143687446,
+        "handL": 1.9652219003961566,
+        "spine002": 147.65914062718326,
+        "spine001": 100.81196637832777,
+        "spine": 189.70342238665245,
+        "breastR": 180.04991249129733,
+        "upper_armR": 318.0785202203355,
+        "pelvisR": 84.77035822513166,
+        "breastL": 226.9962587752007,
+        "upper_armL": 374.42102070002267,
+        "pelvisL": 118.27688660555025
+      },
+      "contact": {
+        "shinL": {
+          "minGapMm": -1.4887423391578767,
+          "segmentIntervalMm": [
+            149.89144531758225,
+            248.75194883491207
+          ],
+          "heightIntervalMm": [
+            1426.3999066757535,
+            1536.4603073471037
+          ],
+          "spanMm": 98.86050351732982,
+          "trianglesWithin2mm": 18
+        }
+      },
+      "footGapMm": 877.3515819588091,
+      "metrics": [
+        {
+          "id": "grip-L",
+          "actual": -3.5422543143687446,
+          "interval": [
+            -5,
+            2
+          ],
+          "unit": "mm",
+          "method": "dominant digit triangles, minimum gap only",
+          "status": "pass"
+        },
+        {
+          "id": "grip-R",
+          "actual": -3.5725619970478246,
+          "interval": [
+            -5,
+            2
+          ],
+          "unit": "mm",
+          "method": "dominant digit triangles, minimum gap only",
+          "status": "pass"
+        },
+        {
+          "id": "ELLENBOGEN-INNEN",
+          "actual": 2.399919034892419,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "elbow bend from straight",
+          "status": "pass"
+        },
+        {
+          "id": "GRIFF-INNEN-HOEHE",
+          "actual": 44.099173658680215,
+          "interval": [
+            20,
+            350
+          ],
+          "unit": "mm",
+          "method": "wrist above knee",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-INNEN-HINTEN",
+          "actual": -104.33003986253797,
+          "interval": [
+            -250,
+            -20
+          ],
+          "unit": "mm",
+          "method": "+Z front, chosen plane",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-INNEN-OBEN",
+          "actual": 314.02188332186796,
+          "interval": [
+            150,
+            400
+          ],
+          "unit": "mm",
+          "method": "ankle above knee",
+          "status": "pass"
+        },
+        {
+          "id": "WADE-INNEN",
+          "actual": -1.4887423391578767,
+          "interval": [
+            -5,
+            2
+          ],
+          "unit": "mm",
+          "method": "calf triangle gap",
+          "status": "pass"
+        },
+        {
+          "id": "BEIN-AUSSEN",
+          "actual": 2.3998167568896056,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "knee bend from straight",
+          "status": "pass"
+        }
+      ],
+      "lengthErrorMm": 0.0003288390800770813,
+      "floorMm": 692.916622399448,
+      "clothGapMm": 87.89148812704798,
+      "accessories": [
+        {
+          "name": "",
+          "minGapMm": 74.74623420387805
+        },
+        {
+          "name": "",
+          "minGapMm": 56.108995920317476
+        },
+        {
+          "name": "",
+          "minGapMm": 67.77623764412711
+        },
+        {
+          "name": "",
+          "minGapMm": 774.4736325870871
+        },
+        {
+          "name": "",
+          "minGapMm": 722.5232819876194
+        },
+        {
+          "name": "",
+          "minGapMm": 738.684504457118
+        }
+      ],
+      "shoeVertexGapMm": 827.7525854998698
+    },
+    "overknee": {
+      "regions": {
+        "shinR": 426.2437752388278,
+        "footR": 736.2235403244451,
+        "toeR": 771.9501153968349,
+        "spine006": 419.14114481505436,
+        "spine005": 433.1526236065144,
+        "spine004": 418.7440717527141,
+        "shoulderR": 312.10106603449685,
+        "spine003": 386.859093575681,
+        "upper_armR001": 212.6161247968036,
+        "forearmR": 48.386757874983495,
+        "thighR": 95.77200534746227,
+        "digitsR": -3.5725619970478246,
+        "handR": 2.0134647293599817,
+        "shinL": -1.4887423391578767,
+        "footL": 69.3788453243962,
+        "toeL": 190.84587792254908,
+        "shoulderL": 315.3893466555311,
+        "upper_armL001": 254.89247639930502,
+        "forearmL": 43.769606940531425,
+        "thighL": 52.24067444409169,
+        "digitsL": -3.5422543143687446,
+        "handL": 1.9652219003961566,
+        "spine002": 147.65914062718326,
+        "spine001": 100.81196637832777,
+        "spine": 189.70342238665245,
+        "breastR": 180.04991249129733,
+        "upper_armR": 318.0785202203355,
+        "pelvisR": 84.77035822513166,
+        "breastL": 226.9962587752007,
+        "upper_armL": 374.42102070002267,
+        "pelvisL": 118.27688660555025
+      },
+      "contact": {
+        "shinL": {
+          "minGapMm": -1.4887423391578767,
+          "segmentIntervalMm": [
+            149.89144531758225,
+            248.75194883491207
+          ],
+          "heightIntervalMm": [
+            1426.3999066757535,
+            1536.4603073471037
+          ],
+          "spanMm": 98.86050351732982,
+          "trianglesWithin2mm": 18
+        }
+      },
+      "footGapMm": 877.3515819588091,
+      "metrics": [
+        {
+          "id": "grip-L",
+          "actual": -3.5422543143687446,
+          "interval": [
+            -5,
+            2
+          ],
+          "unit": "mm",
+          "method": "dominant digit triangles, minimum gap only",
+          "status": "pass"
+        },
+        {
+          "id": "grip-R",
+          "actual": -3.5725619970478246,
+          "interval": [
+            -5,
+            2
+          ],
+          "unit": "mm",
+          "method": "dominant digit triangles, minimum gap only",
+          "status": "pass"
+        },
+        {
+          "id": "ELLENBOGEN-INNEN",
+          "actual": 2.399919034892419,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "elbow bend from straight",
+          "status": "pass"
+        },
+        {
+          "id": "GRIFF-INNEN-HOEHE",
+          "actual": 44.099173658680215,
+          "interval": [
+            20,
+            350
+          ],
+          "unit": "mm",
+          "method": "wrist above knee",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-INNEN-HINTEN",
+          "actual": -104.33003986253797,
+          "interval": [
+            -250,
+            -20
+          ],
+          "unit": "mm",
+          "method": "+Z front, chosen plane",
+          "status": "pass"
+        },
+        {
+          "id": "FUSS-INNEN-OBEN",
+          "actual": 314.02188332186796,
+          "interval": [
+            150,
+            400
+          ],
+          "unit": "mm",
+          "method": "ankle above knee",
+          "status": "pass"
+        },
+        {
+          "id": "WADE-INNEN",
+          "actual": -1.4887423391578767,
+          "interval": [
+            -5,
+            2
+          ],
+          "unit": "mm",
+          "method": "calf triangle gap",
+          "status": "pass"
+        },
+        {
+          "id": "BEIN-AUSSEN",
+          "actual": 2.3998167568896056,
+          "interval": [
+            0,
+            3
+          ],
+          "unit": "deg",
+          "method": "knee bend from straight",
+          "status": "pass"
+        }
+      ],
+      "lengthErrorMm": 0.0003288390800770813,
+      "floorMm": 692.916622399448,
+      "clothGapMm": 87.89148812704798,
+      "accessories": [
+        {
+          "name": "",
+          "minGapMm": 74.74623420387805
+        },
+        {
+          "name": "",
+          "minGapMm": 774.4736325870871
+        },
+        {
+          "name": "Sticky Overknees",
+          "minGapMm": -2.322204991231754
+        },
+        {
+          "name": "",
+          "minGapMm": 145.2107906652392
+        },
+        {
+          "name": "",
+          "minGapMm": 765.1545492011121
+        }
+      ],
+      "shoeVertexGapMm": 921.9778376527199
+    }
+  },
+  "selfIntersections": {
+    "count": 282,
+    "byDominantBonePair": {
+      "DEF-f_middle01R/DEF-palm02R": 2,
+      "DEF-f_pinky01R/DEF-palm04R": 1,
+      "DEF-forearmL/DEF-spine002": 35,
+      "DEF-breastR/DEF-shoulderR": 2,
+      "DEF-shoulderR/DEF-upper_armR": 23,
+      "DEF-breastR/DEF-upper_armR": 14,
+      "DEF-upper_armR/DEF-upper_armR": 6,
+      "DEF-forearmL001/DEF-spine001": 14,
+      "DEF-forearmL/DEF-spine001": 17,
+      "DEF-upper_armL/DEF-upper_armL": 21,
+      "DEF-breastL/DEF-upper_armL001": 8,
+      "DEF-breastL/DEF-upper_armL": 24,
+      "DEF-pelvisL/DEF-thighL": 36,
+      "DEF-thighL/DEF-thighL": 7,
+      "DEF-pelvisR/DEF-thighL": 7,
+      "DEF-shinL/DEF-thighL001": 45,
+      "DEF-spine001/DEF-thighL": 13,
+      "DEF-shinL/DEF-shinL": 2,
+      "DEF-spine001/DEF-thighL001": 5
+    },
+    "triangles": [
+      {
+        "key": "7625:7637",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 7625,
+          "bone": "DEF-palm02R"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 7637,
+          "bone": "DEF-f_middle01R"
+        }
+      },
+      {
+        "key": "7625:8047",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 7625,
+          "bone": "DEF-palm02R"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 8047,
+          "bone": "DEF-f_middle01R"
+        }
+      },
+      {
+        "key": "7705:8064",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 7705,
+          "bone": "DEF-palm04R"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 8064,
+          "bone": "DEF-f_pinky01R"
+        }
+      },
+      {
+        "key": "14142:17442",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14142,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 150,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14142:17443",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14142,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 151,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "17457:17612",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 165,
+          "bone": "DEF-shoulderR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 320,
+          "bone": "DEF-breastR"
+        }
+      },
+      {
+        "key": "17457:17613",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 165,
+          "bone": "DEF-shoulderR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 321,
+          "bone": "DEF-breastR"
+        }
+      },
+      {
+        "key": "17457:17644",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 165,
+          "bone": "DEF-shoulderR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 352,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17456:17645",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 164,
+          "bone": "DEF-shoulderR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 353,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17457:17645",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 165,
+          "bone": "DEF-shoulderR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 353,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17612:17688",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 320,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 396,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17613:17688",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 321,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 396,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17613:17689",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 321,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 397,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17580:17696",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 288,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 404,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17580:17697",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 288,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 405,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17687:17697",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 395,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 405,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "14306:17698",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14306,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 406,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14307:17698",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14307,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 406,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "15208:17698",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 15208,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 406,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14142:17699",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14142,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 407,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14294:17699",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14294,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 407,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14295:17699",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14295,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 407,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "15208:17699",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 15208,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 407,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "15209:17699",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 15209,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 407,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14248:17712",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14248,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 420,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14249:17712",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14249,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 420,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14322:17712",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14322,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 420,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14323:17712",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14323,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 420,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14240:17713",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14240,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 421,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14241:17713",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14241,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 421,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14248:17713",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14248,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 421,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14314:17713",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14314,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 421,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14315:17713",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14315,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 421,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14358:17713",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14358,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 421,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14359:17713",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14359,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 421,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "17601:17767",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 309,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 475,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "14284:17820",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14284,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 528,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14357:17820",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14357,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 528,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14363:17820",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14363,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 528,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14363:17821",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14363,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 529,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "15210:17821",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 15210,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 529,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "15211:17821",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 15211,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 529,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "17608:17842",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 316,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 550,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17686:17842",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 394,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 550,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17687:17842",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 395,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 550,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17687:17843",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 395,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 551,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17580:17856",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 288,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 564,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17581:17856",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 289,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 564,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17647:17856",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 355,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 564,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17647:17857",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 355,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 565,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "16948:18014",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 16948,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 722,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "16949:18014",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 16949,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 722,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "16950:18014",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 16950,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 722,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "16951:18014",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 16951,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 722,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "16953:18014",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 16953,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 722,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14282:18015",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14282,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 723,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14356:18015",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14356,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 723,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14357:18015",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14357,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 723,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14283:18015",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14283,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 723,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "16949:18015",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 16949,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 723,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14323:18040",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14323,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 748,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14373:18040",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14373,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 748,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14308:18041",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14308,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 749,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14372:18041",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14372,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 749,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "16952:18041",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 16952,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 749,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "16953:18041",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 16953,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 749,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "16955:18041",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 16955,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 749,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14373:18041",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14373,
+          "bone": "DEF-forearmL001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 749,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "17608:18134",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 316,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 842,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17608:18135",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 316,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 843,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17645:18135",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 353,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 843,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "14142:18204",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14142,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 912,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14151:18204",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14151,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 912,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14258:18204",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14258,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 912,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14259:18204",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14259,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 912,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "15210:18204",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 15210,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 912,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "17457:18232",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 165,
+          "bone": "DEF-shoulderR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 940,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17668:18232",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 376,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 940,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17689:18232",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 397,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 940,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17668:18233",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 376,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 941,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17689:18233",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 397,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 941,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17669:18233",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 377,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 941,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17689:18234",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 397,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 942,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17669:18234",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 377,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 942,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17689:18235",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 397,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 943,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17669:18235",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 377,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 943,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17669:18374",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 377,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1082,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17756:18374",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 464,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1082,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17757:18374",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 465,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1082,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "18194:18374",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 902,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1082,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17689:18375",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 397,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1083,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17669:18375",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 377,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1083,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "18194:18375",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 902,
+          "bone": "DEF-breastR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1083,
+          "bone": "DEF-upper_armR"
+        }
+      },
+      {
+        "key": "17647:18580",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 355,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1288,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17746:18580",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 454,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1288,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17600:18581",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 308,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1289,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17746:18581",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 454,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1289,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "17747:18581",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 455,
+          "bone": "DEF-upper_armR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1289,
+          "bone": "DEF-shoulderR"
+        }
+      },
+      {
+        "key": "18970:19050",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1678,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1758,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "14306:19060",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14306,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1768,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14195:19061",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14195,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1769,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14306:19061",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14306,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1769,
+          "bone": "DEF-spine002"
+        }
+      },
+      {
+        "key": "14241:19074",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14241,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1782,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14270:19074",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14270,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1782,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14139:19288",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14139,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1996,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14194:19288",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14194,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1996,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14195:19288",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14195,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1996,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14139:19289",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14139,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1997,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14138:19289",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14138,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1997,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14190:19289",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14190,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1997,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14262:19289",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14262,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1997,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14263:19289",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14263,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1997,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14155:19289",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14155,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1997,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14270:19289",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14270,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1997,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "14271:19289",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14271,
+          "bone": "DEF-forearmL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1997,
+          "bone": "DEF-spine001"
+        }
+      },
+      {
+        "key": "19050:19588",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1758,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2296,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19050:19590",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1758,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2298,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19050:19591",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1758,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2299,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18935:19607",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1643,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2315,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19029:19636",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1737,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2344,
+          "bone": "DEF-upper_armL001"
+        }
+      },
+      {
+        "key": "19487:19637",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2195,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2345,
+          "bone": "DEF-upper_armL001"
+        }
+      },
+      {
+        "key": "19029:19637",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1737,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2345,
+          "bone": "DEF-upper_armL001"
+        }
+      },
+      {
+        "key": "19317:19637",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2025,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2345,
+          "bone": "DEF-upper_armL001"
+        }
+      },
+      {
+        "key": "19029:19647",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1737,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2355,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19042:19647",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1750,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2355,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19043:19647",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1751,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2355,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19029:19648",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1737,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2356,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19029:19649",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1737,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2357,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18936:19659",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1644,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2367,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18937:19659",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1645,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2367,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18984:19659",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1692,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2367,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19043:19659",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1751,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2367,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18984:19660",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1692,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2368,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18985:19660",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1693,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2368,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18984:19661",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1692,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2369,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18960:19673",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1668,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2381,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18961:19673",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1669,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2381,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18985:19673",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1693,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2381,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18961:19675",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1669,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2383,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18935:19676",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1643,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2384,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18935:19677",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1643,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2385,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18934:19678",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1642,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2386,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18961:19678",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1669,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2386,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18934:19679",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1642,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2387,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "18935:19679",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1643,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2387,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19557:19804",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2265,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2512,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19557:19805",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2265,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2513,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19050:19806",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1758,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2514,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19051:19806",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1759,
+          "bone": "DEF-upper_armL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2514,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19557:19806",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2265,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2514,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19557:19807",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2265,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2515,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19431:19814",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2139,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2522,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19556:19814",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2264,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2522,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19431:19815",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2139,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2523,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19431:19826",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2139,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2534,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19430:19827",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2138,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2535,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19431:19827",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2139,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2535,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19430:19828",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2138,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2536,
+          "bone": "DEF-upper_armL001"
+        }
+      },
+      {
+        "key": "19486:19836",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2194,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2544,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19486:19837",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2194,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2545,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19487:19837",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2195,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2545,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19486:19920",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2194,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2628,
+          "bone": "DEF-upper_armL001"
+        }
+      },
+      {
+        "key": "19430:19921",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2138,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2629,
+          "bone": "DEF-upper_armL001"
+        }
+      },
+      {
+        "key": "19486:19921",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2194,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2629,
+          "bone": "DEF-upper_armL001"
+        }
+      },
+      {
+        "key": "19556:19928",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2264,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2636,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19557:19928",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2265,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2636,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "19556:19931",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2264,
+          "bone": "DEF-breastL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2639,
+          "bone": "DEF-upper_armL"
+        }
+      },
+      {
+        "key": "20635:20694",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 603,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 662,
+          "bone": "DEF-pelvisL"
+        }
+      },
+      {
+        "key": "20666:20694",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 634,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 662,
+          "bone": "DEF-pelvisL"
+        }
+      },
+      {
+        "key": "20684:20694",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 652,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 662,
+          "bone": "DEF-pelvisL"
+        }
+      },
+      {
+        "key": "20685:20694",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 653,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 662,
+          "bone": "DEF-pelvisL"
+        }
+      },
+      {
+        "key": "20635:20695",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 603,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 663,
+          "bone": "DEF-pelvisL"
+        }
+      },
+      {
+        "key": "20634:20695",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 602,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 663,
+          "bone": "DEF-pelvisL"
+        }
+      },
+      {
+        "key": "20695:20709",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 663,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 677,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20684:20712",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 652,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 680,
+          "bone": "DEF-pelvisL"
+        }
+      },
+      {
+        "key": "20627:20754",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 595,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 722,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20712:20754",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 680,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 722,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20713:20754",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 681,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 722,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20627:20755",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 595,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 723,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20751:20782",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 719,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 750,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20605:20783",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 573,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 751,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20750:20783",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 718,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 751,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20751:20783",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 719,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 751,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20107:20796",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 75,
+          "bone": "DEF-pelvisR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 764,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20605:20797",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 573,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 765,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20107:20797",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 75,
+          "bone": "DEF-pelvisR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 765,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20604:20797",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 572,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 765,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20671:20797",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 639,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 765,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "14586:20809",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14586,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 777,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14587:20809",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14587,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 777,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14605:20809",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14605,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 777,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "19178:20828",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1886,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 796,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19324:20828",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2032,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 796,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19178:20829",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1886,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 797,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19179:20829",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1887,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 797,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "14414:20834",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14414,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 802,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14414:20835",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14414,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 803,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14415:20835",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14415,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 803,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14702:20835",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14702,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 803,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14695:20836",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14695,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 804,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14662:20837",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14662,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 805,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14695:20837",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14695,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 805,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "19472:20850",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2180,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 818,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19324:20851",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2032,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 819,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19325:20851",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2033,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 819,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19472:20851",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2180,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 819,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20167:20862",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 135,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 830,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19555:20863",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2263,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 831,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20167:20863",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 135,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 831,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20730:20863",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 698,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 831,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20731:20863",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 699,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 831,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "14427:20870",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14427,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 838,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14728:20870",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14728,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 838,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14729:20871",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14729,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 839,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14728:20871",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14728,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 839,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14695:20898",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14695,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 866,
+          "bone": "DEF-shinL"
+        }
+      },
+      {
+        "key": "14694:20898",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14694,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 866,
+          "bone": "DEF-shinL"
+        }
+      },
+      {
+        "key": "19472:20936",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2180,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 904,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19472:20937",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2180,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 905,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "14454:20948",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14454,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 916,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14455:20948",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14455,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 916,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14568:20948",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14568,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 916,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14702:20948",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14702,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 916,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14703:20948",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14703,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 916,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14578:20962",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14578,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 930,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14601:20962",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14601,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 930,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14579:20962",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14579,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 930,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14600:20963",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14600,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 931,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14601:20963",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14601,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 931,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "19554:20970",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2262,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 938,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19554:20971",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2262,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 939,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19179:20973",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1887,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 941,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19186:20973",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1894,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 941,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "14433:21012",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14433,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 980,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14587:21012",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14587,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 980,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14414:21013",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14414,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 981,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14433:21013",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14433,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 981,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "20108:21034",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 76,
+          "bone": "DEF-pelvisR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1002,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20107:21034",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 75,
+          "bone": "DEF-pelvisR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1002,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20108:21035",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 76,
+          "bone": "DEF-pelvisR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1003,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20109:21035",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 77,
+          "bone": "DEF-pelvisR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1003,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19186:21036",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1894,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1004,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19187:21036",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1895,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1004,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19189:21036",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1897,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1004,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19374:21036",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2082,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1004,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "14408:21051",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14408,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1019,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14409:21051",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14409,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1019,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14729:21051",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14729,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1019,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14569:21051",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14569,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1019,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14605:21058",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14605,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1026,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14600:21059",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14600,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1027,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14605:21059",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14605,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1027,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "20627:21066",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 595,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1034,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19258:21067",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 1966,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1035,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19375:21067",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2083,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1035,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20627:21067",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 595,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1035,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "14682:21080",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14682,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1048,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14427:21080",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14427,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1048,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14480:21081",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14480,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1049,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14481:21081",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14481,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1049,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14682:21081",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14682,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1049,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "19472:21106",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2180,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1074,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "19405:21106",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2113,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1074,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "19554:21106",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2262,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1074,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "19555:21106",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2263,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1074,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "19554:21107",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2262,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1075,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "20167:21115",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 135,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1083,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20109:21115",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 77,
+          "bone": "DEF-pelvisR"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1083,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19374:21119",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2082,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1087,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19375:21119",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2083,
+          "bone": "DEF-pelvisL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1087,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "14579:21128",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14579,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1096,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14662:21128",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14662,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1096,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14568:21130",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14568,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1098,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14569:21130",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14569,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1098,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "14568:21131",
+        "a": {
+          "mesh": "GEO-body_female_realistic_1",
+          "triangle": 14568,
+          "bone": "DEF-shinL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1099,
+          "bone": "DEF-thighL001"
+        }
+      },
+      {
+        "key": "19554:21150",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2262,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1118,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19555:21150",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2263,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1118,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "19554:21151",
+        "a": {
+          "mesh": "GEO-body_female_realistic_2",
+          "triangle": 2262,
+          "bone": "DEF-spine001"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1119,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20772:21158",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 740,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1126,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20773:21158",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 741,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1126,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20773:21159",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 741,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1127,
+          "bone": "DEF-thighL"
+        }
+      },
+      {
+        "key": "20782:21159",
+        "a": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 750,
+          "bone": "DEF-thighL"
+        },
+        "b": {
+          "mesh": "GEO-body_female_realistic_3",
+          "triangle": 1127,
+          "bone": "DEF-thighL"
+        }
+      }
+    ],
+    "method": "triangle crossings; adjacent welded vertices and neutral baseline excluded"
+  },
+  "visual": "Early R2 candidates viewed from front, right profile and back in the local preview. Arm and leg collision corrections followed. Final all-view approval not completed.",
+  "limitations": "No continuous contact-area, opposing-sector, anatomical twist, garment, shoe-pair triangle or full-reference validation. Preflight draft remains open. Do not equate these measurements with approval."
+}

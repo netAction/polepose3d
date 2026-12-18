@@ -244,7 +244,7 @@ export function createHeels(rig, envMap=null) {
         for(const [bone,q] of saved) bone.quaternion.copy(q);
         saved.clear();
     }
-    function update({frame,heelKneeExtension=0,heelFootTilt=0},enabled,color,style='classic') {
+    function update({frame,heelKneeExtension=0,heelFootTilt=0,heelCalfSpread=undefined,heelContact},enabled,color,style='classic') {
         const tall=enabled && style==='overknee';
         if (enabled && heelKneeExtension) {
             const knee=rig.bones['DEF-shinR'];
@@ -260,28 +260,46 @@ export function createHeels(rig, envMap=null) {
             const axis=new V(0,0,1).applyQuaternion(foot.parent.getWorldQuaternion(new Q()).invert());
             turn(foot,axis,THREE.MathUtils.degToRad(heelFootTilt));
         }
+        // In the uncrossed Fireman, the ankle cuffs have extra width.
+        // Shift each lower leg out by a fraction of a degree around its knee.
+        if (enabled && heelCalfSpread) for (const [i,s] of ['L','R'].entries()) {
+            const knee=rig.bones['DEF-shin'+s];
+            const axis=new V(0,0,1).applyQuaternion(knee.parent.getWorldQuaternion(new Q()).invert());
+            turn(knee,axis,THREE.MathUtils.degToRad(heelCalfSpread[i]));
+        }
+        // World-space ankle orientation, followed by a small knee correction.
+        if (enabled && heelContact) for (const [i,[x,y,z,spread]] of heelContact.entries()) {
+            const {foot}=pair[i], knee=rig.bones['DEF-shin'+(i?'R':'L')];
+            const parent=foot.parent.getWorldQuaternion(new Q());
+            const rotation=new Q().setFromEuler(new THREE.Euler(...[x,y,z].map(THREE.MathUtils.degToRad)));
+            saved.set(foot,foot.quaternion.clone());
+            foot.quaternion.premultiply(parent.clone().invert().multiply(rotation).multiply(parent));
+            const axis=new V(0,0,1).applyQuaternion(knee.parent.getWorldQuaternion(new Q()).invert());
+            turn(knee,axis,THREE.MathUtils.degToRad(spread));
+        }
+        const shapeKey=heelContact ? JSON.stringify([frame,heelContact]) : frame;
         patent.color.set(color);
         for (const {group,toe,axis} of pair) {
             group.visible=enabled;
             if(enabled) turn(toe,axis,-pitch);
         }
         rig.character.updateMatrixWorld(true);
-        rig.fitClothes(enabled && !!(heelKneeExtension || heelFootTilt));
+        rig.fitClothes(enabled && !!(heelKneeExtension || heelFootTilt || heelCalfSpread || heelContact));
         if (tall && !boots) boots=overknees(rig,patent,pair);
-        boots?.update(frame,tall);
+        boots?.update(shapeKey,tall);
         for (const {parts} of pair) parts[1].visible=parts[2].visible=!tall;
         if (!enabled || tall) return;
         for(const {group,parts,ids,cache} of pair) {
-            if (!cache.has(frame)) {
+            if (!cache.has(shapeKey)) {
                 const inv=group.matrixWorld.clone().invert().multiply(body.matrixWorld);
                 const points=new Map();
                 const triangles=ids.map(tri=>tri.map(i=>{
                     if(!points.has(i)) points.set(i,body.getVertexPosition(i,new V()).applyMatrix4(inv));
                     return points.get(i);
                 }));
-                cache.set(frame,straps(triangles));
+                cache.set(shapeKey,straps(triangles));
             }
-            [parts[1].geometry,parts[2].geometry]=cache.get(frame);
+            [parts[1].geometry,parts[2].geometry]=cache.get(shapeKey);
         }
     }
     return {pair,update,release,get boots() {return boots;}};

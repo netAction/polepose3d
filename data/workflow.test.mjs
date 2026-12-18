@@ -119,3 +119,16 @@ test('Die Schutzmaske sperrt Kopf und mittleres Becken des Rigify-Modells', asyn
         assert.ok(found);
     }
 });
+
+test('Sichtbares Schuhmesh: harter Kontakt, Durchdringung und falsche Kompression',()=>{
+    const rig=testSurfaces(), mesh=rig.meshes[0];
+    // Register the fixture's mesh under a separate stable equipment ID, not as body.
+    rig.meshes=[];rig.torso=[];rig.depths.splice(0,2,0,0);
+    const contact={id:'platform',mesh:'shoe-L-platform',region:'rigid',role:'load',triangles:[0,1]};
+    const equipment=[{id:'shoe-L-platform',mesh}];
+    assert.ok(preparePoleCheck(rig,[contact],equipment)().depthCheckPassed);
+    rig.depths.splice(0,2,3,0);assert.equal(preparePoleCheck(rig,[contact],equipment)().depthCheckPassed,false);
+    assert.throws(()=>preparePoleCheck(rig,[{...contact,region:'calf'}],equipment));
+    // An explicitly calibrated shaft may use the underlying calf limits.
+    assert.ok(preparePoleCheck(rig,[{...contact,region:'calf'}],[{...equipment[0],compressionRegions:['calf']}])().depthCheckPassed);
+});

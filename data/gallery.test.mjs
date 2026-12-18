@@ -33,9 +33,9 @@ function distances() {
     return { gaps, floor };
 }
 
-test('Eine Figur, neun unterschiedliche Standbilder, keine alten Winkel',()=>{
+test('Eine Figur, 16 unterschiedliche Standbilder, keine alten Winkel',()=>{
     assert.equal(Object.keys(rig.bones).length,73);
-    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,9);
+    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,16);
     assert.equal(rig.torso.reduce((n,m)=>n+m.geometry.index.count/3,0),21160);
     assert.throws(()=>rig.apply({frame:0}));
     assert.throws(()=>rig.apply({frame:rig.times.length+1}));
@@ -51,7 +51,14 @@ const anchors = {
     'Peter Pan':['digitsL','spine002','thighR','shinR'],
     'Jasmine':['digitsL','shinR','thighR001','thighL'],
     'Cupid':['thighR001','shinR','toeL'],
-    'Ayesha':['digitsL','digitsR']
+    'Ayesha':['digitsL','digitsR'],
+    'Chair Spin':['digitsL','digitsR'],
+    'Front Hook Spin':['digitsL','digitsR','thighL001','shinL'],
+    'Fireman Spin':['digitsL','digitsR','shinL001','shinR001'],
+    'Crucifix':['thighL001','thighR001','shinL','shinR'],
+    'Inverted Crucifix':['thighL001','thighR001','shinL','shinR'],
+    'Chopper':['digitsL','digitsR'],
+    'Butterfly':['digitsL','digitsR','thighL001','shinL']
 };
 for (const [name,pose] of Object.entries(fullPoses)) {
     test(name+' · Rigify, Kontaktregionen, Bühne und Wechsel des Outfits',()=>{
@@ -60,7 +67,7 @@ for (const [name,pose] of Object.entries(fullPoses)) {
         assert.ok(suit.visible && rig.torso.every(m=>m.material===rig.skin));
         const geometry = suit.geometry;
         const points = rig.vertices(suit);
-        assert.equal(geometry.index.count/3,34944);
+        assert.equal(geometry.index.count/3,32960);
         assert.ok(points.every(p=>Number.isFinite(p.lengthSq()) && p.y>pole.bottom));
         // Track the two existing contacts with the pole separately.
         const clothGap = Math.min(...triangleGaps(suit,points,pole));

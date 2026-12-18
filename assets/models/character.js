@@ -1,7 +1,7 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import { dressForm } from './tailor.js';
-import { polewear, cuts } from './polewear.js';
-import { wineSuit } from './wine.js';
+import { dressForm } from './tailor.js?v=fit2';
+import { polewear, cuts } from './polewear.js?v=fit2';
+import { wineSuit } from './wine.js?v=heartbreak4';
 
 export const modelUrl = new URL('./RealisticFemale.glb', import.meta.url);
 
