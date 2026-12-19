@@ -475,6 +475,18 @@ def butterfly_r3():
     split_grip('L',(-.47,1),(-390,1320,260),False,4,-94)
     split_grip('R',(-.34,-1),(-320,910,-390),True,8,90)
 
+def extended_butterfly():
+    start((-455,1560,100),(0,-.22,1),(.19,-1,-.22),(0,-.22,1),(.22,-1,-.22),(14,10))
+    move_abs('shoulder.L',rotation('chest') @ R(Z,-32) @ R(Y,-4))
+    move_abs('shoulder.R',rotation('chest') @ R(Z,21) @ R(Y,28))
+    update()
+    long_leg('L',(511,573,-145.4),(310,230,-68))
+    move_abs('foot_fk.L',R(-Y,-6) @ R(X,10) @ rotation('foot_fk.L'))
+    update()
+    long_leg('R',(-740,110,-190),(-340,125,-85))
+    split_grip('L',(-.47,1),(-410,1281,67),False,4,-39)
+    split_grip('R',(-.34,-1),(-126,1047,-372),True,8,35)
+
 scene.frame_set(7)
 record(7)
 gallery = [
@@ -490,6 +502,7 @@ gallery = [
     ('Front Hook Spin R4',front_hook_r4), ('Cupid Bare',lambda: cupid(True)),
     ('Fireman Spin Contact',fireman_contact), ('Crucifix Contact',crucifix_contact),
     ('Inverted Crucifix Contact',lambda: crucifix_contact(True)),
+    ('Extended Butterfly',extended_butterfly),
 ]
 scene.frame_end = 7 + len(gallery)
 for i,(title,fn) in enumerate(gallery,8):

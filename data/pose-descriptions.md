@@ -299,3 +299,13 @@ Revision 3 · invertiert, innerer Fuß hinter der Pole und innerer Griff unterha
 ---
 
 Bei den sieben korrigierten Einträgen gilt **R3** als neue Spezifikation; für Cupid gilt R2. Die alten Frames und R1-/R2-Berichte sind historische Prüfstände, keine Freigabe der aktuellen Vorgaben. Neue Läufe pro Schuhvariante beginnen mit dem Vorabgleich. Referenzlinks sind Suchansätze, keine bereits verifizierten Bildbelege für die korrigierten Varianten. Nutzervorgaben haben Vorrang. Genaue Richtungen, Winkel, Flächenanteile, Seitenwahl und Ausstattungsvarianten vor der IK fixieren.
+
+### extended-butterfly - Extended Butterfly
+
+Revision 3 · invertiert mit gestreckten Beinen · barfuß, Heels und Overknees
+
+- **GRIFFE** - Beide Hände greifen mit großem Abstand, links oben und rechts unten. Beide Ellenbogen sind in Beugerichtung leicht angewinkelt.
+- **BEINE** - Die Hüfte ist von der Pole entfernt. Beide Beine sind fast gestreckt. Das freie rechte Bein öffnet sich fast waagerecht nach hinten.
+- **FUSS-KONTAKT-L** - Vom Brustkorb aus gesehen greift der linke Knöchel hinter die Pole. Die Zehen zeigen nach außen, sodass die Mulde oberhalb des Knöchels an der Pole liegt. Dort liegt je nach Schuhwahl die Haut, der Knöchelriemen oder der Stiefelschaft an.
+
+[Referenz für den Knöchelkontakt](https://www.polefreaks.com/extended-butterfly/)

@@ -1,15 +1,15 @@
 {
   "units": "m",
   "sha256": {
-    "assets/models/RealisticFemale.glb": "aa19c75f2a9a32d73e5104111d4b88382979513c3ec5ce263764e6c6ea1b0d10",
+    "assets/models/RealisticFemale.glb": "9684cbc6c783efa2073b2160ebec6ae97e015d9051257943ed2876c2f0fc93db",
     "assets/models/character.js": "4735779b8cbd28894a5ece55c3a853d41342557db7a8848ee0f322750b389312",
     "assets/models/wine.js": "d4b7b77efcf10168636fe666823833ae76a98c48d648d6476f13acea4b8f73c8",
     "assets/models/tailor.js": "7264f16dafb0d1e7178c2fd001a5aa8d29243dd29deb886450edf58616eec5ec",
     "assets/models/polewear.js": "4a105467842937c8559383635528eb8c558eb0ef286c8c01493c0fcf82691763",
     "assets/models/blender/RigifyBase.blend": "74d05dfa444d6ba32aa8305b9674f4e075ae3835048f96d141d305ad632fa489",
-    "assets/models/blender/build-gallery.py": "b84d2812b749dba87fe68a6fdca139e5f298173cc89557006df983615032a586",
+    "assets/models/blender/build-gallery.py": "1f3678f8b1356940f585bf3e3bc27f68ed5c98b453db36df20e5bb92d63e8371",
     "assets/models/blender/rig_controls.py": "fc56426441fc6eb7b6d82c42742fa6df04ba98d71d447687f77921eac7597f99",
-    "data/poses.js": "5b4ec52d4ce09ed2ff89c0d979438bcb32b9aff044f280cab97faf6b0267f73b",
+    "data/poses.js": "f60413c8a4879ca6550fe4627c0db146e6b319f3b1fb5f55322c11abb3ac13f7",
     "data/rig.mjs": "466b6e6a057669a02cfd256a436dbacced970df64440a2ab6cba61c65350ac01",
     "data/pole-contacts.mjs": "bc4a0babc984990a3d483cfd301c0aa86e8984dda61971c6a5c4bd163babc1c7",
     "data/geometry.mjs": "4b5bb7744d9f336b36996674fc6fe46de68837291af608213fe0263ed53fa8cd",
@@ -568,7 +568,7 @@
       "frame": 36,
       "floor": 0.2799225,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0040342,
+        "GEO-body_female_realistic_1": -0.0040361,
         "GEO-body_female_realistic_2": 0.0366096,
         "GEO-body_female_realistic_3": -0.0008293,
         "Metallic Wine": 0.1410228
@@ -612,6 +612,16 @@
         "GEO-body_female_realistic_2": 0.1312857,
         "GEO-body_female_realistic_3": -0.0003091,
         "Metallic Wine": 0.1244991
+      }
+    },
+    "Extended Butterfly": {
+      "frame": 39,
+      "floor": 0.4880646,
+      "minPoleGap": {
+        "GEO-body_female_realistic_1": -0.0035709,
+        "GEO-body_female_realistic_2": 0.1489067,
+        "GEO-body_female_realistic_3": 0.1654881,
+        "Metallic Wine": 0.2129435
       }
     }
   }

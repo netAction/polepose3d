@@ -15,7 +15,8 @@ export const fullPoses = {
     'Crucifix': { frame: 37, heelContact: [[0,0,0,0],[0,0,-3,-.55]] },
     'Inverted Crucifix': { frame: 38, heelContact: [[0,0,0,0],[0,0,3,.55]] },
     'Chopper': { frame: 20 },
-    'Butterfly': { frame: 21 }
+    'Butterfly': { frame: 21 },
+    'Extended Butterfly': { frame: 39, heelContact: [[-2,0,0,-.58],[0,0,0,0]] }
 };
 
 // R2 is explicitly a review set. Unresolved geometry must not silently

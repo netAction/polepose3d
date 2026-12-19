@@ -6,7 +6,7 @@
 
 Die Galerie lädt nur [RealisticFemale.glb](assets/models/RealisticFemale.glb). Grundlage ist Blenders Realistic Female aus [Human Base Meshes 1.4.1](https://www.blender.org/download/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip/) mit Rigify A.
 
-[poses.js](data/poses.js) ordnet den 16 Haltungen die Frames des Exports zu. Für Chair Spin verwendet die Galerie Frame 29 mit linker Hand oben und rechtem Ellenbogen vor dem Bauch. Front Hook Spin nutzt Frame 34 mit hohem linken Griff, beiden Daumen oben und waagerechten Unterschenkeln. Das linke Knie führt außen um die Stange, sodass Oberschenkel und Wade an unterschiedlichen Seiten anliegen. [character.js](assets/models/character.js) wendet sie ohne Änderungen am Körpernetz an. [Metallic Wine](assets/models/wine.js) ist ein eigenständiges Netz mit begrenzter Querbreite, dessen Geometrie pro Haltung berechnet und wiederverwendet wird.
+[poses.js](data/poses.js) ordnet den 17 Haltungen die Frames des Exports zu. Für Chair Spin verwendet die Galerie Frame 29 mit linker Hand oben und rechtem Ellenbogen vor dem Bauch. Front Hook Spin nutzt Frame 34 mit hohem linken Griff, beiden Daumen oben und waagerechten Unterschenkeln. Das linke Knie führt außen um die Stange, sodass Oberschenkel und Wade an unterschiedlichen Seiten anliegen. [character.js](assets/models/character.js) wendet sie ohne Änderungen am Körpernetz an. [Metallic Wine](assets/models/wine.js) ist ein eigenständiges Netz mit begrenzter Querbreite, dessen Geometrie pro Haltung berechnet und wiederverwendet wird.
 
 Unter **Look** bleiben Schnitt, Schuhe, Farben und Hautfinish beim Posenwechsel erhalten. Das erste Farbfeld wählt jeweils die Originalfarbe des Schnitts.
 

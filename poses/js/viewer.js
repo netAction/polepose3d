@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createCharacter, modelUrl } from '../../assets/models/character.js?v=hook12';
 import { createStage, stageHeight } from '../../assets/stage.js';
-import { fullPoses as stablePoses, fullPosesR2, fullPosesR3, fullPosesR4 } from '../../data/poses.js?v=ayesha9';
+import { fullPoses as stablePoses, fullPosesR2, fullPosesR3, fullPosesR4 } from '../../data/poses.js?v=extended3';
 const review = new URLSearchParams(location.search).get('review');
 const fullPoses = review === 'r4' ? fullPosesR4 : review === 'r3' ? fullPosesR3 : review === 'r2' ? fullPosesR2 : stablePoses;
 if (['r2','r3','r4'].includes(review)) document.title = review.toUpperCase()+' review | Pole Pose 3D';
@@ -37,7 +37,7 @@ async function startViewer() {
     // A long lens keeps near and far limbs in proportion.
     const camera=new THREE.PerspectiveCamera(28,1,.04,35);
     const draw=contactShading(renderer,scene,camera);
-    const rig = createCharacter(await new GLTFLoader().loadAsync(modelUrl.href+'?v=elbows1'),envMap);
+    const rig = createCharacter(await new GLTFLoader().loadAsync(modelUrl.href+'?v=extended3'),envMap);
     scene.add(rig.character);
     rig.apply({frame:1},'sport');
     const controls = new OrbitControls(camera, canvas);

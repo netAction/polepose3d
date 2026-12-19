@@ -40,9 +40,9 @@ function distances() {
     return { gaps, floor, contact, crown };
 }
 
-test('Eine Figur, 16 unterschiedliche Standbilder, keine alten Winkel',()=>{
+test('Eine Figur, 17 unterschiedliche Standbilder, keine alten Winkel',()=>{
     assert.equal(Object.keys(rig.bones).length,73);
-    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,16);
+    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,17);
     assert.equal(rig.torso.reduce((n,m)=>n+m.geometry.index.count/3,0),21160);
     assert.throws(()=>rig.apply({frame:0}));
     assert.throws(()=>rig.apply({frame:rig.times.length+1}));
@@ -65,6 +65,7 @@ const anchors = {
     'Crucifix':['thighL001','thighR001','shinL','shinR'],
     'Inverted Crucifix':['thighL001','thighR001','shinL','shinR'],
     'Chopper':['digitsL','digitsR'],
+    'Extended Butterfly':['digitsL','digitsR','shinL001'],
     'Butterfly':['digitsL','digitsR','thighL001','shinL']
 };
 for (const [name,pose] of Object.entries(fullPoses)) {

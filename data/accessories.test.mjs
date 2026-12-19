@@ -154,6 +154,8 @@ test('Ellenbogen – Beugerichtung relativ zur neutralen Gelenkachse', () => {
             const label=name+' '+side+' ('+angle.toFixed(1)+'°)';
             // The plane becomes ambiguous close to full extension.
             if (angle>5) assert.ok(up+down>0,label);
+            if (name==='Extended Butterfly')
+                assert.ok(angle<10 && up>.9 && down>.7,label);
             if (name==='Chair Spin' && side==='L') {
                 assert.ok(angle>5 && angle<15,label);
                 assert.ok(up>.9 && down>.7,label);
@@ -299,6 +301,48 @@ test('Front Hook Spin – beide Daumen oben, Armführung und Beinlinie', () => {
             const across=joint('foot'+other).sub(ankle).normalize();
             assert.ok(joint('toe'+side).sub(ankle).normalize().dot(across)>.2,style+' '+side);
         }
+        heels.release();
+    }
+});
+
+test('Extended Butterfly - split, straight legs and left shoe contact', () => {
+    const pose=fullPoses['Extended Butterfly'];
+    heels.release();
+    rig.apply(pose);
+    const joint=k=>rig.position('DEF-'+k);
+    const axis=(a,b,s)=>joint(b+s).sub(joint(a+s));
+    for (const s of ['L','R']) {
+        assert.ok(axis('thigh','shin',s).angleTo(axis('shin','foot',s))<5*Math.PI/180);
+    }
+    assert.ok(axis('thigh','foot','L').angleTo(axis('thigh','foot','R'))>110*Math.PI/180);
+    assert.ok(joint('footL').y>joint('handL').y+.5);
+    assert.ok(joint('footR').x<joint('thighR').x-.65);
+    assert.ok(joint('handL').y>joint('handR').y+.8);
+    // Measure the far side relative to the chest, independent of camera azimuth.
+    const away=joint('upper_armL').add(joint('upper_armR')).setY(0).negate().normalize();
+    for (const style of ['bare','classic','overknee']) {
+        rig.apply(pose);
+        heels.update(pose,style!=='bare','#111',style);
+        const ankle=joint('footL');
+        assert.ok(ankle.dot(away)>.045,style+' ankle behind pole');
+        const outward=away.clone().cross(new Vector3(0,1,0));
+        assert.ok(joint('toeL').sub(ankle).dot(outward)>.015,style+' left toes turned out');
+        const surfaces=style==='bare' ? rig.torso :
+            [style==='classic' ? heels.pair[0].parts[1] : heels.boots.mesh];
+        let gap=Infinity;
+        for (const mesh of surfaces) {
+            const points=rig.vertices(mesh), index=mesh.geometry.index.array;
+            triangleGaps(mesh,points,pole).forEach((d,i)=>{
+                if (d>=gap) return;
+                const center=new Vector3();
+                for (let j=0;j<3;j++) center.add(points[index[3*i+j]]);
+                center.divideScalar(3);
+                // Inversion puts the hollow on the shin side below the ankle in world Y.
+                if (style==='bare' && center.y>ankle.y-.006) return;
+                if (center.distanceTo(ankle)<.065 && center.dot(away)>.008) gap=d;
+            });
+        }
+        assert.ok(gap>=(style==='bare'?-.001:0) && gap<.001,style+' ankle gap '+gap);
         heels.release();
     }
 });
