@@ -1,4 +1,4 @@
-import { createPonytail } from './ponytail.js?v=2';
+import { createPonytail } from './ponytail.js?v=3';
 import * as THREE from '../../vendor/three/three.module.js';
 
 const tau=2*Math.PI;
@@ -53,16 +53,21 @@ function hairMaterial(coil) {
     const mat=new THREE.MeshStandardMaterial({roughness:.6,side:THREE.DoubleSide});
     mat.customProgramCacheKey=()=>coil?'coil':'scalp';
     mat.onBeforeCompile=shader=>{
-        shader.vertexShader='varying vec3 strand;\n'+shader.vertexShader.replace(
-            '#include <begin_vertex>', '#include <begin_vertex>\nstrand = '+(coil?'vec3(uv,0.)':'position')+';');
-        shader.fragmentShader='varying vec3 strand;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+        shader.vertexShader='varying vec3 strand; varying float rootDistance;\n'+shader.vertexShader.replace(
+            '#include <begin_vertex>', '#include <begin_vertex>\nrootDistance=1.-uv.y; strand = '+(coil?'vec3(uv,0.)':'position')+';');
+        shader.fragmentShader='varying vec3 strand; varying float rootDistance;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
             #include <color_fragment>
             ${coil ? 'float a=6.283185*(strand.y+1.0*strand.x);' :
             'float a=atan(strand.x,strand.y-1565.)+.0018*strand.z+.013*sin(.074*strand.z);'}
-            float locks = sin(17.*a+sin(7.*a));
+            float flow=a+.025*sin(5.*a+.003*strand.z);
+            float locks=.52*sin(9.*flow)+.31*cos(15.*flow+.6)+.17*sin(27.*flow);
+            float lightHair=smoothstep(.04,.55,diffuseColor.r);
+            float lengthwise=${coil?'1.':'smoothstep(-.15,.84,rootDistance*.78+(110.-strand.z)*.0018+.11*locks)'};
+            vec3 root=mix(vec3(.64),vec3(.23,.18,.15),lightHair);
+            diffuseColor.rgb*=mix(root,vec3(1.),lengthwise);
             float fine = sin(148.*a+2.*locks)+sin(237.*a+.65*cos(35.*a));
             float detail=1.-smoothstep(.004,.03,fwidth(a));
-            diffuseColor.rgb *= .90+.21*locks+.105*detail*fine+.13*sin(43.*a);
+            diffuseColor.rgb *= 1.+.085*locks+.035*detail*fine;
         `);
     };
     return mat;
@@ -104,5 +109,5 @@ export function createBun(rig) {
         }
         if(ponytail) ponytail.group.visible=name==='pony';
     }
-    return {root, style, setColor(color) {hair.color.set(color);coil.color.copy(hair.color).multiplyScalar(1.13);}};
+    return {root, style, setColor(color) {hair.color.set(color);coil.color.copy(hair.color).multiplyScalar(1.04);}};
 }

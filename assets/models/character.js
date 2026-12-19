@@ -1,11 +1,15 @@
 import * as THREE from '../../vendor/three/three.module.js';
 import { dressForm } from './tailor.js?v=fit2';
-import { polewear, cuts } from './polewear.js?v=fit2';
+import { polewear, cuts } from './polewear.js?v=hip3';
 import { wineSuit } from './wine.js?v=heartbreak4';
 
 export const modelUrl = new URL('./RealisticFemale.glb', import.meta.url);
 
-export function createCharacter({scene, animations: [clip]}, envMap=null) {
+export function createCharacter({scene, animations}, envMap=null) {
+    // Blender exports the shape-key action separately from the skeletal clip.
+    const [rigAction,...shapes]=animations;
+    const clip=rigAction && new THREE.AnimationClip('Gallery',rigAction.duration,
+        [...rigAction.tracks,...shapes.flatMap(a=>a.tracks.filter(t=>t.name.endsWith('.morphTargetInfluences')))]);
     const bones = {}, meshes = [], torso = [], original = new Map();
     scene.traverse(node => {
         if (node.isBone) bones[node.name] = node;

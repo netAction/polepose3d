@@ -113,7 +113,7 @@ export function setupStudio(scene,renderer,stage,pole) {
     key.shadow.mapSize.set(size,size);
     Object.assign(key.shadow.camera,{left:-1.85,right:1.85,bottom:-2,top:2,near:.4,far:11});
     key.shadow.camera.updateProjectionMatrix();
-    key.shadow.normalBias=.0018;
+    key.shadow.normalBias=.004;
     key.shadow.bias=-.000065;
     key.target.position.y=1.1;
     for(const light of [rim,accent,bounce]) light.target=key.target;
@@ -146,7 +146,8 @@ export function setupStudio(scene,renderer,stage,pole) {
         active=presets[name];
         key.color.set(active.key);
         key.intensity=active.power;
-        key.shadow.radius=active.radius;
+        // Keep the shadow filter inside the surface offset on grazing angles.
+        key.shadow.radius=active.radius*.52;
         fill.intensity=active.fill;
         rim.color.set(active.rim);
         rim.intensity=active.edge;

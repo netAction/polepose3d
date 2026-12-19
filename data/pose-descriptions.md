@@ -29,13 +29,13 @@ Revision 1 · links innen · barfuß · einzelner Moment der Rückwärtsdrehung 
 
 **Variante und Belege.** [PolePedia, Back Hook Spin](https://polepedia.com/moves/back-hook-spin/) beschreibt den hohen Außengriff, die innere Kniekehle und die zusammengeführten Fußspitzen bei offenen Knien. [PolePedia, Kneepit Grip](https://polepedia.com/moves/kneepit-grip/) erläutert den Kontakt in der Beuge. Für diese Darstellung sind die linke Innenseite, die Griffhöhen, die Neigung und der Blick gestalterisch festgelegt. Die Drehrichtung beschreibt die Bewegungsphase und lässt sich im Einzelbild nicht nachweisen.
 
-**Gesamtform.** Das Becken schwingt von der Stange weg. Der Rumpf lehnt sich zurück und zur Stange, der Kopf folgt der Brustkorbrichtung. Die rechte Schulter steht höher. Beide Knie öffnen sich nach außen, während die Unterschenkel zurück zu den gestreckten Füßen führen. Bei einer Spiegelung alle Kontaktrollen und Beugeebenen gemeinsam tauschen und neu lösen.
+**Gesamtform.** Das Becken schwingt von der Stange weg. Der Rumpf lehnt sich zurück und zur Stange. Der Blick geht aus Sicht des Models rechts an der Pole vorbei. Die rechte Schulter bleibt leicht erhöht, die linke folgt der flacheren Schulterlinie. Beide Knie öffnen sich nach außen, während die Unterschenkel zurück zu den gestreckten Füßen führen. Bei einer Spiegelung alle Kontaktrollen und Beugeebenen gemeinsam tauschen und neu lösen.
 
 | ID | Verpflichtendes Merkmal | Prüfung |
 |---|---|---|
-| G1 | Rechte Außenhand über dem Kopf, linke Innenhand unter der linken Schulter. Beide Daumen zeigen stangenaufwärts. | Seiten- und Vorderansicht, Höhe der Griffe und Ausrichtung der Handrahmen |
+| G1 | Rechte Außenhand über dem Kopf, linke Innenhand auf Scheitelhöhe. Beide Daumen zeigen stangenaufwärts. | Seiten- und Vorderansicht, Höhe der Griffe und Ausrichtung der Handrahmen |
 | G2 | Beide Hände umfassen die Pole. Handfläche, Finger und Daumen tragen jeweils bei. | `palm`, `fingers`, `thumb` je Seite mit Rolle `load`. Griffachse höchstens 1 mm und 3° abweichend, axial und seitlich kontrollieren |
-| E1 | Linker Ellenbogen unten, auf Höhe des linken Hüftgelenks. Rechter Ellenbogen nach oben mit Abstand zu Kopf und Haaren. | Differenz der Welt-Y-Werte links höchstens 15 mm. Rechts oberhalb der Schulter. Kontrolle auch von hinten |
+| E1 | Linker Oberarm innen nahe der Achsel an der Pole. Linker Ellenbogen zwischen Schulter und Griff. Rechter Ellenbogen gestreckt, mit Abstand zum Kopf. | Kontakt am oberen Abschnitt des Oberarms und Griffmitte auf Scheitelhöhe aus zwei Blickrichtungen prüfen. |
 | K1 | Die linke Kniekehle hakt ein. Die Stange liegt zwischen der rückwärtigen Fläche oberhalb der Kniebeuge und der oberen Wade. | Zwei Gegenkontakte `kneeBack` und `calf` mit Rolle `clamp`. Verlauf im Querschnitt und von der Seite prüfen |
 | K2 | Beide Knie sichtbar gebeugt und getrennt. Das rechte Bein schwingt frei. Die Fußspitzen treffen sich annähernd. | Freies Bein mindestens 5 mm von der Pole entfernt. Spitzen höchstens 5 mm auseinander, ohne Durchdringung |
 | F1 | Kopf, Rumpf, Becken, Unterarme und Füße haben keinen weiteren Halt. | Keine zusätzlichen Eindringstellen, kein Bodenkontakt. Kontrollansichten von beiden Seiten, vorne, hinten, oben und unten |
@@ -196,7 +196,7 @@ Revision 3 · Kniehaken und geschlossene Beinlinie · Heels
 
 Revision 3 · gegenläufige Fußlage und längliche Arm-/Beinkontakte · Heels
 
-**Verbindliche Nutzervorgabe.** Ein Arm ist am Ellenbogen gestreckt, der andere Unterarm hat einen langen Haltepunkt an der Pole. Die Pole wird entlang beider Unterschenkel eingeklemmt. Ein Fuß vor und einer hinter der Pole; der Fuß auf der Seite des gestreckten Arms liegt hinter der Pole.
+**Verbindliche Nutzervorgabe.** Ein Arm ist am Ellenbogen gestreckt, der andere Unterarm hat einen langen Haltepunkt an der Pole. Die linke Hand folgt der Drehung des Unterarms. Beide Unterschenkel liegen über eine lange Strecke an der Pole an. Die Knie bleiben frei. Oberhalb der Knie berühren beide unteren Oberschenkel wieder die Pole. Ein Fuß vor und einer hinter der Pole; der Fuß auf der Seite des gestreckten Arms liegt hinter der Pole.
 
 - **SCHULTER-LINKS** - Die linke Schulter folgt einer durchgehenden Linie ohne zweiten Knick. Schlüsselbein, Achselkontur und Oberarmdrall aus mehreren Richtungen prüfen. <!-- preflight: {"checkTypes":["shoulderTwist","shoulderAlignment","shoulderSurface"],"checkSide":"L"} -->
 - **ARM-LANG** - Gestreckter Ellenbogen, Handgreifkontakt an der Pole; Position und Zugrichtung im Referenzabgleich festlegen. Diese Armseite mit der hinteren Fußseite koppeln.

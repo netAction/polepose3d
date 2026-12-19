@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRig, pole } from './rig.mjs';
 import { triangleGaps } from './geometry.mjs';
-import { fullPoses } from './poses.js';
+import { fullPoses, poseForFootwear } from './poses.js';
 import { createHeels } from '../assets/models/heels.js';
 import { cuts } from '../assets/models/polewear.js';
 
@@ -56,7 +56,7 @@ test('Gigi – Öffnungen und umgebende Stege, Imogen – freie Flanken',()=>{
     }
     for(const side of [-1,1]) {
         const hip=y=>cuts.gigi({x:side*150,y,z:14});
-        assert.ok(hip(918)<0 && hip(948)>0 && hip(885)>0);
+        assert.ok(hip(918)<0 && hip(948)>0 && hip(896)>0);
         for(const y of [980,1020,1080])
             assert.ok(cuts.imogen({x:side*115,y,z:42})<0);
     }
@@ -74,8 +74,9 @@ for(const [name,pose] of Object.entries(fullPoses)) {
     test(name+' – Schnitte, Lackstiefel und unveränderte Sohlen',()=>{
         const dress=(cut,style)=>{
             heels.release();
-            rig.apply(pose,cut);
-            heels.update(pose,style!=='bare','#741332',style);
+            const fitted=poseForFootwear(pose,style);
+            rig.apply(fitted,cut);
+            heels.update(fitted,style!=='bare','#741332',style);
         };
         dress('sport','classic');
         const soles=heels.pair.map(({parts})=>parts[0].matrixWorld.clone());
@@ -160,5 +161,41 @@ test('Höhere Beinausschnitte und Imogen-Seitenbänder',()=>{
         assert.ok(cuts.imogen({x:sign*148,y:932,z:43})>0);
         assert.ok(cuts.imogen({x:sign*169,y:800,z:48})>0);
         assert.ok(cuts.imogen({x:sign*125,y:706,z:88})>0);
+    }
+});
+
+test('Gigi – Höhe und Breite beider Riemen im Beckenkoordinatensystem',()=>{
+    heels.release();
+    for(const name of ['Chair Spin','Fireman Spin']) {
+        rig.apply(fullPoses[name],'gigi');
+        const {skeleton}=rig.torso[0], hip=rig.bones['DEF-spine'];
+        const local=hip.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(hip)]).invert();
+        const points=rig.vertices(rig.outfit.suit.children[0]).map(p=>p.applyMatrix4(local).multiplyScalar(1000));
+        for(const sign of [-1,1]) {
+            const side=points.filter(p=>sign*p.x>103 && Math.abs(p.z+15)<4);
+            for(const height of [897,947]) {
+                const band=side.map(p=>p.y).filter(y=>Math.abs(y-height)<24);
+                const width=Math.max(...band)-Math.min(...band);
+                assert.ok(width>16 && width<25,name+' '+width);
+            }
+        }
+    }
+});
+
+test('Plateaulaufsohle und Absatzfleck bleiben mattschwarz',()=>{
+    for(const style of ['classic','overknee']) {
+        heels.release();
+        const pose=poseForFootwear(fullPoses.Cupid,style);
+        rig.apply(pose);
+        heels.update(pose,true,'#ff2277',style);
+        for(const {parts} of heels.pair) {
+            const {material,geometry}=parts[0];
+            assert.equal(geometry.groups.filter(g=>g.materialIndex===1).length,2);
+            assert.equal(material[0].color.getHexString(),'ff2277');
+            assert.equal(material[1].color.getHexString(),'090909');
+            assert.equal(material[1].roughness,1);
+            assert.equal(material[1].metalness,0);
+        }
+        heels.release();
     }
 });

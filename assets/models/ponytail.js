@@ -66,7 +66,7 @@ function locks(curve) {
     for(let j=0;j<20;j++) {
         const core=j===0, fine=j>12;
         const length=core ? .87 : .88+.12*sin(j*4.3);
-        const tint=core ? .65 : .98+.23*cos(j*2.7);
+        const tint=core ? .76 : .96+.09*cos(j*2.7);
         const base=positions.length/3;
         for(let i=0;i<=rows;i++) {
             const t=i/rows, u=t*length;
@@ -117,7 +117,10 @@ export function createPonytail(rig,root,hair) {
             #include <color_fragment>
             float phase=lockUV.x*6.283185+.08*sin(13.*lockUV.y);
             float detail=1.-smoothstep(.03,.24,fwidth(phase));
-            diffuseColor.rgb*=1.+detail*(.19*sin(18.*phase)+.12*sin(31.*phase));`);
+            float fade=smoothstep(.03,.93,lockUV.y+.11*sin(3.*phase)+.65*(vColor.r-.95));
+            float blond=smoothstep(.04,.55,diffuseColor.r);
+            diffuseColor.rgb*=mix(vec3(.85,.82,.79),vec3(1.15,1.19,1.22),fade)*blond+vec3(1.-blond);
+            diffuseColor.rgb*=1.+detail*(.055*sin(18.*phase)+.035*sin(31.*phase));`);
     };
     const tie=new THREE.MeshStandardMaterial({color:0x211c28,roughness:.52});
     const trim=new THREE.MeshStandardMaterial({color:0xe1b584,roughness:.32,metalness:.38});

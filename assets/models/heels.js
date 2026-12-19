@@ -27,7 +27,7 @@ function surface() {
         g.computeVertexNormals();
         return g;
     }
-    return {strip,geometry};
+    return {strip,geometry,get count(){return ix.length;}};
 }
 
 function sole() {
@@ -57,9 +57,12 @@ function sole() {
         const u=(z-6)/110,base=-204+14*Math.pow(Math.max(0,(u-.57)/.43),2);
         return [x*(1-t*.124),THREE.MathUtils.lerp(y,base,t),z+t*(19-25*u)];
     }));
+    // The last platform bevel and its tread share the rubber material.
+    const tread=shell.count+3*outline.length*6;
     shell.strip(layers,true);
     const lower=layers.at(-1);
     shell.strip(top.map((_,i)=>[lower[i],lower[lower.length-i-1]]));
+    const stiletto=shell.count;
     // Stiletto and replaceable heel tip.
     const rings=[[-40,-63,0,0],[-43,-62,17,11],[-48,-59,24,16],
         [-55,-54,28,21],[-61,-54,22,18],[-79,-53,15,12],[-103,-51,10,8],
@@ -67,7 +70,13 @@ function sole() {
         [-204,-46,5.8,5.5],[-204,-46,0,0]];
     shell.strip(rings.map(([y,z,rx,rz])=>Array.from({length:16},(_,i)=>
         [3+rx*cos(i*PI/8),y,z+rz*sin(i*PI/8)])),true);
-    return shell.geometry();
+    const tip=stiletto+9*16*6;
+    const geometry=shell.geometry();
+    geometry.addGroup(0,tread,0);
+    geometry.addGroup(tread,stiletto-tread,1);
+    geometry.addGroup(stiletto,tip-stiletto,0);
+    geometry.addGroup(tip,shell.count-tip,1);
+    return geometry;
 }
 
 // Intersect the actual posed foot with a plane. Fit a taut strap to the
@@ -204,6 +213,7 @@ function overknees(rig,patent,pair) {
 export function createHeels(rig, envMap=null) {
     const patent=new THREE.MeshStandardMaterial({color:0x15121b,roughness:.16,metalness:.18,
         envMap,envMapIntensity:1.55,side:THREE.DoubleSide});
+    const rubber=new THREE.MeshStandardMaterial({color:0x090909,roughness:1,metalness:0,side:THREE.DoubleSide});
     const silver=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.17,metalness:.9,
         envMap,side:THREE.DoubleSide});
     const base=sole(), body=rig.torso.find(m=>m.material===rig.skin);
@@ -221,7 +231,7 @@ export function createHeels(rig, envMap=null) {
         group.matrixAutoUpdate=false;
         foot.add(group);
         const parts=[base,null,null].map((geometry,j)=>{
-            const mesh=new THREE.Mesh(geometry||new THREE.BufferGeometry(),j===2?silver:patent);
+            const mesh=new THREE.Mesh(geometry||new THREE.BufferGeometry(),j===0?[patent,rubber]:j===2?silver:patent);
             mesh.castShadow=true;
             group.add(mesh);
             return mesh;

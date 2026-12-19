@@ -6,7 +6,7 @@ import { createHeels } from '../assets/models/heels.js';
 import { triangleGaps } from './geometry.mjs';
 import { preparePoleCheck } from './pole-contacts.mjs';
 import { loadRig, pole } from './rig.mjs';
-import { fullPoses } from './poses.js';
+import { fullPoses, poseForFootwear } from './poses.js';
 
 const rig = await loadRig();
 const heels = createHeels(rig);
@@ -33,7 +33,8 @@ function measure(key) {
 }
 
 for (const name of ['Cupid','Ayesha']) {
-    const path = new URL('./work/'+name.toLowerCase()+'/r1/rigify-a/',import.meta.url);
+    const revision=name==='Cupid'?'r2':'r1';
+    const path = new URL('./work/'+name.toLowerCase()+'/'+revision+'/rigify-a/',import.meta.url);
     const { targets, poleContacts } = JSON.parse(readFileSync(new URL('targets.json',path),'utf8'));
     const candidate = JSON.parse(readFileSync(new URL('candidate.json',path),'utf8'));
     const pose = fullPoses[name];
@@ -42,8 +43,9 @@ for (const name of ['Cupid','Ayesha']) {
         assert.equal(poleContacts.length,name==='Cupid'?3:6);
         for (const shoes of [false,true]) {
             heels.release();
-            rig.apply(pose,'wine');
-            heels.update(pose,shoes,'#16121b');
+            const fitted=poseForFootwear(pose,shoes?'classic':'bare');
+            rig.apply(fitted,'wine');
+            heels.update(fitted,shoes,'#16121b');
             const patches = poleContacts.filter(p => !shoes || p.id!=='L-forefoot');
             const result = preparePoleCheck(rig,patches)();
             assert.ok(result.depthCheckPassed,JSON.stringify(result));

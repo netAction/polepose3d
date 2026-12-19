@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Box3, Quaternion, Ray, Vector3 } from '../vendor/three/three.module.js';
 import { loadRig, pole } from './rig.mjs';
-import { fullPoses } from './poses.js';
+import { fullPoses, poseForFootwear } from './poses.js';
 import { triangleGaps } from './geometry.mjs';
 import { createHeels } from '../assets/models/heels.js';
 import { createBun } from '../assets/models/bun.js';
@@ -75,7 +75,9 @@ for (const [name, pose] of Object.entries(fullPoses)) {
         rig.apply(pose,'wine');
         const original = joints.map(bone => bone.quaternion.clone());
         paint(2,'#507cac','#39201b');
-        heels.update(pose,true,'#16121b');
+        const shod=poseForFootwear(pose,'classic');
+        rig.apply(shod,'wine');
+        heels.update(shod,true,'#16121b');
         const shoes = heels.pair.map(({parts}) => parts.flatMap(mesh => triangles(mesh)));
         const body = [...rig.torso,rig.suit].flatMap(mesh => triangles(mesh));
         assert.ok(shoes[0].length+shoes[1].length <= 3000, 'Polygonbudget');
@@ -145,6 +147,27 @@ test('Chair Spin – links oben, rechts vor dem Bauch, unverändert bei Frisurwe
         hair.style(style,pose.frame);
         rig.character.updateMatrixWorld(true);
         arms.forEach(([name,bone],i)=>assert.ok(before[i].equals(bone.matrixWorld),name));
+    }
+});
+
+test('Back Hook Spin - Armrotation ohne lokale Verdrehung', () => {
+    heels.release();
+    rig.reset();
+    const orientation=name=>rig.bones['DEF-'+name].getWorldQuaternion(new Quaternion());
+    for (const side of ['L','R']) {
+        const chain=['shoulder'+side,'upper_arm'+side,'upper_arm'+side+'001',
+            'forearm'+side,'forearm'+side+'001','hand'+side];
+        const rest=chain.map(orientation);
+        rig.apply(fullPoses['Back Hook Spin']);
+        const rotations=chain.map((k,i)=>orientation(k).multiply(rest[i].clone().invert()));
+        for(let i=1;i<chain.length;i++) {
+            const q=rotations[i-1].clone().invert().multiply(rotations[i]);
+            const axis=new Vector3(0,1,0).applyQuaternion(rest[i]);
+            const twist=2*Math.atan2(Math.abs(axis.dot(new Vector3(q.x,q.y,q.z))),Math.abs(q.w));
+            assert.ok(twist<Math.PI/3,chain[i]+' twist '+twist*180/Math.PI);
+            if(i===1) assert.ok(axis.angleTo(axis.clone().applyQuaternion(q))<120*Math.PI/180);
+        }
+        rig.reset();
     }
 });
 

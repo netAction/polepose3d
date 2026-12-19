@@ -7,13 +7,13 @@ export const fullPoses = {
     'Pole Sit': { frame: 11 },
     'Peter Pan': { frame: 5 },
     'Jasmine': { frame: 12 },
-    'Cupid': { frame: 13, heelFootTilt: 3.75 },
+    'Cupid': { frame: 35, heelFrame: 13 },
     'Ayesha': { frame: 14 },
     'Chair Spin': { frame: 29 },
     'Front Hook Spin': { frame: 34 },
-    'Fireman Spin': { frame: 17, heelCalfSpread: [.4, -.62] },
-    'Crucifix': { frame: 18 },
-    'Inverted Crucifix': { frame: 19 },
+    'Fireman Spin': { frame: 36, heelContact: [[0,-11,0,-.4],[0,11,0,.4]] },
+    'Crucifix': { frame: 37, heelContact: [[0,0,0,0],[0,0,-3,-.55]] },
+    'Inverted Crucifix': { frame: 38, heelContact: [[0,0,0,0],[0,0,3,.55]] },
     'Chopper': { frame: 20 },
     'Butterfly': { frame: 21 }
 };

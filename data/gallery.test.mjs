@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadRig, pole } from './rig.mjs';
 import { fullPoses } from './poses.js';
-import { triangleGaps } from './geometry.mjs';
+import { radialGap, triangleGaps } from './geometry.mjs';
 
 const rig = await loadRig();
 const ref = JSON.parse(readFileSync(new URL('./rig-reference.json',import.meta.url)));
@@ -12,6 +12,7 @@ const point = key => rig.position('DEF-'+key);
 // Identify the dominant surface region for regression checks. This does
 // not replace the per-triangle contact assignments of preparePoleCheck.
 function distances() {
+    let crown=-Infinity;
     const gaps = {}, floor = {}, contact = {};
     for (const mesh of rig.torso) {
         const points = rig.vertices(mesh);
@@ -22,6 +23,7 @@ function distances() {
                 if (skinWeight.getComponent(i,j)>skinWeight.getComponent(i,k)) k=j;
             const key = mesh.skeleton.bones[skinIndex.getComponent(i,k)].name.slice(4)
                 .replace(/^(f_.*|palm.*|thumb.*)(L|R)$/, 'digits$2');
+            if (key==='spine006') crown=Math.max(crown,p.y);
             floor[key] = Math.min(floor[key] ?? Infinity, p.y - pole.bottom);
             return key;
         });
@@ -35,7 +37,7 @@ function distances() {
             gaps[key] = Math.min(gaps[key] ?? Infinity,gap);
         });
     }
-    return { gaps, floor, contact };
+    return { gaps, floor, contact, crown };
 }
 
 test('Eine Figur, 16 unterschiedliche Standbilder, keine alten Winkel',()=>{
@@ -48,10 +50,10 @@ test('Eine Figur, 16 unterschiedliche Standbilder, keine alten Winkel',()=>{
 });
 
 const anchors = {
-    'Back Hook Spin':['digitsL','digitsR','thighL001','shinL'],
+    'Back Hook Spin':['digitsL','digitsR','thighL001','shinL','upper_armL'],
     'Hello Boys (Wrist Sit)':['digitsL','digitsR','thighL'],
     'Bird of Paradise':['thighR001','spine003','upper_armL001','forearmL'],
-    'Forearm Stand':['shinL001','shinR001'],
+    'Forearm Stand':['shinL001','shinR001','spine'],
     'Pole Sit':['digitsL','thighR','thighL'],
     'Peter Pan':['digitsL','spine002','thighR','shinR'],
     'Jasmine':['digitsL','shinR','thighR001','thighL'],
@@ -59,7 +61,7 @@ const anchors = {
     'Ayesha':['digitsL','digitsR'],
     'Chair Spin':['digitsL','digitsR'],
     'Front Hook Spin':['digitsL','digitsR','thighL001','shinL'],
-    'Fireman Spin':['digitsL','digitsR','shinL001','shinR001'],
+    'Fireman Spin':['digitsL','digitsR','thighL001','thighR001','shinL','shinR','shinL001','shinR001','forearmL','forearmL001'],
     'Crucifix':['thighL001','thighR001','shinL','shinR'],
     'Inverted Crucifix':['thighL001','thighR001','shinL','shinR'],
     'Chopper':['digitsL','digitsR'],
@@ -83,7 +85,7 @@ for (const [name,pose] of Object.entries(fullPoses)) {
             assert.ok(Math.abs(a.distanceTo(b)-lengths[0])<.00001);
             assert.ok(Math.abs(b.distanceTo(c)-lengths[1])<.00001);
         }
-        const {gaps,floor,contact} = distances();
+        const {gaps,floor,contact,crown} = distances();
         assert.ok(Math.min(...Object.values(floor))>=0);
         assert.ok(Math.min(...Object.values(gaps))>=-.012);
         for (const k of anchors[name]) assert.ok(gaps[k]<=.002,k+' '+gaps[k]);
@@ -98,8 +100,14 @@ for (const [name,pose] of Object.entries(fullPoses)) {
             assert.ok(gaps.upper_armL>0 && gaps.upper_armL001>0);
         }
         if (name==='Back Hook Spin') {
-            assert.ok(Math.abs(point('forearmL').y-point('thighL').y)<.015);
+            assert.ok(Math.abs(point('f_middle02L').y-crown)<.01);
+            assert.ok(point('forearmL').y>point('upper_armL').y);
             assert.ok(point('handR').y > point('spine006').y);
+            const elbow=point('forearmR');
+            const upper=elbow.clone().sub(point('upper_armR'));
+            assert.ok(upper.angleTo(point('handR').sub(elbow))<2*Math.PI/180);
+            assert.ok(point('upper_armR').y-point('upper_armL').y<.13);
+            assert.ok(point('spine006').x<-.10);
         }
         if (name==='Forearm Stand') {
             for (const key of ['digitsL','digitsR','forearmL','forearmR']) assert.ok(floor[key] < .002);
@@ -120,3 +128,67 @@ for (const [name,pose] of Object.entries(fullPoses)) {
         assert.equal(rig.suit.geometry,geometry);
     });
 }
+
+// Measure horizontal strips on the actual skinned triangles, in millimetres.
+function profile(name) {
+    rig.apply(fullPoses[name]);
+    const near=[];
+    for (const mesh of rig.torso) {
+        const points=rig.vertices(mesh), ids=mesh.geometry.index.array;
+        for(let i=0;i<ids.length;i+=3) {
+            const tri=[points[ids[i]],points[ids[i+1]],points[ids[i+2]]];
+            if (tri.some(p=>Math.hypot(p.x,p.z)<.06)) near.push(tri);
+        }
+    }
+    return (mm,side=0)=>{
+        const band={radius:pole.radius,bottom:(mm-.1)/1000,top:(mm+.1)/1000};
+        return 1000*Math.min(...near.filter(tri=>tri[0].x*side>=0).map(tri=>radialGap(tri,band)));
+    };
+}
+
+test('Cupid und Fireman Spin – durchgehende Kontaktstrecken',()=>{
+    for (const [name,start,end] of [['Cupid',360,530],['Fireman Spin',1570,1680]]) {
+        const gap=profile(name);
+        for(let y=start;y<=end;y+=10) {
+            const d=gap(y);
+            assert.ok(d>=0 && d<=2,name+' '+y+' mm, Abstand '+d);
+        }
+    }
+});
+
+for (const [name,up] of [['Crucifix',1],['Inverted Crucifix',-1]]) {
+    test(name+' – freie Knie zwischen zwei langen Kontaktstrecken',()=>{
+        const gap=profile(name);
+        assert.ok(point('footL').z*point('footR').z<0);
+        for(const [side,sign] of [['L',1],['R',-1]]) {
+            const knee=point('shin'+side), hip=point('thigh'+side), foot=point('foot'+side);
+            const angle=knee.clone().sub(hip).angleTo(foot.sub(knee))*180/Math.PI;
+            assert.ok(angle>5 && angle<30);
+            const at=dy=>gap(knee.y*1000+up*dy,sign);
+            for(const y of [-10,0,10]) assert.ok(at(y)>2);
+            for(const [from,to] of [[40,120],[-190,-120]]) {
+                for(let y=from;y<=to;y+=10) assert.ok(at(y)<=2,side+' '+y+' mm, Abstand '+at(y));
+            }
+        }
+    });
+}
+
+test('Fireman Spin - freie Knie und beidseitige Kontakte',()=>{
+    const gap=profile('Fireman Spin');
+    for(const [side,sign] of [['L',1],['R',-1]]) {
+        const knee=point('shin'+side).y*1000;
+        const at=dy=>gap(knee+dy,sign);
+        for(const y of [-10,0,10]) assert.ok(at(y)>2,side+' knee '+at(y));
+        for(const y of [25,30,35,40]) assert.ok(at(y)<=2,side+' thigh '+at(y));
+        for(let y=-200;y<=-90;y+=10) assert.ok(at(y)<=2,side+' '+y+' mm, Abstand '+at(y));
+    }
+});
+
+test('Fireman Spin, Chair Spin und Hello Boys – gestrecktere Handgelenke',()=>{
+    for(const [name,side,max] of [['Fireman Spin','L',50],['Chair Spin','L',34],['Chair Spin','R',26],['Hello Boys (Wrist Sit)','R',5]]) {
+        rig.apply(fullPoses[name]);
+        const wrist=point('hand'+side);
+        const angle=wrist.clone().sub(point('forearm'+side)).angleTo(point('f_middle01'+side).sub(wrist));
+        assert.ok(angle*180/Math.PI<max,name+' '+side);
+    }
+});

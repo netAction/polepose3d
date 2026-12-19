@@ -1,0 +1,166 @@
+{
+  "world": "XYZ, Y oben, Sicht der Figur. Beugung ab Streckung. Zielintervalle inklusive Toleranz.",
+  "origin": "Cupid R2 · linker Fuß barfuß an der Sohle, mit Schuhen an der inneren Plateauseite",
+  "P0": "Stabile Ketten ±0.01 mm, Boden frei, keine weiteren Pole-Durchdringungen, Gelenk- und Sichtkontrolle.",
+  "P1": "Kontaktspalt bis +2 mm, Untergrenze nach pole-contacts.mjs. Bewegliche Kontaktachsen nur innerhalb der Höhenfenster.",
+  "pairs": [
+    "R-kneeBack (+Z) / R-calf (-Z)",
+    "L-forefoot barfuß, mit Heels stattdessen innere Plateaukante"
+  ],
+  "targets": [
+    {
+      "id": "HAKEN",
+      "key": "shinR.x",
+      "interval": [
+        -165,
+        -110
+      ],
+      "unit": "mm",
+      "priority": "P1"
+    },
+    {
+      "id": "HAKEN",
+      "key": "shinR.y - thighR.y",
+      "interval": [
+        55,
+        125
+      ],
+      "unit": "mm",
+      "priority": "P1"
+    },
+    {
+      "id": "HAKEN",
+      "key": "kneeR",
+      "interval": [
+        95,
+        125
+      ],
+      "unit": "deg",
+      "priority": "P1"
+    },
+    {
+      "id": "HAKEN",
+      "key": "footR.z",
+      "interval": [
+        -300,
+        -180
+      ],
+      "unit": "mm",
+      "priority": "P1"
+    },
+    {
+      "id": "FUSS",
+      "key": "kneeL",
+      "interval": [
+        0,
+        3
+      ],
+      "unit": "deg",
+      "priority": "P1"
+    },
+    {
+      "id": "FUSS",
+      "key": "soleGap",
+      "interval": [
+        0,
+        2
+      ],
+      "unit": "mm",
+      "priority": "P1"
+    },
+    {
+      "id": "FUSS",
+      "key": "footL.y",
+      "interval": [
+        500,
+        600
+      ],
+      "unit": "mm",
+      "priority": "P1"
+    },
+    {
+      "id": "LINIE",
+      "key": "handR.y - spine006.y",
+      "interval": [
+        220,
+        520
+      ],
+      "unit": "mm",
+      "priority": "P1"
+    },
+    {
+      "id": "LINIE",
+      "key": "handL.x - upper_armL.x",
+      "interval": [
+        300,
+        490
+      ],
+      "unit": "mm",
+      "priority": "P1"
+    },
+    {
+      "id": "LINIE",
+      "key": "thighR.y - thighL.y",
+      "interval": [
+        80,
+        160
+      ],
+      "unit": "mm",
+      "priority": "P1"
+    }
+  ],
+  "poleContacts": [
+    {
+      "id": "R-calf",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "calf",
+      "role": "load",
+      "triangles": [
+        5916,
+        5917,
+        5920,
+        5921,
+        5934,
+        5935,
+        6111,
+        6253
+      ]
+    },
+    {
+      "id": "L-forefoot",
+      "mesh": "GEO-body_female_realistic_1",
+      "region": "rigid",
+      "role": "load",
+      "triangles": [
+        9348,
+        9349,
+        9350,
+        9352,
+        9353,
+        9442,
+        9443,
+        10484,
+        10485,
+        10689,
+        10742
+      ]
+    },
+    {
+      "id": "R-kneeBack",
+      "mesh": "GEO-body_female_realistic_3",
+      "region": "kneeBack",
+      "role": "clamp",
+      "triangles": [
+        206,
+        207,
+        208,
+        209,
+        212,
+        213,
+        401,
+        417,
+        477
+      ]
+    }
+  ]
+}

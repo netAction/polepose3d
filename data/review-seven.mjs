@@ -6,7 +6,8 @@ import { Vector3 as V } from '../vendor/three/three.module.js';
 import { loadRig, pole } from './rig.mjs';
 import { fullPoses as gallery } from './poses.js';
 // R1 measures the original right-high grip, unlike the current gallery.
-const fullPoses = { ...gallery, 'Chair Spin': { frame: 15 }, 'Front Hook Spin': { frame: 16 } };
+const fullPoses = { ...gallery, 'Chair Spin': { frame: 15 }, 'Front Hook Spin': { frame: 16 },
+    'Fireman Spin': {frame:17,heelCalfSpread:[.4,-.62]}, 'Crucifix': {frame:18}, 'Inverted Crucifix': {frame:19} };
 import { preparePoleCheck } from './pole-contacts.mjs';
 import { prepareBodyCheck } from './body-check.mjs';
 import { axialTwistRad, triangleGaps } from './geometry.mjs';

@@ -50,10 +50,11 @@ function briefs({x,y,z},body) {
     const crotch=24*(1-ramp(5,32,x));
     if (body) return y-leg+crotch;
     const angle=Math.atan2(x,z-14);
-    const rise=mix(867,958,ramp(0,1.58,angle))-31*ramp(1.58,3.14,angle);
-    // Keep at least 19 mm of strap on both sides of each tapered opening.
-    const opening=oval(110*(angle-1.6),y-rise+40,106,21);
-    const hem=.5*(leg+rise-79-hypot(leg-rise+79,14));
+    const rise=mix(867,958,ramp(0,1.58,angle))-31*ramp(1.58,3.14,angle)
+        +12*ramp(0,38,z)*ramp(80,125,x);
+    // Cut both straps from the same waist curve, with a higher lower edge.
+    const opening=oval(110*(angle-1.6),y-rise+35,106,15);
+    const hem=mix(leg,rise-70,ramp(50,112,x));
     return min(y-hem+crotch,rise-y,-opening);
 }
 
@@ -157,6 +158,14 @@ function measureCloth(cut,{dx,dy},form,body) {
         const ratio=length/max(1,p.distanceTo(rest));
         return THREE.MathUtils.clamp(ratio,.9,3);
     }
+    // Measure both Gigi bands in the pelvis frame. The skin underneath can
+    // slide with the thighs, especially below the opening at the back.
+    let hipSpace;
+    if (cut==='gigi') {
+        const {skeleton}=form.points[0].mesh;
+        const hip=skeleton.getBoneByName('DEF-spine');
+        hipSpace=hip.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(hip)]).invert();
+    }
     return (p,ids,w)=>{
         const {x,y,z}=p;
         if(y<650) return p;
@@ -173,6 +182,17 @@ function measureCloth(cut,{dx,dy},form,body) {
             if(cut==='imogen') uv.y+=(y-706)*(local(dy)-1)*(1-ramp(8,28,abs(y-706)));
         } else if(cut==='nova') {
             uv.y+=(y-1100)*(local(dy)-1)*(1-ramp(46,102,abs(y-1100)));
+        }
+        if (hipSpace && y>805 && y<1000) {
+            const sideBand=ramp(50,103,abs(x))*ramp(805,862,y)*(1-ramp(961,1000,y));
+            if (sideBand>0) {
+                posed.setScalar(0);
+                for (let j=0;j<3;j++) posed.addScaledVector(body.positions[ids[j]],w.getComponent(j));
+                posed.applyMatrix4(hipSpace).multiplyScalar(1000);
+                // Keep folds of the raised thigh from producing a second band.
+                uv.y+=sideBand*min(8*ramp(853,879,y),posed.y-y);
+                uv.z+=sideBand*(posed.z-z);
+            }
         }
         return uv;
     };
