@@ -1,9 +1,44 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import { dressForm } from './tailor.js?v=fit2';
-import { polewear, cuts } from './polewear.js?v=hip3';
+import { dressForm } from './tailor.js?v=fit3';
+import { polewear, cuts } from './polewear.js?v=hip4';
 import { wineSuit } from './wine.js?v=heartbreak4';
 
 export const modelUrl = new URL('./RealisticFemale.glb', import.meta.url);
+
+// The corrective shape is sculpted in posed space. Its bind-space normals
+// can point inwards after skinning. Rebuild them once before GPU upload.
+function raisedArmNormals(meshes) {
+    const V=THREE.Vector3, shared=new Map(), updates=[];
+    for (const mesh of meshes) {
+        const k=mesh.morphTargetDictionary?.['Raised arm contour'];
+        if (k===undefined || mesh.morphTargetInfluences[k]<.99) continue;
+        const {attributes:{position,normal},index,morphAttributes}=mesh.geometry;
+        const delta=morphAttributes.normal[k], n=new V();
+        const vertices=[];
+        for (let i=0;i<position.count;i++) {
+            if (position.getY(i)<.90 || position.getY(i)>1.46) continue;
+            const key=new V().fromBufferAttribute(position,i).toArray().join('/');
+            if (!shared.has(key)) shared.set(key,{p:mesh.getVertexPosition(i,new V()),sum:new V()});
+            const vertex=vertices[i]=shared.get(key);
+            if (n.fromBufferAttribute(delta,i).lengthSq()>0)
+                updates.push({mesh,i,vertex,normal,delta});
+        }
+        for (let i=0;i<index.count;i+=3) {
+            const a=vertices[index.getX(i)], b=vertices[index.getX(i+1)], c=vertices[index.getX(i+2)];
+            if (!a || !b || !c) continue;
+            THREE.Triangle.getNormal(a.p,b.p,c.p,n);
+            a.sum.add(n); b.sum.add(n); c.sum.add(n);
+        }
+    }
+    for (const {mesh,i,vertex,normal,delta} of updates) {
+        if (!vertex.sum.lengthSq()) continue;
+        const zero=mesh.applyBoneTransform(i,new V());
+        const axis=(x,y,z)=>mesh.applyBoneTransform(i,new V(x,y,z)).sub(zero);
+        const inverse=new THREE.Matrix4().makeBasis(axis(1,0,0),axis(0,1,0),axis(0,0,1)).invert();
+        const n=vertex.sum.clone().transformDirection(inverse).sub(new V().fromBufferAttribute(normal,i));
+        delta.setXYZ(i,n.x,n.y,n.z);
+    }
+}
 
 export function createCharacter({scene, animations}, envMap=null) {
     // Blender exports the shape-key action separately from the skeletal clip.
@@ -22,7 +57,7 @@ export function createCharacter({scene, animations}, envMap=null) {
         }
     });
     if (torso.length !== 3 || !clip || !bones['DEF-spine'])
-        throw new Error('Unvollständiges Rigify-Modell');
+        throw new Error('Incomplete Rigify model');
     const skin = torso.find(m => m.material.name === 'Stein').material;
     const sport = torso.map(m => m.material).filter(m => m !== skin);
     const mixer = new THREE.AnimationMixer(scene);
@@ -71,6 +106,12 @@ export function createCharacter({scene, animations}, envMap=null) {
         for (const outfit of wardrobe.values()) outfit.suit.visible=selected===outfit;
         fitClothes();
         character.updateWorldMatrix(true, true);
+    }
+    // Sample the Back Hook correction before any pose is rendered.
+    if (times.length>=8 && torso.some(m=>m.morphTargetDictionary?.['Raised arm contour']!==undefined)) {
+        apply({frame:8},'sport');
+        raisedArmNormals(torso);
+        apply({frame:1},'sport');
     }
     return { character, bones, meshes, torso, skin, sport, apply, times, fittingForm, fitClothes,
         get outfit() { return selected; }, get suit() { return wine?.suit; } };

@@ -100,10 +100,15 @@ export function tailor(form, field, lift, {detail=6, bounds=()=>true, coordinate
         return i;
     }
     function cut(a,b,c) {
+        // A short edge in the rest mesh can span much of the gusset after
+        // a straddle. Clip at garment resolution even on those triangles.
         const size=Math.sqrt(Math.max(a.p.distanceToSquared(b.p),a.p.distanceToSquared(c.p),b.p.distanceToSquared(c.p)));
+        const gusset=a.p.y>720 && a.p.y<860 && Math.abs(a.p.x)<85;
+        const span=gusset ? Math.max(size,Math.sqrt(Math.max(a.uv.distanceToSquared(b.uv),
+            a.uv.distanceToSquared(c.uv),b.uv.distanceToSquared(c.uv)))) : size;
         const hi=Math.max(a.d,b.d,c.d),lo=Math.min(a.d,b.d,c.d);
-        if (hi < -size*1.8) return;
-        if (size>detail && lo<size*1.8) {
+        if (hi < -span*1.8) return;
+        if (size>detail*.4 && span>detail && lo<span*1.8) {
             const ab=along(a,b,.5),bc=along(b,c,.5),ca=along(c,a,.5);
             cut(a,ab,ca); cut(ab,b,bc); cut(ca,bc,c); cut(ab,bc,ca);
             return;
@@ -115,7 +120,14 @@ export function tailor(form, field, lift, {detail=6, bounds=()=>true, coordinate
             const v=tri[i], next=tri[(i+1)%3];
             if (v.d>0) poly.push(add(v));
             if ((v.d>0)!==(next.d>0)) {
-                const end=along(v,next,v.d/(v.d-next.d));
+                    let end=along(v,next,v.d/(v.d-next.d));
+                    if (gusset && Math.abs(end.d)>.08) {
+                        let inside=v.d>0?v:next, outside=v.d>0?next:v;
+                        for(let j=0;j<6;j++) {
+                            if(end.d>0) inside=end; else outside=end;
+                            end=along(inside,outside,.5);
+                        }
+                    }
                 end.d=0;
                 const id=add(end);
                 poly.push(id);

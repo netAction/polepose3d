@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import { panoramas } from './environments.js?v=room2';
+import { panoramas } from './environments.js?v=room4';
+import { createLoft } from './loft.js?v=2';
 import { createClub } from './club.js';
 
 const sun=new THREE.Vector3(-.092,.062,-1).normalize();
@@ -124,7 +125,8 @@ export function setupStudio(scene,renderer,stage,pole) {
     const sky=createSkybox(), floor=createFloor();
     const galaxyFloor=floor.material;
     const shadows=new THREE.ShadowMaterial({opacity:.32,depthWrite:false});
-    let world,club;
+    const daylight=new THREE.Color(0xece9e3);
+    let world,club,loft;
     function environment(name,color) {
         if(world!==name) azimuth=undefined;
         world=name;
@@ -133,12 +135,18 @@ export function setupStudio(scene,renderer,stage,pole) {
             scene.add(club);
         }
         if(club) club.visible=name==='neon';
-        sky.visible=name!=='neon';
+        if(name==='loft' && !loft) {
+            loft=createLoft();
+            scene.add(loft);
+        }
+        if(loft) loft.visible=name==='loft';
+        scene.background=name==='loft' ? daylight : null;
+        sky.visible=name!=='neon' && name!=='loft';
         const uniforms=sky.material.uniforms;
         uniforms.environmentId.value=['galaxy','dark','loft','neon','golden'].indexOf(name);
         uniforms.backdrop.value.set(color);
         floor.material=name==='galaxy' ? galaxyFloor : shadows;
-        floor.visible=name!=='neon';
+        floor.visible=sky.visible;
     }
     scene.add(sky,floor,key.target,key,rim,accent,bounce,fill,stage,pole);
     let active,azimuth;
@@ -158,6 +166,7 @@ export function setupStudio(scene,renderer,stage,pole) {
     }
     function orient(camera,target) {
         if (club?.visible) club.userData.update(camera);
+        if (loft?.visible) loft.userData.update(camera);
         const golden=world==='golden';
         const yaw=Math.atan2(camera.position.x-target.x,camera.position.z-target.z);
         if(azimuth===undefined || Math.abs(yaw-azimuth)>1e-5) {

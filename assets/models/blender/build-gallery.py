@@ -98,13 +98,13 @@ def hook():
     start((-285,1010,125),(252,-33,30),(97,406,-152),(320,-115,-90),(102,398,-180),(6,3),look=-38)
     leg('L',(340,-197,-92),(-203,-124,-300))
     leg('R',(-143,-338,-165),(322,-9,-206))
-    move_abs('shoulder.L',rotation('chest') @ R(Z,-19.5) @ R(Y,-4) @ R(pb['DEF-shoulder.L'].bone.matrix_local.to_3x3() @ Y,-33))
-    move_abs('shoulder.R',rotation('chest') @ R(Z,10) @ R(Y,14) @ R(X,-80))
-    move_abs('neck',rotation('chest') @ R(X,-5) @ R(Z,-18))
+    move_abs('shoulder.L',rotation('chest') @ R(Z,-14) @ R(Y,-4) @ R(pb['DEF-shoulder.L'].bone.matrix_local.to_3x3() @ Y,-33))
+    move_abs('shoulder.R',rotation('chest') @ R(Z,10) @ R(Y,19) @ R(X,-48))
+    move_abs('neck',rotation('chest') @ R(X,-17) @ R(Z,-18))
     move_abs('head',rotation('chest') @ R(X,12) @ R(Z,-38))
     update()
-    arm('L',1716,(82,-14),(180,1490,-105),roll=-153)
-    arm('R',None,(-1,.50),(-410,1680,-35),roll=-140,elbow_angle=1)
+    arm('L',1716,(82,-14),(180,1490,-41),roll=-153)
+    arm('R',None,(-.7,.82),(-410,1680,-35),roll=-140,elbow_angle=1)
     # Rigify distributes twist via intermediate tweak controls. Set the
     # roll without moving the joint centres or either grip.
     for side,angles in [('L',(-19,-8,73,0)),('R',(25,0,-25,0))]:
@@ -183,7 +183,8 @@ def cupid(bare=False):
     limb('L',True,web((180,-158,44)),web((185,-137,81)))
 
 def ayesha():
-    start((540,1545,0),(0,0,-1),(-64,-77,0),(19,-42,-312),(-41,-92,0),(23,11),0)
+    start((490,1570,0),(0,0,-1),(-34,-94,0),(19,-42,-312),(-45,-90,0),(23,11),0)
+    round_back((9,13,5))
     for s,sign in [('L',-1),('R',1)]:
         long_leg(s,(-264,-46,737*sign),(-148,-23,375*sign))
     split_grip('L',(.809,-.588),(179.7,872.4,-83.5),True,2.2,0)
@@ -350,14 +351,24 @@ def butterfly_r2():
 # R3: use the calibrated upright grip on both sides. The elbow plane of
 # elevated arms follows the raised shoulder girdle, including near extension.
 def chair_r3():
-    start((-315,1000,-45),(.85,-.13,-.53),(.01,1,-.19),(.8,-.13,-.59),(.15,1,.10),(29,0))
+    start((-369,1000,-137),(.85,-.13,-.53),(.01,1,-.19),(.8,-.13,-.59),(.15,1,.10),(29,0))
     round_back((11,18,8))
     leg('L',(215,-23,335),(5,-375,-10))
     leg('R',(185,-32,355),(-5,-375,-12))
-    move_abs('shoulder.R',rotation('chest') @ R(Z,21))
+    move_abs('shoulder.R',rotation('chest') @ R(Z,38) @ R(Y,-13))
+    move_abs('shoulder.L',rotation('chest') @ R(Z,3) @ R(Y,-38) @ R(pb['DEF-shoulder.L'].bone.matrix_local.to_3x3() @ Y,-21))
     update()
-    arm('L',1940,(-24,-80),(-140,1751,-173),roll=140)
-    arm('R',1290,(-51,66),(-295,1290,232),roll=5)
+    # Tip the closed grip around the middle knuckle so the forearm can
+    # follow the elbow hinge instead of rolling the elbow back for reach.
+    def chair_grip(target,rot):
+        target.z=0
+        palm=rot @ (template['hand_fk'] @ (pb['f_middle.01.L'].bone.head_local-pb['hand_fk.L'].bone.head_local))
+        palm.z=0
+        tilt=R(R(Z,30) @ palm.cross(Z).normalized(),12)
+        pivot=Z*33
+        return tilt @ (target-pivot)+pivot+palm.normalized()*3,tilt @ rot
+    arm('L',None,(-2,-78),(80,1690,-211),roll=-35,grip=chair_grip,elbow_angle=10)
+    arm('R',1290,(-51,66),(-295,1270,260),roll=5)
 
 def front_hook_r3():
     start((-202.823,1160,-173.443),(.95959,0,.28141),(.10,1,0),(1,-.1,.29),(.18,1,.19),(27,1))
@@ -384,7 +395,12 @@ def front_hook_r4():
     move_abs('shoulder.R',rotation('chest') @ R(Z,13) @ R(Y,1))
     update()
     arm('L',None,(-.1,-1),(80,1800,230),roll=10,grip=high_grip,elbow_angle=2.4)
-    arm('R',1570,(-1,.74),(-520,1650,410),roll=100)
+    arm('R',1570,(-1,.74),(-520,1650,410),roll=49)
+    # Keep elbow flexion in the hinge plane and distribute pronation
+    # towards the wrist without moving the fingers or elbow centre.
+    for name,degrees in zip(arm_tweaks('R'),(-50,-38,0,23)):
+        pb[name].matrix_basis=R(Y,degrees).to_4x4()
+    update()
     for side,roll,turn in [('L',20,9),('R',-50,-9)]:
         shin='shin_fk.'+side
         foot='foot_fk.'+side
@@ -498,6 +514,7 @@ def sample_shape(key,frame,strength=1):
     for i,value in [(frame-1,0),(frame,strength),(frame+1,0)]:
         key.value=value
         key.keyframe_insert('value',frame=i)
+sample_shape(back,14,.63)
 sample_shape(back,20)
 sample_shape(back,29,.48)
 
@@ -532,6 +549,7 @@ def hook_shoulder():
     center=point('upper_arm.R')*.001
     left=point('upper_arm.L')*.001
     left_region={}
+    upper_arm={}
     matrices={group.index:pb[group.name].matrix @ pb[group.name].bone.matrix_local.inverted()
               for group in body.vertex_groups if group.name.startswith('DEF-') and group.name in pb}
     positions={}
@@ -544,10 +562,12 @@ def hook_shoulder():
         # Ease the abrupt change of direction between clavicle and humerus
         # across the deltoid. Keep the elbow, head and torso out of the blend.
         bone=body.vertex_groups[weights[0][1]].name
+        if bone.startswith(('DEF-upper_arm.R','DEF-forearm.R')):
+            upper_arm[v.index]=skin.to_3x3().inverted()
         if bone.startswith(('DEF-shoulder.R','DEF-upper_arm.R','DEF-breast.R','DEF-spine.003')):
             d=(p-center).length
             if d<.162:
-                region[v.index]=(skin.to_3x3().inverted(),smooth((.162-d)/.104))
+                region[v.index]=skin.to_3x3().inverted()
         elif bone.startswith(('DEF-shoulder.L','DEF-upper_arm.L','DEF-spine.004')):
             # Smooth the rear crease only, away from the pole contact.
             weight=smooth((.142-(p-left).length)/.075)*smooth((p.y-.032)/.043)
@@ -558,21 +578,66 @@ def hook_shoulder():
         if a in neighbors and b in positions: neighbors[a].append(b)
         if b in neighbors and a in positions: neighbors[b].append(a)
     original=positions.copy()
-    mid=(point('shoulder.R')+point('forearm.R'))*.0005
-    for i,(_,weight) in region.items():
-        positions[i]=positions[i]+(mid-center)*(.13*weight)
-    for _ in range(12):
-        positions.update({i:positions[i].lerp(sum((positions[j] for j in js),V())/len(js),.55)
-                          for i,js in neighbors.items() if js})
+    # Blend the two open ends of the shoulder patch in curved coordinates.
     axis=(point('forearm.R')-point('upper_arm.R')).normalized()
-    for i,(inv,weight) in region.items():
-        # Retain the deltoid volume lost to linear skinning and smoothing.
-        radial=original[i]-center
-        radial-=axis*radial.dot(axis)
-        key.data[i].co+=inv @ ((positions[i]-original[i]+radial*.19)*weight)
-    for _ in range(14):
+    side=point('shoulder.R')*.001-center
+    normal=axis.cross(side).normalized()
+    side=normal.cross(axis)
+    twist=math.pi
+    uv={}
+    for i in set(region) | {j for i in region for j in neighbors[i]}:
+        d=positions[i]-center
+        arm=d.dot(axis)>.115 and d.dot(side)<.080
+        radial=d.dot(side)-.005 if arm else d.dot(axis)-.024
+        angle=math.atan2(d.dot(normal)-.008,radial)
+        if arm: angle-=twist
+        if i in region:
+            p=body.data.vertices[i].co
+            angle=math.atan2(p.y-.01,(p.z-1.255)*.66-(p.x+.15)*.75)
+        uv[i]=V((math.cos(angle),math.sin(angle),float(arm)))
+    # Use the rest pose to seed the winding, then relax the angle separately
+    # from distance along the arm to preserve volume across the half turn.
+    for _ in range(220):
+        relaxed={}
+        for i in region:
+            p=uv[i]
+            angle=math.atan2(p.y,p.x)
+            delta=sum(math.atan2(p.x*uv[j].y-p.y*uv[j].x,p.x*uv[j].x+p.y*uv[j].y) for j in neighbors[i])
+            angle+=.75*delta/len(neighbors[i])
+            t=sum(uv[j].z for j in neighbors[i])/len(neighbors[i])
+            relaxed[i]=V((math.cos(angle),math.sin(angle),.25*p.z+.75*t))
+        uv.update(relaxed)
+    for i in region:
+        x,y,t=uv[i]
+        x,y=(x*math.cos(t*twist)-y*math.sin(t*twist),x*math.sin(t*twist)+y*math.cos(t*twist))
+        u=1-t
+        origin=center+axis*(.16*t-.042*u)+side*(.086*u**1.25+.004)+normal*(.005+.014*t*u)
+        inward=(axis*u**3+side*(t+.18*u)).normalized()
+        radius=.042+.09*u**3
+        surface=origin+(inward*x+normal*y).normalized()*radius
+        positions[i]=original[i].lerp(surface,smooth(t/.16)*smooth(u/.16))
+    # Smooth the clavicle transition without narrowing the arm shaft.
+    amounts={i:(.66*smooth((.5-p.z)/.2)+.055)*smooth(p.z/.042)
+             for i,p in uv.items() if i in region}
+    for _ in range(23):
+        positions.update({i:positions[i].lerp(sum((positions[j] for j in neighbors[i]),V())/len(neighbors[i]),amounts[i])
+                          for i in region})
+    # Carry the shoulder offset along the upper arm, tapering before the wrist.
+    for i,inv in (upper_arm | region).items():
+        along=(positions[i]-center).dot(axis)
+        if i in region:
+            amount=smooth((along+.015)/.08)*(1-.32*smooth((along-.065)/.095))
+            amount*=smooth((.162-(positions[i]-center).length)/.066+smooth((along-.09)/.055))*smooth((.155-(positions[i]-center).dot(side))/.083)
+        else:
+            if along>.36: continue
+            amount=.68*smooth((.36-along)/.20)
+        positions[i]=positions[i]+amount*(side*.024+normal*.004)
+        region[i]=inv
+    for i,inv in region.items():
+        key.data[i].co+=inv @ (positions[i]-original[i])
+    for _ in range(26):
         positions.update({i:positions[i].lerp(sum((positions[j] for j in js),V())/len(js),.55)
-                          for i,js in neighbors.items() if js})
+                          for i in left_region if (js:=neighbors[i])})
     for i,(inv,weight) in left_region.items():
         key.data[i].co+=inv @ ((positions[i]-original[i])*weight)
     sample_shape(key,8)

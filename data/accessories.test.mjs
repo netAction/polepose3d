@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Box3, Quaternion, Ray, Vector3 } from '../vendor/three/three.module.js';
 import { loadRig, pole } from './rig.mjs';
 import { fullPoses, poseForFootwear } from './poses.js';
+import { prepareBodyCheck } from './body-check.mjs';
 import { triangleGaps } from './geometry.mjs';
 import { createHeels } from '../assets/models/heels.js';
 import { createBun } from '../assets/models/bun.js';
@@ -130,6 +131,40 @@ test('High Ponytail – Schwerkraft, Körper, Pole und Bühne in allen Posen', (
     }
 });
 
+test('Ellenbogen – Beugerichtung relativ zur neutralen Gelenkachse', () => {
+    heels.release();
+    // A distance-based angle alone cannot distinguish flexion from extension.
+    // Transport the neutral hinge axis with both bones adjacent to the elbow.
+    for (const side of ['L','R']) {
+        rig.reset();
+        const point=k=>rig.position('DEF-'+k+side);
+        const upper=()=>point('forearm').sub(point('upper_arm')).normalize();
+        const lower=()=>point('hand').sub(point('forearm')).normalize();
+        const hinge=upper().cross(lower()).normalize();
+        const axes=['upper_arm'+side+'001','forearm'+side].map(name=>{
+            const rotation=()=>rig.bones['DEF-'+name].getWorldQuaternion(new Quaternion());
+            const local=hinge.clone().applyQuaternion(rotation().invert());
+            return ()=>local.clone().applyQuaternion(rotation());
+        });
+        for (const [name,pose] of Object.entries(fullPoses)) {
+            rig.apply(pose,'sport');
+            const a=upper(), b=lower(), angle=a.angleTo(b)*180/Math.PI;
+            const bend=a.cross(b).normalize();
+            const [up,down]=axes.map(axis=>axis().dot(bend));
+            const label=name+' '+side+' ('+angle.toFixed(1)+'°)';
+            // The plane becomes ambiguous close to full extension.
+            if (angle>5) assert.ok(up+down>0,label);
+            if (name==='Chair Spin' && side==='L') {
+                assert.ok(angle>5 && angle<15,label);
+                assert.ok(up>.9 && down>.7,label);
+            }
+            if (name==='Front Hook Spin' && side==='R')
+                assert.ok(up>.85 && down>.5,label);
+        }
+    }
+    rig.reset();
+});
+
 test('Chair Spin – links oben, rechts vor dem Bauch, unverändert bei Frisurwechsel', () => {
     rig.reset();
     const hair=createBun(rig);
@@ -150,12 +185,52 @@ test('Chair Spin – links oben, rechts vor dem Bauch, unverändert bei Frisurwe
     }
 });
 
+test('Back Hook Spin – rechte Schulter und Oberarm ohne Selbstüberschneidungen', () => {
+    heels.release();
+    const inspect=prepareBodyCheck(rig);
+    rig.apply(fullPoses['Back Hook Spin'],'gigi');
+    const shoulder=part=>/^DEF-(shoulderR|upper_armR)/.test(part.bone);
+    assert.deepEqual(inspect().filter(({a,b})=>shoulder(a)||shoulder(b)),[]);
+    rig.reset();
+});
+
+test('Back Hook Spin – Schattierung der rechten Schulter folgt der Oberfläche', () => {
+    heels.release();
+    rig.apply(fullPoses['Back Hook Spin'],'gigi');
+    let samples=0, inverted=0;
+    for (const mesh of rig.torso) {
+        const {index,attributes:{normal,position},morphAttributes}=mesh.geometry;
+        const k=mesh.morphTargetDictionary['Raised arm contour'];
+        const points=rig.vertices(mesh);
+        for (let j=0;j<index.count;j+=3) {
+            const i=index.getX(j);
+            if (position.getX(i)>-.1 || position.getY(i)<1.17 || position.getY(i)>1.36) continue;
+            const d=new Vector3().fromBufferAttribute(morphAttributes.normal[k],i);
+            if (!d.lengthSq()) continue;
+            const face=new Vector3().subVectors(points[index.getX(j+1)],points[i])
+                .cross(new Vector3().subVectors(points[index.getX(j+2)],points[i]));
+            const n=new Vector3();
+            for (let c=0;c<3;c++) {
+                const v=index.getX(j+c);
+                const local=new Vector3().fromBufferAttribute(normal,v)
+                    .add(new Vector3().fromBufferAttribute(morphAttributes.normal[k],v));
+                n.add(mesh.applyBoneTransform(v,local).sub(mesh.applyBoneTransform(v,new Vector3())).normalize());
+            }
+            if (face.dot(n)<=0) inverted++;
+            samples++;
+        }
+    }
+    rig.reset();
+    // Allow isolated triangles at the armpit crease, not a whole inverted patch.
+    assert.ok(samples>300 && inverted/samples<.01, `${inverted}/${samples}`);
+});
+
 test('Back Hook Spin - Armrotation ohne lokale Verdrehung', () => {
     heels.release();
     rig.reset();
     const orientation=name=>rig.bones['DEF-'+name].getWorldQuaternion(new Quaternion());
     for (const side of ['L','R']) {
-        const chain=['shoulder'+side,'upper_arm'+side,'upper_arm'+side+'001',
+        const chain=['spine003','shoulder'+side,'upper_arm'+side,'upper_arm'+side+'001',
             'forearm'+side,'forearm'+side+'001','hand'+side];
         const rest=chain.map(orientation);
         rig.apply(fullPoses['Back Hook Spin']);
@@ -165,7 +240,14 @@ test('Back Hook Spin - Armrotation ohne lokale Verdrehung', () => {
             const axis=new Vector3(0,1,0).applyQuaternion(rest[i]);
             const twist=2*Math.atan2(Math.abs(axis.dot(new Vector3(q.x,q.y,q.z))),Math.abs(q.w));
             assert.ok(twist<Math.PI/3,chain[i]+' twist '+twist*180/Math.PI);
-            if(i===1) assert.ok(axis.angleTo(axis.clone().applyQuaternion(q))<120*Math.PI/180);
+            if(i===2) assert.ok(axis.angleTo(axis.clone().applyQuaternion(q))<120*Math.PI/180);
+        }
+        if(side==='L') {
+            const forward=new Vector3(0,0,1).applyQuaternion(rotations[0]);
+            const shoulder=rig.position('DEF-upper_armL');
+            const elbow=rig.position('DEF-forearmL');
+            assert.ok(elbow.sub(shoulder).dot(forward)>.11, 'Linker Ellenbogen nach vorn');
+            assert.ok(shoulder.sub(rig.position('DEF-shoulderL')).dot(forward)<-.015, 'Linke Schulter zurück');
         }
         rig.reset();
     }

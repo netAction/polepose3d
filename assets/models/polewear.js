@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import { tailor, fabricStrain } from './tailor.js?v=fit2';
+import { tailor, fabricStrain } from './tailor.js?v=fit3';
 
 const {min,max,abs,hypot}=Math;
 const mix=THREE.MathUtils.lerp;
@@ -135,36 +135,36 @@ function printedMaterial(cut,envMap) {
 // shoulder zone measure from each strap centre, at the gusset from x=0.
 // Ease out towards the cups, waistband and the two independent legs.
 function measureCloth(cut,{dx,dy},form,body) {
-    // At the pelvis a local derivative misses the motion of the *opposite*
-    // leg. Track the sagittal seam, then measure each half from that seam.
-    const seam=[];
-    form.points.forEach(({p},id)=>{
-        if(abs(p.x)<2 && p.y>730 && p.y<928)
-            seam.push({p,id,angle:Math.atan2(p.z,900-p.y)});
-    });
-    seam.sort((a,b)=>a.angle-b.angle);
-    const posed=new THREE.Vector3(),centre=new THREE.Vector3(),rest=new THREE.Vector3();
-    function fromSeam(p,ids,w) {
-        const angle=Math.atan2(p.z,900-p.y);
-        let i=1;
-        while(i<seam.length-1 && seam[i].angle<angle) i++;
-        const a=seam[i-1],b=seam[i];
-        const t=THREE.MathUtils.clamp((angle-a.angle)/(b.angle-a.angle),0,1);
-        rest.lerpVectors(a.p,b.p,t);
-        centre.lerpVectors(body.positions[a.id],body.positions[b.id],t);
-        posed.set(0,0,0);
-        for(let j=0;j<3;j++) posed.addScaledVector(body.positions[ids[j]],w.getComponent(j));
-        const length=1000*posed.distanceTo(centre);
-        const ratio=length/max(1,p.distanceTo(rest));
-        return THREE.MathUtils.clamp(ratio,.9,3);
+    const posed=new THREE.Vector3(),center=new THREE.Vector3(),rest=new THREE.Vector3();
+    const {skeleton}=form.points[0].mesh;
+    const hip=skeleton.getBoneByName('DEF-spine');
+    const hipSpace=hip.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(hip)]).invert();
+    // The gusset slides over the thighs. Use a single pelvic centre line
+    // between front and back instead of stretching each half with its leg.
+    // Avoid the rear crease where a single vertex can follow one thigh.
+    const anchors=[];
+    const angle=p=>Math.atan2(p.z,900-p.y);
+    if(cut!=='nova') {
+        form.points.forEach(({p},id)=>{
+            if(abs(p.x)>2 || p.y<740 || p.y>870 || (p.z< -10 && p.y<810)) return;
+            const x=posed.copy(body.positions[id]).applyMatrix4(hipSpace).multiplyScalar(1000).x;
+            anchors.push({angle:angle(p),x:THREE.MathUtils.clamp(x-p.x,-24,24),p,center:posed.clone()});
+        });
+        anchors.sort((a,b)=>a.angle-b.angle);
     }
-    // Measure both Gigi bands in the pelvis frame. The skin underneath can
-    // slide with the thighs, especially below the opening at the back.
-    let hipSpace;
-    if (cut==='gigi') {
-        const {skeleton}=form.points[0].mesh;
-        const hip=skeleton.getBoneByName('DEF-spine');
-        hipSpace=hip.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(hip)]).invert();
+    function gussetWidth(p) {
+        const {z}=p, a0=angle(p);
+        let i=1;
+        while(i<anchors.length-1 && anchors[i].angle<a0) i++;
+        const a=anchors[i-1],b=anchors[i];
+        const t=THREE.MathUtils.clamp((a0-a.angle)/max(.001,b.angle-a.angle),0,1);
+        const lateral=posed.x-mix(a.x,b.x,t);
+        // A lifted thigh can point forward. Account for depth as well as width
+        // above the gusset, where the panel flares out over the front.
+        center.lerpVectors(a.center,b.center,t);
+        rest.lerpVectors(a.p,b.p,t);
+        const arc=posed.distanceTo(center)*abs(p.x)/max(1,p.distanceTo(rest));
+        return mix(lateral,Math.sign(p.x)*max(.9*abs(p.x),arc),ramp(8,50,z));
     }
     return (p,ids,w)=>{
         const {x,y,z}=p;
@@ -177,13 +177,18 @@ function measureCloth(cut,{dx,dy},form,body) {
             const weight=ramp(1200,1280,y)*(1-ramp(35,75,abs(distance)));
             uv.x+=distance*(local(dx)-1)*weight;
         } else if(y<920) {
-            const weight=ramp(716,750,y)*(1-ramp(810,900,y))*(1-ramp(76,119,abs(x)));
-            if(weight>0) uv.x+=x*(fromSeam(p,ids,w)-1)*weight;
+            if(cut!=='nova' && y>715 && y<900 && abs(x)<119) {
+                posed.setScalar(0);
+                for(let j=0;j<3;j++) posed.addScaledVector(body.positions[ids[j]],w.getComponent(j));
+                posed.applyMatrix4(hipSpace).multiplyScalar(1000);
+                const weight=ramp(715,750,y)*(1-ramp(800,885,y))*(1-ramp(68,119,abs(x)));
+                uv.x=mix(x,gussetWidth(p),weight);
+            }
             if(cut==='imogen') uv.y+=(y-706)*(local(dy)-1)*(1-ramp(8,28,abs(y-706)));
         } else if(cut==='nova') {
             uv.y+=(y-1100)*(local(dy)-1)*(1-ramp(46,102,abs(y-1100)));
         }
-        if (hipSpace && y>805 && y<1000) {
+        if (cut==='gigi' && y>805 && y<1000) {
             const sideBand=ramp(50,103,abs(x))*ramp(805,862,y)*(1-ramp(961,1000,y));
             if (sideBand>0) {
                 posed.setScalar(0);

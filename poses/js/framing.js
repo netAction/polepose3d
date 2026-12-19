@@ -23,7 +23,7 @@ export function measurePose(character) {
 
 // Use the neutral orbit distance so deliberate zoom and pan remain independent.
 // A lens shift centers the projected silhouette without moving the orbit pivot.
-export function centerView(camera,frame,w,h) {
+export function centerView(camera,frame,w,h,usableHeight=Math.min(.81,Math.max(.55,1-146/h))) {
     camera.updateMatrix();
     const m=camera.matrix.elements;
     const {points,distance}=frame;
@@ -41,7 +41,6 @@ export function centerView(camera,frame,w,h) {
     // Keep the opening scale unless a wider or taller angle needs more room.
     frame.width ??= right-left;
     frame.height ??= top-bottom;
-    const usableHeight=Math.min(.81,Math.max(.55,1-146/h));
     const span=Math.max(Math.max(frame.height,top-bottom)/usableHeight,
         Math.max(frame.width,right-left)*h/(.84*w));
     camera.fov=360/Math.PI*Math.atan(span/2);

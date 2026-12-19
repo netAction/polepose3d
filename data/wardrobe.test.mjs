@@ -109,6 +109,27 @@ for(const [name,pose] of Object.entries(fullPoses)) {
     });
 }
 
+test('Gigi and Imogen keep the gusset centered in a wide straddle',()=>{
+    heels.release();
+    for (const name of ['Ayesha','Chopper']) for(const cut of ['gigi','imogen']) {
+        rig.apply(fullPoses[name],cut);
+        const {skeleton}=rig.torso[0],hip=rig.bones['DEF-spine'];
+        const local=hip.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(hip)]).invert();
+        const mesh=rig.outfit.suit.children[0],q=mesh.geometry.attributes.pattern;
+        const points=rig.vertices(mesh);
+        for(const z of [-40,-20,0,20]) {
+            const edges=[];
+            for(let i=0;i<q.count;i++) {
+                if(Math.abs(q.getZ(i)-z)>7 || q.getY(i)<740 || q.getY(i)>790) continue;
+                edges.push(points[i].clone().applyMatrix4(local).x*1000);
+            }
+            const left=Math.min(...edges),right=Math.max(...edges);
+            assert.ok(left< -12 && right>12 && right-left<66 && Math.abs(left+right)<10,
+                [name,cut,z,left,right].join(' '));
+        }
+    }
+});
+
 // Compare real surface edges at the same pattern height after posing.
 function transverseSpan(mesh,y,side) {
     const {index,attributes:{position:p,pattern:q}}=mesh.geometry;

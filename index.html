@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pole Pose 3D</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-    <link rel="stylesheet" href="./poses/viewer.css?v=center1">
+    <link rel="stylesheet" href="./poses/viewer.css?v=loft1">
     <script type="importmap">
         {
             "imports": {
@@ -14,51 +14,55 @@
             }
         }
     </script>
-    <script type="module" src="./poses/js/viewer.js?v=arms8"></script>
+    <script type="module" src="./poses/js/viewer.js?v=elbows1"></script>
 </head>
 <body>
     <main>
         <div id="view">
-            <canvas aria-label="3D-Ansicht der Pose. Ziehen zum Drehen, scrollen zum Zoomen, Rechtsziehen zum Verschieben, Doppelklick zum Zurücksetzen."></canvas>
-            <label class="picker">
-                <select id="pose" aria-label="Pose" disabled></select>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </label>
+            <canvas aria-label="3D pose. Drag to rotate, scroll to zoom, right-drag to pan, double-click to reset."></canvas>
+            <button id="pose" class="picker" aria-expanded="false" aria-controls="gallery" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
+                    <path d="m5 5 14 14M19 5 5 19"/>
+                </svg>
+                <span>Poses</span>
+            </button>
             <button id="toggle" aria-expanded="false" aria-controls="wardrobe" disabled>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="m8 3-6 3.5L4 12l3-1.5V21h10V10.5l3 1.5 2-5.5L16 3a4 4 0 0 1-8 0Z"/>
                 </svg>
                 Look
             </button>
-            <p id="status" role="status">3D-Modell wird geladen …</p>
+            <section id="gallery" aria-label="Choose a pose" hidden></section>
+            <p id="status" role="status">Loading 3D model…</p>
         </div>
         <aside id="wardrobe" aria-labelledby="title" inert>
             <div class="heading">
                 <h1 id="title">Look</h1>
-                <button id="close" aria-label="Look schließen">
+                <button id="close" aria-label="Close look settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
                 </button>
             </div>
             <form autocomplete="off">
                 <fieldset class="styles" id="environment">
-                    <legend>Umgebung</legend>
-                    <label><input type="radio" name="world" value="galaxy" checked>Galaxy</label>
+                    <legend>Environment</legend>
+                    <label><input type="radio" name="world" value="galaxy">Galaxy</label>
                     <label><input type="radio" name="world" value="dark">Dark Studio</label>
-                    <label><input type="radio" name="world" value="loft">White Loft</label>
+                    <label><input type="radio" name="world" value="loft" checked>White Loft</label>
                     <label><input type="radio" name="world" value="neon">Neon Club</label>
                     <label><input type="radio" name="world" value="golden">Golden Hour</label>
                 </fieldset>
-                <label id="backdrop">Hintergrundfarbe<input type="color" name="backdrop" value="#353941"></label>
+                <label id="backdrop">Background color<input type="color" name="backdrop" value="#353941"></label>
                 <fieldset class="styles" id="lighting">
-                    <legend>Licht</legend>
+                    <legend>Lighting</legend>
                     <label><input type="radio" name="light" value="soft"><span>Soft Studio</span></label>
                     <label><input type="radio" name="light" value="sculpt" checked><span>Sculpt</span></label>
                     <label><input type="radio" name="light" value="stage"><span>Stage</span></label>
                 </fieldset>
                 <fieldset class="cuts">
-                    <legend>Schnitt</legend>
+                    <legend>Outfit</legend>
                     <label>
-                        <input type="radio" name="cut" value="wine" checked>
+                        <input type="radio" name="cut" value="wine">
                         <svg viewBox="0 0 60 60" aria-hidden="true">
                             <path d="M17 4v9m26-9v9M17 12l18 10m8-10L25 22M25 24l10 18m0-18L25 42M11 45l13 5m25-5-13 5"/>
                             <path fill="currentColor" d="M30 19C21 7 12 10 11 23q9 4 19 1 10 3 19-1C48 10 39 7 30 19ZM18 44q6 4 10 12h4q4-8 10-12l-12 5Z"/>
@@ -74,7 +78,7 @@
                         Nova Sticky
                     </label>
                     <label>
-                        <input type="radio" name="cut" value="gigi">
+                        <input type="radio" name="cut" value="gigi" checked>
                         <svg viewBox="0 0 60 60" aria-hidden="true">
                             <path fill="currentColor" d="M16 4h5q9 22 18 0h5l5 19H37q-7-11-14 0H11zM12 41q18 14 36 0L34 56h-8Z"/>
                             <path d="M12 27h36M11 35l12 10m26-10L37 45"/>
@@ -91,28 +95,28 @@
                 </fieldset>
                 <div id="finishes">
                     <fieldset class="styles footwear">
-                        <legend>Schuhe</legend>
-                        <label><input type="radio" name="footwear" value="bare">Barfuß</label>
+                        <legend>Footwear</legend>
+                        <label><input type="radio" name="footwear" value="bare">Barefoot</label>
                         <label><input type="radio" name="footwear" value="classic" checked>Heels</label>
-                        <label title="Sticky · Lack"><input type="radio" name="footwear" value="overknee">Overknees</label>
+                        <label title="Sticky · Patent"><input type="radio" name="footwear" value="overknee">Over-the-knee boots</label>
                     </fieldset>
                     <fieldset class="styles">
-                        <legend>Hautfinish</legend>
-                        <label><input type="radio" name="styleLevel" value="0">Puppe</label>
+                        <legend>Skin finish</legend>
+                        <label><input type="radio" name="styleLevel" value="0">Doll</label>
                         <label><input type="radio" name="styleLevel" value="1">Nude</label>
                         <label><input type="radio" name="styleLevel" value="2" checked>Beauty</label>
                         <label><input type="radio" name="styleLevel" value="3">Stage Glam</label>
                     </fieldset>
                     <fieldset class="styles hairstyle">
-                        <legend>Frisur</legend>
-                        <label><input type="radio" name="hairstyle" value="none">Ohne</label>
-                        <label><input type="radio" name="hairstyle" value="bun" checked>Dutt</label>
-                        <label><input type="radio" name="hairstyle" value="pony">High Ponytail</label>
+                        <legend>Hairstyle</legend>
+                        <label><input type="radio" name="hairstyle" value="none">None</label>
+                        <label><input type="radio" name="hairstyle" value="bun">Bun</label>
+                        <label><input type="radio" name="hairstyle" value="pony" checked>High Ponytail</label>
                     </fieldset>
                 </div>
                 <button type="reset">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>
-                    Zurücksetzen
+                    Reset
                 </button>
             </form>
         </aside>

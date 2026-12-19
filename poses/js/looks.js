@@ -1,48 +1,48 @@
-// Farbe in sRGB, Rauheit, Metallanteil. Die erste Wahl ist jeweils der Startwert.
+// sRGB color, roughness, metalness.
 import { poseForFootwear } from '../../data/poses.js?v=gallery-r3b';
 
 const palettes = [
     {
-        name: 'fabric', label: 'Outfit',
+        name: 'fabric', label: 'Fabric',
         finishes: [
-            ['Weinrot · Metallic', '#941639', .32, .26],
-            ['Schwarz · Matt', '#171820', .84, 0],
-            ['Perle · Satin', '#f4e9dc', .42, .12],
-            ['Smaragd · Glanz', '#07937e', .22, .18],
-            ['Saphir · Metallic', '#415acc', .33, .36],
-            ['Flieder · Satin', '#c093ec', .48, .09]
+            ['Wine · Metallic', '#941639', .32, .26],
+            ['Black · Matte', '#171820', .84, 0],
+            ['Pearl · Satin', '#f4e9dc', .42, .12],
+            ['Emerald · Gloss', '#07937e', .22, .18],
+            ['Sapphire · Metallic', '#415acc', .33, .36],
+            ['Lilac · Satin', '#c093ec', .48, .09]
         ]
     },
     {
-        name: 'shoes', label: 'Lackfarbe',
+        name: 'shoes', label: 'Shoe color',
         finishes: [
-            ['Schwarz','#16121b'],['Bordeaux','#741332'],['Kirschrot','#c11830'],
-            ['Champagner','#d0a675'],['Perlmutt','#e9e6f4'],['Nachtblau','#193b69']
+            ['Black','#16121b'],['Bordeaux','#741332'],['Cherry red','#c11830'],
+            ['Champagne','#d0a675'],['Mother of pearl','#e9e6f4'],['Midnight blue','#193b69']
         ]
     },
     {
-        name: 'skin', label: 'Hautton',
+        name: 'skin', label: 'Skin tone',
         finishes: [
             ['Sand', '#deb698', .63, 0],
-            ['Porzellan', '#f4d2c1', .65, 0],
+            ['Porcelain', '#f4d2c1', .65, 0],
             ['Beige', '#e2af8d', .65, 0],
-            ['Karamell', '#ba8058', .65, 0],
-            ['Kastanie', '#885037', .65, 0],
+            ['Caramel', '#ba8058', .65, 0],
+            ['Chestnut', '#885037', .65, 0],
             ['Espresso', '#523126', .65, 0]
         ]
     },
     {
-        name: 'iris', label:'Augen',
+        name: 'iris', label:'Eyes',
         finishes: [
-            ['Haselnuss','#88603c'],['Dunkelbraun','#4c3021'],['Oliv','#8f9555'],
-            ['Seegrün','#4b967f'],['Blau','#507cac'],['Silbergrau','#8296aa']
+            ['Hazel','#88603c'],['Dark brown','#4c3021'],['Olive','#8f9555'],
+            ['Sea green','#4b967f'],['Blue','#507cac'],['Silver gray','#8296aa']
         ]
     },
     {
-        name:'hair', label:'Haarfarbe',
+        name:'hair', label:'Hair color',
         finishes: [
-            ['Mokka','#39201b'],['Schwarzbraun','#1b1416'],['Kastanienbraun','#693729'],
-            ['Kupfer','#a54821'],['Honigblond','#c49354'],['Platin','#ead7bd']
+            ['Mocha','#39201b'],['Dark brown','#1b1416'],['Chestnut brown','#693729'],
+            ['Copper','#a54821'],['Honey blonde','#c49354'],['Platinum','#ead7bd']
         ]
     }
 ];
@@ -69,7 +69,7 @@ function addPalette(form, {name, label, finishes}) {
         input.type = 'radio';
         input.name = name;
         input.value = i;
-        input.defaultChecked = i === 0;
+        input.defaultChecked = i === (name==='hair' ? 4 : 0);
         input.setAttribute('aria-label', title);
         swatch.append(input);
         row.append(swatch);
@@ -79,7 +79,7 @@ function addPalette(form, {name, label, finishes}) {
         group.hidden=(name==='shoes' && form.elements.footwear.value==='bare') ||
             (name==='hair' && form.elements.hairstyle.value==='none');
         row.hidden=name==='iris' && form.elements.styleLevel.value==='0';
-        current.value = row.hidden ? 'Einfarbig' : title;
+        current.value = row.hidden ? 'Solid' : title;
         return { color, roughness, metalness };
     };
 }
@@ -90,11 +90,11 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
     const toggle = document.querySelector('#toggle');
     const [fabric, shoes, skin, iris, hair] = palettes.map(palette => addPalette(form, palette));
     let current;
-    function update() {
+    function applyLook(source) {
         const cut = form.elements.cut.value;
         heels.release();
         const style=form.elements.footwear.value;
-        const pose=poseForFootwear(current,style);
+        const pose=poseForFootwear(source,style);
         rig.apply(pose, cut);
         rig.skin.setValues(skin());
         const hairColor=hair().color;
@@ -112,17 +112,16 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
             binding.color.multiplyScalar(.6);
             binding.roughness += .07;
         }
-        render();
     }
 
     // The first swatch selects the original finish for each cut.
     const first = form.elements.fabric[0];
     function refresh() {
         const preset = {
-            wine:['Weinrot · Metallic','#941639',.32,.26],
-            nova:['Lila · Sticky','#56416f',.48,.06],
-            gigi:['Schwarz · Mesh','#17151d',.65,0],
-            imogen:['Schwarz · Strass','#10151c',.48,.07]
+            wine:['Wine · Metallic','#941639',.32,.26],
+            nova:['Purple · Sticky','#56416f',.48,.06],
+            gigi:['Black · Mesh','#17151d',.65,0],
+            imogen:['Black · Rhinestones','#10151c',.48,.07]
         }[form.elements.cut.value];
         palettes[0].finishes[0]=preset;
         first.parentElement.style.setProperty('--shine',(18+preset[2]*70)+'%');
@@ -130,7 +129,8 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
         first.parentElement.style.setProperty('--color',preset[1]);
         first.parentElement.title = preset[0];
         first.setAttribute('aria-label',preset[0]);
-        update();
+        applyLook(current);
+        render();
     }
     form.addEventListener('change', event => {
         if (!['world','backdrop','light'].includes(event.target.name)) refresh();
@@ -150,8 +150,8 @@ export function setupLooks(rig, {heels,bun,portrait}, render) {
         if (event.key === 'Escape' && !panel.inert) openPanel(false);
     });
     toggle.disabled = false;
-    return pose => {
-        current = pose;
+    return {preview:applyLook, show(pose) {
+        current=pose;
         refresh();
-    };
+    }};
 }

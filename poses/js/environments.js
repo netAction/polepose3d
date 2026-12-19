@@ -18,22 +18,6 @@ export const panoramas = `
         vec3 wall=pigment*(.19+1.32*pool*side)+vec3(.0025)*pool;
         return mix(wall, pigment*.46, smoothstep(.31,.59,-d.y));
     }
-    vec3 loft(float a, float h) {
-        // Recessed windows with pale steel mullions and diffuse daylight.
-        float x = fract(a * 10. + .53) - .5;
-        float y = h + .335;
-        float edge = min(.40 - abs(x), min(y - .035, .66 - y));
-        float glass = smoothstep(-.003,.003,edge);
-        float frame = panes(x * 5., .022, .021) * panes((y-.035)*6.4, .024,.022);
-        vec3 wall = vec3(.68,.65,.60) * (.93 + .07*cos(x*18.));
-        wall *= 1. - .24 * glow((edge+.008)*75.);
-        vec3 light = mix(vec3(1.38,1.27,1.12),vec3(.51,.72,1.04),smoothstep(.04,.33,y));
-        vec3 room = mix(wall,mix(vec3(.39,.43,.46),light,frame),glass);
-        room += vec3(.11,.12,.13) * glow(edge*12.);
-        float reflection = glow(x*3.) * glow(4.*y);
-        vec3 floorColor = vec3(.51,.49,.46) + vec3(.34,.36,.38)*reflection;
-        return mix(floorColor,room,smoothstep(-.007,.003,y));
-    }
     uniform vec3 sunDirection;
     float noise2(vec2 p) {
         vec2 i=floor(p), f=fract(p);
@@ -85,11 +69,10 @@ export const panoramas = `
         float a = atan(d.x,-d.z)/tau;
         vec3 color=backdrop;
         if(environmentId==1) color=studio(d);
-        else if(environmentId==2) color=loft(a,d.y);
         else if(environmentId==4) color=sunset(d,a,d.y);
 
         // Fade architectural details near the zenith.
-        return mix(color, environmentId==2 ? vec3(.68,.67,.64) : vec3(.014,.01,.036),
+        return mix(color, vec3(.014,.01,.036),
                    smoothstep(.22,.62,d.y));
     }
 `;
