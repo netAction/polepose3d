@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import { tailor, fabricStrain } from './tailor.js?v=fit4';
+import { tailor, fabricStrain } from './tailor.js';
 
 const {min,max,abs,hypot}=Math;
 const mix=THREE.MathUtils.lerp;

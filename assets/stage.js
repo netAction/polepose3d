@@ -6,7 +6,7 @@ const sides = 8;
 const radius = 0.8;
 const deckRadius = radius - 0.006;
 
-export function createStage({ grid = false } = {}) {
+export function createStage() {
     const stage = new THREE.Group();
     stage.name = 'Stage';
     const graphite = new THREE.MeshStandardMaterial({
@@ -35,30 +35,5 @@ export function createStage({ grid = false } = {}) {
     mount.rotation.x = -Math.PI / 2;
     mount.position.y = stageHeight + 0.0005;
     stage.add(mount);
-    if (grid) stage.add(createGrid());
     return stage;
-}
-
-// Das 10-cm-Raster des Editors endet an den acht Außenkanten.
-function createGrid() {
-    const points = [], colors = [];
-    const apothem = deckRadius * Math.cos(Math.PI / sides);
-    const steps = Math.floor(apothem * 10);
-    const axis = new THREE.Color(0x00ffcc);
-    const line = new THREE.Color(0x90959c);
-    for (let i = -steps; i <= steps; i++) {
-        const d = i / 10;
-        const color = i === 0 ? axis : line;
-        const extent = Math.min(apothem, Math.SQRT2 * apothem - Math.abs(d));
-        points.push(d, 0, -extent, d, 0, extent, -extent, 0, d, extent, 0, d);
-        for (let j = 0; j < 4; j++) colors.push(...color.toArray());
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
-    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    const grid = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({
-        vertexColors: true, transparent: true, opacity: 0.32, depthWrite: false
-    }));
-    grid.position.y = stageHeight + 0.001;
-    return grid;
 }

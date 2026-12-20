@@ -254,7 +254,7 @@ export function createHeels(rig, envMap=null) {
         for(const [bone,q] of saved) bone.quaternion.copy(q);
         saved.clear();
     }
-    function update({frame,heelKneeExtension=0,heelFootTilt=0,heelCalfSpread=undefined,heelContact},enabled,color,style='classic') {
+    function update({frame,heelKneeExtension=0,heelContact},enabled,color,style='classic') {
         const tall=enabled && style==='overknee';
         if (enabled && heelKneeExtension) {
             const knee=rig.bones['DEF-shinR'];
@@ -262,20 +262,6 @@ export function createHeels(rig, envMap=null) {
             const axis=point('foot').sub(point('shin')).cross(point('shin').sub(point('thigh')))
                 .normalize().applyQuaternion(knee.parent.getWorldQuaternion(new Q()).invert());
             turn(knee,axis,THREE.MathUtils.degToRad(heelKneeExtension));
-        }
-        // The platform projects beyond the ball of the foot. Keep its edge
-        // on the pole without displacing the supporting knee or hip.
-        if (enabled && heelFootTilt) {
-            const {foot}=pair[0];
-            const axis=new V(0,0,1).applyQuaternion(foot.parent.getWorldQuaternion(new Q()).invert());
-            turn(foot,axis,THREE.MathUtils.degToRad(heelFootTilt));
-        }
-        // In the uncrossed Fireman, the ankle cuffs have extra width.
-        // Shift each lower leg out by a fraction of a degree around its knee.
-        if (enabled && heelCalfSpread) for (const [i,s] of ['L','R'].entries()) {
-            const knee=rig.bones['DEF-shin'+s];
-            const axis=new V(0,0,1).applyQuaternion(knee.parent.getWorldQuaternion(new Q()).invert());
-            turn(knee,axis,THREE.MathUtils.degToRad(heelCalfSpread[i]));
         }
         // World-space ankle orientation, followed by a small knee correction.
         if (enabled && heelContact) for (const [i,[x,y,z,spread]] of heelContact.entries()) {
@@ -294,7 +280,7 @@ export function createHeels(rig, envMap=null) {
             if(enabled) turn(toe,axis,-pitch);
         }
         rig.character.updateMatrixWorld(true);
-        rig.fitClothes(enabled && !!(heelKneeExtension || heelFootTilt || heelCalfSpread || heelContact));
+        rig.fitClothes(enabled && !!(heelKneeExtension || heelContact));
         if (tall && !boots) boots=overknees(rig,patent,pair);
         boots?.update(shapeKey,tall);
         for (const {parts} of pair) parts[1].visible=parts[2].visible=!tall;

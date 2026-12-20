@@ -1,6 +1,6 @@
 # Beschreibung der Posen
 
-**Aktueller Stand der Galerie.** Die Galerie verwendet Rigify A mit Heartbreak, Nova Sticky, Gigi oder Imogen. Dutt, Heels und Overknees sind optional. Die sieben neueren Frames 15–21 sind R1-Prüfstände; die Revision 2 ihrer Vorgaben gilt für neue Lösungen. Die Messreferenz beschreibt die barfüßige Figur. Ältere Hinweise auf Stiefel und Editor-Kopplungen gelten nicht für diesen Export. Maßgeblich für die neue Geometrie sind [Rig und Messgrundlage](rig-notes.md) und die [Messwerte](rig-reference.json). Die Beschreibungen sind Zielvorgaben und keine Abnahmeberichte.
+Die Zielvorgaben ergänzen die [Messung am Export](../tools/measure.mjs) und die [Rig-Hinweise](rig-notes.md). Die Galeriezuordnung steht in [poses.js](poses.js). Referenzlinks helfen beim Formenvergleich. Vor einer Änderung die genaue Variante, die Kontaktflächen und die Schuhgeometrie prüfen.
 
 Hier stehen die fachlichen Vorgaben für alle Varianten. Pro Variante einen eigenen Abschnitt mit stabiler ID anlegen. Die Felder unter „Vorlage“ kopieren. Keine Knochenrotationen eintragen. Jedes unterscheidbare Pflichtmerkmal (z. B. seitenspezifische Streckung, Höhe, Fußstaffelung oder Kontaktstrecke) erhält eine eigene ID, auch wenn mehrere Merkmale zu demselben Körperteil gehören. Bei langen oder breiten Pflichtkontakten kann die maschinenlesbare Ergänzung am Ende der ID-Zeile einen Mindestumfang des Kontaktplans vorgeben: `<!-- preflight: {"contact":{"extent":"long","minCount":1,"side":"L"}} -->`. Diese Anmerkung gehört zur Spezifikation. Das Ergebnis muss sich an dieser Beschreibung prüfen lassen, auch wenn ein anderes Rig verwendet wird.
 
@@ -8,7 +8,7 @@ Hier stehen die fachlichen Vorgaben für alle Varianten. Pro Variante einen eige
 
 ## Vorlage
 
-- **Identität** — ID, Anzeigename, Variante, Revision, Stand der Beschreibung, gewünschte Seite und Zulässigkeit einer Spiegelung.
+- **Identität** — ID, Anzeigename, Variante, gewünschte Seite und Zulässigkeit einer Spiegelung.
 - **Moment** — statisches Bild oder Bewegungsphase, Bewegungsrichtung, Ausrichtung zur Schwerkraft, Schuhe, Bodenkontakt, relevante Dynamik.
 - **Belege** — Nutzerangaben, Quelle und Ansicht je Referenz, Zeitcode, mögliche Bildspiegelung, sichtbare und verdeckte Merkmale. Was ist gesichert, was angenommen, was widersprüchlich?
 - **Gesamtform** — Lage und Ausrichtung von Becken, Brustkorb und Kopf relativ zur Stange und zueinander, Neigung, Drehung, Blick und charakteristische Silhouette. Welche Höhen oder Abstände dürfen variieren?
@@ -25,9 +25,9 @@ Hier stehen die fachlichen Vorgaben für alle Varianten. Pro Variante einen eige
 
 ### back-hook-spin · Back Hook Spin
 
-Revision 1 · links innen · barfuß · einzelner Moment der Rückwärtsdrehung ohne Bodenkontakt.
+links innen · barfuß · einzelner Moment der Rückwärtsdrehung ohne Bodenkontakt.
 
-**Variante und Belege.** [PolePedia, Back Hook Spin](https://polepedia.com/moves/back-hook-spin/) beschreibt den hohen Außengriff, die innere Kniekehle und die zusammengeführten Fußspitzen bei offenen Knien. [PolePedia, Kneepit Grip](https://polepedia.com/moves/kneepit-grip/) erläutert den Kontakt in der Beuge. Für diese Darstellung sind die linke Innenseite, die Griffhöhen, die Neigung und der Blick gestalterisch festgelegt. Die Drehrichtung beschreibt die Bewegungsphase und lässt sich im Einzelbild nicht nachweisen.
+[PolePedia, Back Hook Spin](https://polepedia.com/moves/back-hook-spin/) · [PolePedia, Kneepit Grip](https://polepedia.com/moves/kneepit-grip/)
 
 **Gesamtform.** Das Becken schwingt von der Stange weg. Der Rumpf lehnt sich zurück und zur Stange. Der Blick geht aus Sicht des Models rechts an der Pole vorbei. Die rechte Schulter bleibt leicht erhöht, die linke folgt der flacheren Schulterlinie. Beide Knie öffnen sich nach außen, während die Unterschenkel zurück zu den gestreckten Füßen führen. Bei einer Spiegelung alle Kontaktrollen und Beugeebenen gemeinsam tauschen und neu lösen.
 
@@ -45,32 +45,32 @@ Griffhöhe, Abstand des Beckens und Öffnung der Beine dürfen innerhalb dieser 
 
 ### hello-boys · Hello Boys (Wrist Sit)
 
-Revision 2 · 12.12.2026 · linke Stützseite · mit Heels · offene Endposition ohne Bodenberührung. Keine Spiegelung innerhalb dieses Eintrags.
+linke Stützseite · mit Heels · offene Endposition ohne Bodenberührung. Keine Spiegelung innerhalb dieses Eintrags.
 
-**Variante und Belege.** Aus dem Wrist Sit wird das offene V gezeigt. [PolePedia](https://polepedia.com/moves/hello-boys/) beschreibt die untere Hand unter dem gleichseitigen Bein, Daumen nach oben, das Aufliegen des Oberschenkels am Handgelenk und das Öffnen beider Beine. [Simply Pole](https://www.simplypole.cz/en/clanky/Miniseries-Leaning-J-part-4-316/) zeigt die Position schräg von vorne und beschreibt oberen Griff, Kontakt der Oberschenkelrückseite und Anheben des oberen Beins. Die Bilder liefern keine metrische Tiefe. Bildspiegelung unbekannt, Seitenwahl, genaue Höhen und Winkel sind Festlegungen für dieses Modell. Keine Bewegungsphase oder Zeitmarke erforderlich.
+[PolePedia](https://polepedia.com/moves/hello-boys/) · [Simply Pole](https://www.simplypole.cz/en/clanky/Miniseries-Leaning-J-part-4-316/)
 
 **Lage.** Die Pole verläuft vor dem Becken an der Innenseite des linken Oberschenkels. Brustkorb zur linken Stützseite geneigt, rechte Schulter höher. Kopf in Verlängerung des Rumpfs, Blick nach vorn. Der linke Ellenbogen bleibt seitlich hinter dem Oberschenkel, der Unterarm führt von dort unter das Bein. Den rechten Ellenbogen auf der Gegenseite unterhalb des oberen Griffs halten. Beide Hände umschließen die Pole mit getrenntem Kontakt von Handfläche, Fingern und Daumen. Nur dort und an der weichen Innenseite des linken Oberschenkels ist die regionale Kompression der Rolle `load` erlaubt. Die Stelle am Handgelenk ist ein Körperkontakt ohne Kompressionsfreigabe. Die obere Hand stabilisiert den Oberkörper, die untere Hand und das Handgelenk stützen die linke Seite. Die Darstellung belegt keine Tragfähigkeit.
 
 | ID | Pflichtmerkmal und Abnahme |
 |---|---|
 | A1 · P0 | Kettenlängen, Kopplungen und Bewegungsbereiche einhalten. Achsdrehungen aus der Ruhe kontrollieren. Keine gegenseitige Durchdringung getrennter Körperteile. Lokale Modellfalten gegen isolierte Beugung prüfen. |
-| A2 · P0 | Nur die benannten Pole-Flächen dürfen nachgeben. Schambein, Kopf und Kleidung bleiben frei. Editor und geladener Export stimmen auf 1 mm überein. |
+| A2 · P0 | Nur die benannten Pole-Flächen dürfen nachgeben. Schambein, Kopf und Kleidung bleiben frei.  |
 | H1 · P1 | Beide Griffe axial und seitlich prüfen. Links unter dem Bein, rechts im Bereich des Kopfes oder knapp darüber. Daumenseiten nach oben. Pro Teilfläche mindestens drei verteilte Kontaktpunkte gemäß Workflow. |
 | H2 · P1 | Linker proximaler Oberschenkel an der Pole. Die Unterseite liegt direkt am linken Handgelenk (0 bis 2 mm). Aus der unteren Schrägansicht und am Mesh prüfen. |
 | E1 · P1 | Linker Ellenbogen tiefer als die linke Hüfte, rechts zwischen Schulter und oberer Hand. Beide gebeugt, außerhalb von Kopf und Rumpf. |
 | B1 · P1 | Offenes V mit beiden Knien in maximaler Modellstreckung (Toleranz 3°). Linkes Bein annähernd waagerecht, rechtes deutlich aufwärts. Füße in Verlängerung der Beine. Rechtes Bein mindestens 5 mm von der Pole entfernt. |
-| S1 · P1 | Beide Heels sichtbar, Zehen in der Schuhstellung des Editors. Schuhe frei von Boden und Pole, keine Kollision mit dem anderen Bein. |
-| R1 · P1 | Schultern und Kopf zur Stützseite versetzt, Becken hinter der Pole, beide Füße frei. Von vorne, hinten, beiden Seiten und schräg von oben und unten prüfen. |
+| S1 · P1 | Beide Heels sichtbar, Zehen in der Plateauposition. Schuhe frei von Boden und Pole, keine Kollision mit dem anderen Bein. |
+| RUMPF · P1 | Schultern und Kopf zur Stützseite versetzt, Becken hinter der Pole, beide Füße frei. Von vorne, hinten, beiden Seiten und schräg von oben und unten prüfen. |
 
 Bevorzugt eine gut lesbare V-Form mit sichtbarem Gesicht. Griffhöhe, Neigung und Beinöffnung sind innerhalb der Zielbereiche variierbar. Kein weiterer Halt, keine überkreuzten Beine und kein Kontakt der Finger mit dem Bein.
 
 ### bird-of-paradise · Bird of Paradise
 
-Revision 1 · über Kopf mit Heels · rechter Oberschenkel innen, linker Ellenbogen an der Stange · statischer Endpunkt ohne Bodenkontakt.
+über Kopf mit Heels · rechter Oberschenkel innen, linker Ellenbogen an der Stange · statischer Endpunkt ohne Bodenkontakt.
 
-**Belege und Festlegung.** Der gewünschte Split läuft über den Körper. [The Pole PT](https://www.thepolept.com/pole-anatomy/bird-of-paradise-biomechanics/) zeigt den nach unten gefalteten Hüftwinkel, das geöffnete obere Bein, die seitlich gebeugte, gedrehte Wirbelsäule und die Haltung des unteren Arms. [IPSF, F60](https://auspolesports.org/wp-content/uploads/2025/02/IPSF-Pole-Sports-Code-of-Points-2025-2027.pdf) dient zur Einordnung der invertierten Variante. Das [frontale Vorschaubild](https://www.youtube.com/watch?v=ra2An41yj2c) zeigt die aufrechte Verwandte und dient nur zum Vergleich der Armschlaufe. Seitenwahl aus Sicht der Figur, genaue Tiefe, Griffart und Abstand zur Bühne sind Festlegungen für dieses Modell. Keine Spiegelung. Die vereinfachten Hände bewegen jeweils vier Finger zusammen. Ein eigener drucktragender Nackenkontakt ist wegen des großen Kopfes und der Frisur nicht gefordert.
+[The Pole PT](https://www.thepolept.com/pole-anatomy/bird-of-paradise-biomechanics/) · [IPSF, F60](https://auspolesports.org/wp-content/uploads/2025/02/IPSF-Pole-Sports-Code-of-Points-2025-2027.pdf) · [frontale Vorschaubild](https://www.youtube.com/watch?v=ra2An41yj2c)
 
-- **RIG, FREI (P0)** — Editor-Kopplungen einschließlich Schuhstellung erhalten. Heels sichtbar. Beide Schuhe, Hände, Haare, Gesicht und linkes Bein mindestens 5 mm von der Pole entfernt. Über der Bühne schweben. Alle Kontakte ohne Durchstoß prüfen, insbesondere Arme gegen Kopf und Bein, Finger gegeneinander und Schuhabsätze gegen den Körper.
+- **RIG, FREI (P0)** — Segmentlängen und Schuhstellung erhalten. Heels sichtbar. Beide Schuhe, Hände, Haare, Gesicht und linkes Bein mindestens 5 mm von der Pole entfernt. Über der Bühne schweben. Alle Kontakte ohne Durchstoß prüfen, insbesondere Arme gegen Kopf und Bein, Finger gegeneinander und Schuhabsätze gegen den Körper.
 - **LAGE (P1)** — Das Becken liegt links im Bild und deutlich über dem Schultergürtel, der Kopf seitlich unterhalb des Brustkorbs. Der Brustkorb öffnet sich zur Ansicht. Die Pole verläuft hinter dem Rücken und vor dem rechten Oberschenkel. Von oben nach unten folgen Oberschenkel und Flanke, oberer Rücken, linker Oberarm und Ellenbeuge.
 - **SPLIT (P1)** — Das freie linke Bein zieht von der Hüfte nach links oben. Die rechte Hüfte ist stark gebeugt und leicht geöffnet. Das rechte Knie liegt auf Höhe des oberen Rumpfs, der Unterschenkel zieht hinter dem rechten Oberarm am Kopf vorbei nach rechts unten. Beide Knie am Streckanschlag des Modells, Fersen der Fußrichtung folgend. Räumliche Öffnung der beiden Hüft-Knöchel-Linien mindestens 170°, möglichst 180°.
 - **BOGEN (P1)** — Linke Schulter unten. Der linke Oberarm zieht über Kopf abwärts, der Ellenbogen liegt unterhalb des Kopfs. Die Stange liegt innen im Knick. Der Unterarm wechselt hinter die Pole. Rechts zeigt der Ellenbogen nach außen, unterhalb der rechten Schulter und oberhalb der rechten Hand. Der rechte Oberarm liegt vor dem angehobenen Bein, der Unterarm führt dahinter zurück.
@@ -80,22 +80,22 @@ Revision 1 · über Kopf mit Heels · rechter Oberschenkel innen, linker Ellenbo
 
 ### forearm-stand · Forearm Stand
 
-Revision 1 · statisch · Heels · Rücken zur Pole · Hohlkreuz · symmetrische Variante.
+statisch · Heels · Rücken zur Pole · Hohlkreuz · symmetrische Variante.
 
-**Vorgabe und Wahl.** Gewünscht sind Unterarmstand, Heels und eine sichtbare Rückbeuge. Das [Spin City Beginners Pole Manual, S. 67](https://www.spincityinstructortraining.com/wp-content/uploads/2021/10/Beginners-Pole-Manual.pdf#page=67) unterscheidet den Unterarmstand vom Kopfstand und nennt verschiedene Beinlinien. Eigener Entwurf mit flachen Händen, langen Beinen und beidseitiger Wadenführung. Die dortige Griffvariante mit verschränkten Fingern wird hier nicht verwendet. Kein Abbild einer bestimmten Aufnahme. Blick, Bogenstärke und Perspektive sind gestalterische Entscheidungen.
+[Spin City Beginners Pole Manual, S. 67](https://www.spincityinstructortraining.com/wp-content/uploads/2021/10/Beginners-Pole-Manual.pdf#page=67)
 
-- **RIG / FREI** — Unveränderte Segmentlängen, gekoppelte Gelenke, beide Heels an. Kopf und Haare schweben zwischen den Armen über dem Deck. Keine fremden Gliedmaßen ineinander, kein Kontakt zum Montagering. Außer den Waden halten alle Körperteile Abstand zur Pole. Von unten und in beiden Profilen prüfen.
+- **RIG / FREI** — Unveränderte Segmentlängen, gekoppelte Gelenke, beide Heels an. Kopf und Haare schweben zwischen den Armen über dem Deck. Keine fremden Gliedmaßen ineinander, kein Kontakt zum Montagering. Gesäß und Waden liegen an der Pole an. Von unten und in beiden Profilen prüfen.
 - **STUETZE-L / STUETZE-R** — Je Seite trägt der Unterarm mit der Ellenbogenseite und dem handgelenknahen Abschnitt auf dem ebenen Deck. Ellenbogen etwa schulterbreit, nahe unter der jeweiligen Schulter, Oberarme weitgehend senkrecht. Beide Unterarme laufen fast parallel in Richtung Stangenebene. Von vorn und seitlich prüfen.
 - **HAND-L / HAND-R** — Beide Handflächen nach unten mit aufliegenden Ballen, lange Finger in Fortsetzung des Unterarms, Daumen zur Mitte. Links und rechts neben der Stange, kein Griff und keine Kreuzung. Deckansicht und Nahaufnahme.
-- **BOGEN** — Schultermitte über den Ellenbogen, Brust tiefer als Becken, Hüfte deutlich weiter von der Pole entfernt als die Schultern. Der Rücken bildet mit den zur Pole zurücklaufenden Beinen einen offenen Bogen. Die Streckung verteilt sich über den Rumpf. Kopf angehoben, Blick zum Deck zwischen die Unterarme. Im Profil prüfen.
+- **BOGEN** — Schultermitte über den Ellenbogen, Brust tiefer als Becken, Gesäß an der Pole. Der Rücken bildet mit den zur Pole zurücklaufenden Beinen einen offenen Bogen. Die Streckung verteilt sich über den Rumpf. Kopf angehoben, Blick zum Deck zwischen die Unterarme. Im Profil prüfen.
 - **LINIE / WADE-L / WADE-R** — Beide Beine ziehen lang aus der Hüfte nach oben und zur Stange, Knie nahezu gestreckt, Kniescheiben auf der Vorderseite. Die inneren Waden führen an gegenüberliegenden Mantelseiten auf vergleichbarer Höhe mit leichtem Druck. Die Pole läuft dazwischen, die Füße setzen die Linie auf der anderen Seite der Stangenebene fort. Heels frei und annähernd gleich hoch. Von vorn, hinten und im Querschnitt prüfen.
 - **RUHE** — Möglichst gleichmäßige Arm- und Beinlinien ohne sichtbares Verdrehen. Geringe Unterschiede beider Seiten für das asymmetrische Rig zulässig. Keine Aussage über die Dynamik oder die tatsächlich nötigen Kräfte.
 
 ### pole-sit · Pole Sit
 
-Revision 1 · statisch · Heels · linkes Bein oben · linke Hand an der Pole · rechte Hand frei.
+statisch · Heels · linkes Bein oben · linke Hand an der Pole · rechte Hand frei.
 
-**Variante und Belege.** Gewünscht ist der Pole Sit. [PolePedia, Pole Sit](https://polepedia.com/moves/pole-sit/) und [Thigh Grip](https://polepedia.com/moves/thigh-grip/) beschreiben die Klemmung mit den oberen Oberschenkeln und die Beckenneigung zum unteren Bein. Die Knöchel können bei langen Beinen gekreuzt werden. Für diese Figur bleiben sie leicht versetzt und ungekreuzt, damit die beiden Heels und Absätze frei bleiben. Seitenwahl, Heels, Griffhöhe und freier Arm sind Gestaltungsentscheidungen. Die Quellen dienen der Formzuordnung und liefern keine metrischen Abstände. Einzelbild ohne Bewegungsrichtung oder Spiegelung.
+[PolePedia, Pole Sit](https://polepedia.com/moves/pole-sit/) · [Thigh Grip](https://polepedia.com/moves/thigh-grip/)
 
 - **RIG / FREI** — Beide Schuhe an, alle Segmente in Originallänge. Kein Kontakt zur Bühne, keine Durchdringung von Armen, Beinen oder Schuhen untereinander. Pole vor dem Becken ohne Druck auf Schambein, Gesäß, Kleidung, Brust oder Kopf. Von vorn, hinten und in beiden Profilen prüfen.
 - **SITZ** — Das Becken neigt sich nach rechts zum tieferen Bein. Linke Hüfte höher, Rumpf nach rechts versetzt und leicht zurückgelehnt. Kopf in Verlängerung des Rückens mit Blick zur offenen Seite. Die Schulterlinie bleibt über dem Becken. Der Sitz soll von der Seite klar erkennbar sein.
@@ -107,9 +107,9 @@ Revision 1 · statisch · Heels · linkes Bein oben · linke Hand an der Pole ·
 
 ### peter-pan – Peter Pan
 
-Revision 5 · einarmiger Griff oben · Pole im Rücken · Heels
+einarmiger Griff oben · Pole im Rücken · Heels
 
-**Bildgrundlage.** [Chloé Uchida, Titelbild zu How to Peter Pan](https://i.ytimg.com/vi/S-KePmByB94/maxresdefault.jpg) und [Tutorial](https://www.youtube.com/watch?v=S-KePmByB94). Das Bild zeigt eine diagonale Körperlinie, einen hohen Griff und den gefalteten Beinverlauf. [Vincent Regnault](https://www.vincentregnault.fr/figures/peter-pan) beschreibt die Kontaktfolge über Rücken, Taille und Oberschenkel. Die Nutzervorgabe präzisiert den Halt an Taille, Rücken und rechter Wade sowie die Richtung des linken Arms. Die Stange liegt zwischen Oberschenkel und Wade. Diese Tiefenstaffelung ist eine Modellentscheidung. Links und rechts beziehen sich auf das Modell. Die Bildseite wurde aus der gespiegelten Vorlage übernommen. Winkel und Schuhhaltung sind Modellentscheidungen.
+[Chloé Uchida, Titelbild zu How to Peter Pan](https://i.ytimg.com/vi/S-KePmByB94/maxresdefault.jpg) · [Tutorial](https://www.youtube.com/watch?v=S-KePmByB94) · [Vincent Regnault](https://www.vincentregnault.fr/figures/peter-pan)
 
 - **GRIFF** – Linke Hand hoch über dem Kopf. Daumen, Finger und Handfläche umfassen die Pole. Die Verbindung von linker Schulter zu linkem Handgelenk weicht räumlich höchstens 8° von der Senkrechten ab. Den Ellenbogen frei von Kopf und Haaren halten. Die rechte Hand ist offen und weit vom Körper entfernt.
 - **RÜCKEN** – In der Bildansicht von +Z liegen Brustkorb und Beckenmitte vor der Stange. Die Pole berührt den Rücken unterhalb der linken Schulter. Den Abstand direkt am Körper messen, höchstens 0,5 mm ohne Eindringen. Das Rückenband am Zweiteiler separat prüfen.
@@ -121,9 +121,9 @@ Revision 5 · einarmiger Griff oben · Pole im Rücken · Heels
 
 ### jasmine · Jasmine
 
-Revision 1 · statisch · Heels · rechtes Knie oben · linke Hand unten · rechter Arm frei.
+statisch · Heels · rechtes Knie oben · linke Hand unten · rechter Arm frei.
 
-**Variante und Belege.** [PolePedia](https://polepedia.com/moves/jasmine/) beschreibt die offene Variante mit gelöster oberer Hand. [Online Pole Studio](https://www.onlinepolestudio.com/moves/pole/intermediate/jasmine/) zeigt die Seitenlage mit langem Gegenbein. Die Seiten, die genaue Kopfhaltung und die Armkurve sind für diese Figur gewählt. Winkel und Höhen sind Modellziele.
+[PolePedia](https://polepedia.com/moves/jasmine/) · [Online Pole Studio](https://www.onlinepolestudio.com/moves/pole/intermediate/jasmine/)
 
 - **RIG / FREI** – Seitlich schwebend, beide Schuhe frei von Stange und Bühne. Kopf, Haare, Brustkorb, Becken und rechter Arm frei. Bei Overknees übernimmt der griffige Lack des Schafts den Kontakt am rechten Bein. Der Absatz bleibt frei.
 - **HAKEN** – Die rechte Hüfte liegt oben. Das rechte Knie steigt über die Hüfte, der Unterschenkel faltet zurück zum Becken. Die Pole sitzt im Winkel zwischen hinterem Oberschenkel (R-knee) und oberer Wade (R-calf). Beide Flächen am selben Bein im horizontalen Schnitt und von oben prüfen.
@@ -133,32 +133,31 @@ Revision 1 · statisch · Heels · rechtes Knie oben · linke Hand unten · rech
 
 ### cupid – Cupid
 
-Revision 2 · freihändig mit rechtem Kniehaken und linkem Fuß als Gegenlager
+freihändig mit rechtem Kniehaken und linkem Fuß als Gegenlager
 
-**Bildgrundlage.** [Gianna Locher, Cupid](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-cupid) zeigt den Kniehaken und den Fußdruck. [POSA 2026 B006, Seite 120](https://www.posaitalia.org/wp-content/uploads/2026/04/POSA-Pole-Sport_2026-2.pdf#page=120) beschreibt das gestreckte untere Bein und die freien Hände. Die Seite, die asymmetrische Armführung und die Ausführung mit Plateau sind für die Figur gewählt.
+[Gianna Locher, Cupid](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-cupid) · [POSA 2026 B006, Seite 120](https://www.posaitalia.org/wp-content/uploads/2026/04/POSA-Pole-Sport_2026-2.pdf#page=120)
 
 - **HAKEN** – Die rechte Hüfte liegt höher. Das rechte Knie reicht in der Frontansicht über die Stange hinaus. Oberschenkelrückseite am Knie vor der Achse (+Z), obere Wade dahinter (−Z). Die Pole liegt im Beugewinkel. Der Unterschenkel fällt schräg nach hinten ab. Aus beiden Profilen und von oben prüfen.
 - **FUSS** - Das linke Bein ist bis auf eine kleine Restbeugung gestreckt. Deutlich unter dem Haken besitzt der linke Fuß einen tragenden Gegenkontakt. Barfuß liegt der Vorfuß/die Sohle gemäß Referenz an. Bei Heels/Overknees die tatsächliche lackierte Schuhseite, Plateaukante oder Sohle als Gegenfläche nach Referenz vorab wählen und Fuß-/Knielage separat lösen. Beide Schuhtypen gleiche Soll-Gelenkstellung; Schaftgrip wie nacktes Bein. Nicht die Barfuß-Sohle hinter dem Schuh messen. Absatz und rechter Fuß bleiben frei. <!-- preflight: {"contact":{"extent":"any","minCount":1,"side":"L","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"L"} -->
 - **LINIE / FREI** – Oberkörper aufwärts von der Pole weg, Hüfte in der Diagonale. Rechter Arm frei nach oben, linker Arm nach außen abwärts geöffnet. Hände frei von Pole und Beinen. Kopf, Rumpf, Kleidung und Bühne ohne weitere Kontakte.
-- **Prüfstand** – [Ziele](work/cupid/r1/rigify-a/targets.json) und [Messungen](work/cupid/r1/rigify-a/checks.json).
+- [Messziele und Kontaktflächen](../tests/fixtures/cupid.json)
 
 ### ayesha – Ayesha
 
-Revision 1 · invertierter Straddle im Basic Grip
+invertierter Straddle im Basic Grip
 
-**Bildgrundlage.** [Essence Pole & Dance Studio](https://www.essencestudiopole.com/blog/nailthattrick) und [The Pole Physio](https://www.thepolephysio.com/post/anatomy-of-an-ayesha) zeigen die invertierte Grätsche mit tiefem Stützarm und hohem Zugarm. Orientierung, Maß der Hüftbeugung und Griffhöhen sind für diese Figur gewählt.
+[Essence Pole & Dance Studio](https://www.essencestudiopole.com/blog/nailthattrick) · [The Pole Physio](https://www.thepolephysio.com/post/anatomy-of-an-ayesha)
 
 - **STÜTZE** – Linker Griff unten, Daumenseite unten. Die Stützlinie läuft vom Handgelenk durch den fast gestreckten linken Ellenbogen zur linken Schulter. Ohr, Dutt und Kopf bleiben frei.
 - **ZUG** – Rechter Griff deutlich höher, Daumenseite oben. Der rechte Ellenbogen bleibt leicht gebeugt und seitlich frei. Griffseiten, Handballen, Fingerfolge und Daumen beider Hände einzeln am Mantel und in Achsrichtung prüfen.
 - **STRADDLE / FREI** – Kopf unterhalb beider Schultern, Becken oben und von der Stange abgesetzt. Beide Beine aus der Hüfte nach außen und etwas zur Pole hin geöffnet. Knie fast gerade, Fußspitzen etwa auf gleicher Höhe. Nur die Hände halten. Beide Beine, Rumpf, Kopf, Kleidung und Schuhe bleiben frei von der Pole und der Bühne.
-- **Prüfstand** – [Ziele](work/ayesha/r1/rigify-a/targets.json) und [Messungen](work/ayesha/r1/rigify-a/checks.json).
-
+- [Messziele und Kontaktflächen](../tests/fixtures/ayesha.json)
 
 ### chair-spin - Chair Spin
 
-Revision 3 · seitlich an der Pole in Sitzposition · Heels
+seitlich an der Pole in Sitzposition · Heels
 
-**Verbindliche Nutzervorgabe (nach Besichtigung von R1).** Der äußere Ellenbogen liegt vor dem Bauch; der innere Arm geht schräg nach oben. Die Rollen werden relativ zur Pole in der gewählten Variante zugeordnet, nicht anhand der alten Frame-Seiten.
+Der äußere Ellenbogen liegt vor dem Bauch; der innere Arm geht schräg nach oben. Die linke Hand greift oben, der rechte Ellenbogen bleibt vor dem Bauch.
 
 - **ARM-INNEN** - Der innere Arm verläuft von der Schulter schräg aufwärts zur Pole. Schulter, Ellenbogen und Handgelenk als getrennte räumliche Ziele festlegen; die Hand greift die Pole. Linker Ellenbogen etwa 10° gebeugt. Beugerichtung an beiden angrenzenden Armsegmenten relativ zur Neutralpose prüfen.
 - **ARM-AUSSEN** - Der äußere Ellenbogen liegt vor dem Bauch (positive Projektion auf die lokale Vorderachse des Bauchs, vor dessen Oberfläche), ungefähr im Bauch-/Taillenbereich. Nicht hinter dem Rücken, nicht über der Schulter. Unterarm zur Pole; Hand am Mantel. In Bauchquerschnitt und Profil prüfen.
@@ -168,13 +167,13 @@ Revision 3 · seitlich an der Pole in Sitzposition · Heels
 - **GRIFFE** - Beide Hände haben eigenständigen Griffumschluss. Innere/äußere Rollen und Griffhöhen dürfen nicht vertauscht werden.
 - **FREI** - Kopf, Rumpf, Arme abseits der Hände, Beine, Schuhe und Bühne frei von unzulässigen Durchdringungen; kein Oberarm durch Kopf oder Brust.
 
-**Referenz zur Formenprüfung:** [PoleFreaks](https://www.polefreaks.com/move-from-a-chair-spin/). Vor R3 prüfen, welche Bildvariante exakt zu den beiden Armrollen passt. Seitenwahl und genaue Winkel sind noch festzulegen. [R1-Stand (historisch)](work/chair-spin/r1/rigify-a/checks.json).
+[PoleFreaks](https://www.polefreaks.com/move-from-a-chair-spin/)
 
 ### front-hook-spin - Front Hook Spin
 
-Revision 3 · Kniehaken und geschlossene Beinlinie · Heels
+Kniehaken und geschlossene Beinlinie · Heels
 
-**Verbindliche Nutzervorgabe.** Beide Knie gleich hoch, Füße fast aneinander, beide Unterschenkel waagerecht; der innere Arm ist gestreckt und geht senkrecht nach oben an die Pole.
+Beide Knie gleich hoch, Füße fast aneinander, beide Unterschenkel waagerecht; der innere Arm ist gestreckt und geht senkrecht nach oben an die Pole.
 
 - **SCHULTER-LINKS** - Drehung des linken Oberarms und Achselkontur bei senkrechtem Griff prüfen. Eine gestreckte Linie allein belegt keinen korrekten Schulterwinkel. <!-- preflight: {"checkTypes":["shoulderTwist","shoulderAlignment","shoulderSurface"],"checkSide":"L"} -->
 - **ARM-INNEN-STRECKUNG** - Innerer Ellenbogen an der kalibrierten Streckgrenze.
@@ -190,13 +189,13 @@ Revision 3 · Kniehaken und geschlossene Beinlinie · Heels
 - **FUESSE** - Fuß-/Schuhoberflächen fast aneinander; Zielspalt vor dem Lösen festlegen (Startvorschlag 0–20 mm); Abstand zwischen den Sprunggelenkzentren allein genügt nicht. Keine Durchdringung der Schuhe, Absätze und Plateaus.
 - **FREI** - Kopf, Rumpf und freie Beinteile nicht durch Pole oder andere Körperteile. Griff und Haken haben unabhängig prüfbare Flächen.
 
-**Referenz zur Formenprüfung:** [Online Pole Studio](https://www.onlinepolestudio.com/moves/pole/beginner/front-hook-spin/). Die gewählte Variante muss beide waagerechten Unterschenkel zeigen; widersprechende Bilder nicht als Zielvorlage verwenden. [R1-Stand (historisch)](work/front-hook-spin/r1/rigify-a/checks.json).
+[Online Pole Studio](https://www.onlinepolestudio.com/moves/pole/beginner/front-hook-spin/)
 
 ### fireman-spin - Fireman Spin
 
-Revision 3 · gegenläufige Fußlage und längliche Arm-/Beinkontakte · Heels
+gegenläufige Fußlage und längliche Arm-/Beinkontakte · Heels
 
-**Verbindliche Nutzervorgabe.** Ein Arm ist am Ellenbogen gestreckt, der andere Unterarm hat einen langen Haltepunkt an der Pole. Die linke Hand folgt der Drehung des Unterarms. Beide Unterschenkel liegen über eine lange Strecke an der Pole an. Die Knie bleiben frei. Oberhalb der Knie berühren beide unteren Oberschenkel wieder die Pole. Ein Fuß vor und einer hinter der Pole; der Fuß auf der Seite des gestreckten Arms liegt hinter der Pole.
+Ein Arm ist am Ellenbogen gestreckt, der andere Unterarm hat einen langen Haltepunkt an der Pole. Die linke Hand folgt der Drehung des Unterarms. Beide Unterschenkel liegen über eine lange Strecke an der Pole an. Die Knie bleiben frei. Oberhalb der Knie berühren beide unteren Oberschenkel wieder die Pole. Ein Fuß vor und einer hinter der Pole; der Fuß auf der Seite des gestreckten Arms liegt hinter der Pole.
 
 - **SCHULTER-LINKS** - Die linke Schulter folgt einer durchgehenden Linie ohne zweiten Knick. Schlüsselbein, Achselkontur und Oberarmdrall aus mehreren Richtungen prüfen. <!-- preflight: {"checkTypes":["shoulderTwist","shoulderAlignment","shoulderSurface"],"checkSide":"L"} -->
 - **ARM-LANG** - Gestreckter Ellenbogen, Handgreifkontakt an der Pole; Position und Zugrichtung im Referenzabgleich festlegen. Diese Armseite mit der hinteren Fußseite koppeln.
@@ -211,13 +210,13 @@ Revision 3 · gegenläufige Fußlage und längliche Arm-/Beinkontakte · Heels
 - **SCHUHE** - Drei separat geprüfte Ausführungen: bare Fußkontakte / Heels-Schuhkontakte / Overknees-Schuhkontakte. Heels und Overknees haben dieselbe Soll-Gelenkstellung und Fuß-/Schuhkontakte; der Stiefelschaft ersetzt die nackte Haut mit derselben angenommenen Griffigkeit. Geometrie des sichtbaren Schafts separat prüfen. Keine Verkürzung der langen Unterschenkelkontakte, kein Verlust der Fußkontakte, keine Durchdringung von Absatz, Plateau oder Gegenbein.
 - **FREI** - Kopf frei von den Oberarmen; Körper und Bühne frei von unzulässigen Durchdringungen. Die beiden Beinkontakte und der Unterarmkontakt bleiben gleichzeitig bestehen.
 
-**Referenz zur Formenprüfung:** [Super Fly Honey](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-fireman). Die R1-Variante mit beiden Knöcheln als einzigen Beinkontakten und zwei gebeugten Armen ist nicht zulässig. [R1-Stand (historisch)](work/fireman-spin/r1/rigify-a/checks.json).
+[Super Fly Honey](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-fireman)
 
 ### crucifix - Crucifix
 
-Revision 3 · aufrecht, zur Pole gewandt · Heels
+aufrecht, zur Pole gewandt · Heels
 
-**Verbindliche Nutzervorgabe.** Gesicht zur Pole. Ein Fuß vor und ein Fuß hinter der Pole. Beide unteren Unterschenkel und beide Oberschenkel bilden lange Kontaktflächen.
+Gesicht zur Pole. Ein Fuß vor und ein Fuß hinter der Pole. Beide unteren Unterschenkel und beide Oberschenkel bilden lange Kontaktflächen.
 
 - **GESICHT** - Gesicht zur Pole (lokale Gesichts-Vorderachse in Richtung der Stange); Kopf und Rumpf nicht von der Kameraorientierung ableiten. Die Körperausrichtung in der Referenz prüfen. Keine Kopfpenetration.
 - **FUSS-PAAR** - Ein Fuß vor, ein Fuß hinter der Pole; anatomische Seiten und Trennebene vor der Lösung fixieren. Fußpositionen allein beweisen die Klemmung nicht. <!-- preflight: {"roleRelation":{"kind":"different","roles":["frontFoot","rearFoot"]}} -->
@@ -231,13 +230,13 @@ Revision 3 · aufrecht, zur Pole gewandt · Heels
 - **ARME** - Freihändig, beide Arme auf Schulterhöhe seitwärts und annähernd gestreckt, offene Hände; keine zusätzlichen Griffe. Neigungswinkel des Rumpfs und Kniebeugung nach der passenden Referenz wählen, damit alle vier Beinflächen zugleich tragen.
 - **FREI** - Schuhe dürfen die vorgesehenen Flächen unterstützen, nicht durch Pole oder Gegenbein clippen; Kopf, Körper außerhalb der vorgesehenen Beinflächen und Bühne frei.
 
-**Referenz zur Formenprüfung:** [Studio Pole](https://www.studiopole.com.au/pole-levels). Die bisherige Körperrichtung mit dem Rücken zur Pole ist für R3 ausgeschlossen. [R1-Stand (historisch)](work/crucifix/r1/rigify-a/checks.json).
+[Studio Pole](https://www.studiopole.com.au/pole-levels)
 
 ### inverted-crucifix - Inverted Crucifix
 
-Revision 3 · invertiert, zur Pole gewandt · Heels
+invertiert, zur Pole gewandt · Heels
 
-**Verbindliche Nutzervorgabe.** Knie leicht gebeugt, damit beide Waden und beide Oberschenkel große Kontaktflächen haben. Gesicht zur Pole.
+Knie leicht gebeugt, damit beide Waden und beide Oberschenkel große Kontaktflächen haben. Gesicht zur Pole.
 
 - **GESICHT** - Kopf unter Becken und Schultern; lokale Gesichts-Vorderachse zeigt zur Pole, unabhängig von oben/unten in der Kamera. Gesicht und Dutt bleiben außerhalb der Stange. Nicht lediglich den alten Rücken-zur-Pole-Frame bzw. den aufrechten Crucifix umdrehen.
 - **KNIE-L** - Linkes Knie leicht gebeugt; nicht bis zur Streckgrenze durchdrücken. Beugung und Beugeebene aus der referenzkonformen Klemmposition bestimmen (Startvorschlag 5–25° ab Streckung; keine endgültige Winkelfestlegung ohne Referenz/Flächenprüfung).
@@ -250,15 +249,15 @@ Revision 3 · invertiert, zur Pole gewandt · Heels
 - **FUSS-KONTAKT-L** - Großflächiger tragender Kontakt des linken Fußes mit Mindestbreite und Mindestfläche zur Pole: barfuß am linken Fußrücken zwischen Sprunggelenk und Zehenansatz (Rist, keine Innenkante oder Sohle); bei Heels und Overknees am festen Schuhkörper. Riemen und Schaft allein genügen nicht. Fußstellung, Zehenrichtung, Mantelseite, Kontaktspalt und Kontaktfunktion für jede Schuhvariante vorab festlegen. Der Fußkontakt darf nicht durch bloßen Wadenkontakt ersetzt werden; Platte/Absatz nicht durch die Pole führen. <!-- preflight: {"contact":{"extent":"patch-or-long","broad":true,"minCount":1,"side":"L","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"L"} -->
 - **FUSS-KONTAKT-R** - Großflächiger tragender Kontakt des rechten Fußes mit Mindestbreite und Mindestfläche zur Pole: barfuß am rechten Gegenfuß; bei Heels und Overknees am festen Schuhkörper. Riemen und Schaft allein genügen nicht. Fußstellung, Zehenrichtung, Mantelseite, Kontaktspalt und Kontaktfunktion für jede Schuhvariante vorab festlegen. Der Fußkontakt darf nicht durch bloßen Wadenkontakt ersetzt werden; Platte/Absatz nicht durch die Pole führen. <!-- preflight: {"contact":{"extent":"patch-or-long","broad":true,"minCount":1,"side":"R","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"R"} -->
 - **ARME** - Freihändig, offene seitliche Streckung wie beim gewünschten Crucifix; keine zusätzliche Handstütze, sofern die Referenz dies bestätigt.
-- **FREI** - Abstand Kopf/Dutt zur Bühne, keine unzulässigen Durchdringungen. Fußstaffelung relativ zur Pole aus der invertierten Referenz bestimmen, nicht aus R1 übernehmen.
+- **FREI** - Abstand Kopf/Dutt zur Bühne, keine unzulässigen Durchdringungen. Fußstaffelung relativ zur Pole aus der invertierten Referenz bestimmen.
 
-**Referenz zur Formenprüfung:** [Super Fly Honey](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-inverted-crucifix). [R1-Stand (historisch)](work/inverted-crucifix/r1/rigify-a/checks.json).
+[Super Fly Honey](https://www.superflyhoney.com/blogs/pole-tutorials/pole-trick-tutorial-inverted-crucifix)
 
 ### chopper - Chopper (Inverted V)
 
-Revision 4 · Fotostudie mit zwei Griffen und gestreckten Armen
+Inverted V mit zwei Griffen und gestreckten Armen
 
-[Messpunkte und Quellen](work/chopper/r4/photos.json) · [Fotovergleich](work/chopper/r4/index.html). Die Profilachse steht horizontal senkrecht zur Verbindung der Hüftgelenke. Die Stangenmitte ist der Nullpunkt. Die Kopfseite hat negative Werte. Beide Seiten der Figur immer getrennt messen.
+Die Profilachse steht horizontal senkrecht zur Verbindung der Hüftgelenke. Die Stangenmitte ist der Nullpunkt. Die Kopfseite hat negative Werte. Beide Seiten der Figur immer getrennt messen.
 
 - **ARM-L** - Linker Arm gestreckt, Ellenbogen unter 5° Beugung. Linke Hand greift oben.
 - **ARM-R** - Rechter Arm gestreckt, Ellenbogen unter 5° Beugung. Rechte Hand greift unten.
@@ -276,9 +275,9 @@ Revision 4 · Fotostudie mit zwei Griffen und gestreckten Armen
 
 ### butterfly - Butterfly
 
-Revision 3 · invertiert, innerer Fuß hinter der Pole und innerer Griff unterhalb des Oberschenkels · Heels
+invertiert, innerer Fuß hinter der Pole und innerer Griff unterhalb des Oberschenkels · Heels
 
-**Verbindliche Nutzervorgabe.** Linker Fuß oben hinter der Pole mit eigenem Fußkontakt und zusätzlichem Wadenkontakt; linke Hand unter dem linken Oberschenkel an der Pole, Ellenbogen gestreckt.
+Linker Fuß oben hinter der Pole mit eigenem Fußkontakt und zusätzlichem Wadenkontakt; linke Hand unter dem linken Oberschenkel an der Pole, Ellenbogen gestreckt.
 
 - **FUSS-KONTAKT-L** - Barfuß liegt der linke Fuß an, mit Heels oder Overknees der feste Schuhkörper. Schaft und Wade separat messen. <!-- preflight: {"contact":{"extent":"any","minCount":1,"side":"L","region":"foot","footwearContact":true},"checkTypes":["footOrientation","footContact","equipmentClearance"],"checkSide":"L"} -->
 - **FUSS-INNEN-HINTEN** - Der innere Fuß liegt auf der Rückseite der vorab festgelegten Stangen-Trennebene.
@@ -288,21 +287,19 @@ Revision 3 · invertiert, innerer Fuß hinter der Pole und innerer Griff unterha
 - **ARM-VORNE** - Der Oberkörper neigt sich deutlich nach unten. Der linke Arm verläuft vor dem Körper nach oben zur Pole. Das linke Bein führt außen um die Hand. Oberhalb des Griffs den Verlauf des Oberschenkels und den Wadenkontakt prüfen. Oberarm und Unterarm gegen die Körpervorderseite und gegen das gehakte Bein prüfen. <!-- preflight: {"checkTypes":["armTorsoRelation","armClearance"],"checkSide":"L"} -->
 - **ELLENBOGEN-INNEN** - Innerer Ellenbogen an der kalibrierten Streckgrenze.
 - **SEITENKOPPLUNG** - Hand, Knie und Fuß der inneren Seite sind gleichseitig und fest gekoppelt. <!-- preflight: {"roleRelation":{"kind":"same","roles":["innerArm","innerLeg"]}} -->
-- **ARM-AUSSEN** - Äußerer Arm greift getrennt an der Pole; Position, Polarität und Beugung aus einer Referenz mit der verlangten oberen inneren Hand ableiten. R1-Zuordnung (innerer Stützgriff weit unten) ist ausgeschlossen.
+- **ARM-AUSSEN** - Äußerer Arm greift getrennt an der Pole; Position, Polarität und Beugung aus einer Referenz mit der verlangten oberen inneren Hand ableiten. Den inneren Stützgriff oben ansetzen.
 - **OBERSCHENKEL-INNEN-OBEN** - Der innere Oberschenkel verläuft von der Hüfte schräg nach oben: Welt-Y(Knie) > Welt-Y(Hüfte) mit deutlicher positiver Steigung und horizontaler Komponente. Den gerichteten Hüfte→Knie-Vektor prüfen, nicht die Lage des Fußes oder der Wade; Winkelbereich aus der Referenz vor dem Lösen festlegen. <!-- preflight: {"checkTypes":["thighElevation"],"checkSide":"innerLeg","constraints":{"thighElevation":{"minExclusive":0,"maxExclusive":90}}} -->
 - **OBERSCHENKEL-AUSSEN-OBEN** - Der äußere Oberschenkel verläuft ebenfalls schräg aufwärts; dieselbe unabhängige Richtungsprüfung auf der äußeren Seite. Kein nach unten zeigender Oberschenkel, auch wenn Fuß/Kniehaken passen. <!-- preflight: {"checkTypes":["thighElevation"],"checkSide":"opposite:innerLeg","constraints":{"thighElevation":{"minExclusive":0,"maxExclusive":90}}} -->
 - **BEIN-AUSSEN** - Äußeres Bein lang nach außen/hinten in der invertierten Position. Knie nahezu gestreckt; Höhe und Richtung nach Referenz. Kein Kontakt am freien Bein.
 - **FREI** - Kopf, Rumpf und übrige Beinbereiche von der Pole abgesetzt; Haken, Hand und Wade berühren sich nur wie vorgesehen. Beide Schuhvarianten frei von unzulässigen Durchdringungen.
 
-**Referenzen zur Formenprüfung:** [PolePlace](https://watch.poleplace.com/programs/butterfly-normal-grip), [The Pole Dancer](https://thepoledancer.com/tutorials/how-to-effortless-butterfly/). Nur die Variante mit oberem, gestrecktem innerem Arm und innerem Fuß auf der Rückseite verwenden. [R1-Stand (historisch)](work/butterfly/r1/rigify-a/checks.json).
+[PolePlace](https://watch.poleplace.com/programs/butterfly-normal-grip) · [The Pole Dancer](https://thepoledancer.com/tutorials/how-to-effortless-butterfly/)
 
 ---
 
-Bei den sieben korrigierten Einträgen gilt **R3** als neue Spezifikation; für Cupid gilt R2. Die alten Frames und R1-/R2-Berichte sind historische Prüfstände, keine Freigabe der aktuellen Vorgaben. Neue Läufe pro Schuhvariante beginnen mit dem Vorabgleich. Referenzlinks sind Suchansätze, keine bereits verifizierten Bildbelege für die korrigierten Varianten. Nutzervorgaben haben Vorrang. Genaue Richtungen, Winkel, Flächenanteile, Seitenwahl und Ausstattungsvarianten vor der IK fixieren.
-
 ### extended-butterfly - Extended Butterfly
 
-Revision 3 · invertiert mit gestreckten Beinen · barfuß, Heels und Overknees
+invertiert mit gestreckten Beinen · barfuß, Heels und Overknees
 
 - **GRIFFE** - Beide Hände greifen mit großem Abstand, links oben und rechts unten. Beide Ellenbogen sind in Beugerichtung leicht angewinkelt.
 - **BEINE** - Die Hüfte ist von der Pole entfernt. Beide Beine sind fast gestreckt. Das freie rechte Bein öffnet sich fast waagerecht nach hinten.

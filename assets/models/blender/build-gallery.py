@@ -1,4 +1,4 @@
-"""Blender 5.1. Extend the seven source frames of RigifyBase.blend for the gallery."""
+"""Blender 5.1. Extend the three source frames of RigifyBase.blend for the gallery."""
 import bpy, math, sys
 from pathlib import Path
 from mathutils import Matrix
@@ -24,7 +24,7 @@ for s in ('L','R'):
 def arm_tweaks(side):
     return [f'{bone}_tweak.{side}{suffix}' for bone in ('upper_arm','forearm') for suffix in ('','.001')]
 controls+=arm_tweaks('L')+arm_tweaks('R')
-scene.frame_set(5)
+scene.frame_set(2)
 handle = point('hand.L')
 template = {k:rotation(k+'.L') for k in ['hand_fk',*digits]}
 
@@ -44,8 +44,6 @@ def start(origin, lateral, up, shoulders, spine, tilt=(0,0), look=0):
     hip = align(X,Z,web(lateral),web(up))
     chest = align(X,Z,web(shoulders),web(spine))
     torso(web(origin),hip,chest,R(Y,-tilt[0]),R(Y,tilt[1]),R(Z,look))
-    for s in ('L','R'):
-        print('BASE',s,xyz(point('thigh.'+s)),xyz(point('upper_arm.'+s)))
 
 def round_back(offsets):
     # Distribute the lumbar contour over the three intermediate Rigify controls.
@@ -88,11 +86,9 @@ def arm(s,height,radial,hint,down=False,roll=0,grip=None,elbow_angle=3):
     for k in digits:
         move_abs(k+'.'+s,rot @ template[k] @ flip)
         update()
-    print('GRIP',s,xyz(point('forearm.'+s)),xyz(point('hand.'+s)),round((point('hand.'+s)-target).length,2))
 
 def leg(s,a,b,roll=0):
     limb(s,False,web(a),web(b),roll)
-    print('LEG',s,xyz(point('shin.'+s)),xyz(point('foot.'+s)))
 
 def hook():
     start((-285,1010,125),(252,-33,30),(97,406,-152),(320,-115,-90),(102,398,-180),(6,3),look=-38)
@@ -131,7 +127,6 @@ def forearm():
         leg(s,forward*36+V((0,394,0))-side*19,forward*100+V((0,364,0))-side*16)
         hand=align((56*sign,-12,-108),(-sign,0,0),web(forward),-Z)
         limb(s,True,web(side*10+V((0,-254,0))),web(forward*239+V((0,-18,0))),0,hand)
-        print('BASEHAND',s,xyz(point('forearm.'+s)),xyz(point('hand.'+s)))
 
 def sit():
     start((-86,970,-135),(193,74,-152),(-238,463,-69),(261,114,-148),(-181,472,-60),(12,0))
@@ -196,28 +191,7 @@ def ayesha():
     update()
 
 
-def chair():
-    start((-390,1000,0),(1,-.22,0),(.22,1,0),(1,-.25,0),(.25,1,0),(-8,24))
-    leg('L',(52,10,395),(-25,-375,-10))
-    leg('R',(-52,-8,395),(25,-375,-12))
-    arm('L',1110,(.5,.8660254),(-257.7,1376.6,268.9),True)
-    arm('R',1820,(-1,0),(-559.4,1697.1,-220.5))
-
-def front_hook():
-    start((-290,1115,213.5),(.49,-.14,-.86),(.14,1,.08),(.1,-.20,-.98),(.18,1,.10),(-9,24))
-    leg('L',(381,90,-84),(-144,-200,-290))
-    leg('R',(-75,-376,100),(30,-60,-374))
-    arm('L',1320,(-1,0),(-387.7,1480.2,27.8),True)
-    arm('R',1930,(-1,.65),(-245,1850,500))
-
 def fireman():
-    start((0,1170,-342),(1,0,0),(0,1,-.12),(1,0,0),(0,1,-.12),(-20,20))
-    leg('L',(-12,-249,330),(-31,-380,2))
-    leg('R',(12,-238,335),(31,-380,-2))
-    arm('L',1810,(.63,-.78),(450,1530,-340))
-    arm('R',1960,(-.63,-.78),(-400,1800,-200))
-
-def fireman_contact():
     start((0,1170,-282),(1,0,0),(0,1,-.35),(1,0,.12),(.04,1,.315),(-20,20))
     upright_leg('L',77,63,47,-36)
     upright_leg('R',-77,63,-47,-36)
@@ -241,15 +215,6 @@ def cross_arms():
         limb(s,True,web((sign*250,0,12)),web((sign*238,-3,19)))
 
 def crucifix(invert=False):
-    start((0,1250,150),(1,0,0),(0,1,.10),(1,0,0),(0,1,.20))
-    leg('L',(-27,-380,-130),(-6,-352,-144))
-    leg('R',(26.4,-380,-130),(6,-350,-155))
-    cross_arms()
-    if invert:
-        pb['root'].matrix=Matrix.Translation(Z*2.85) @ R(X,180).to_4x4() @ pb['root'].matrix
-        update()
-
-def crucifix_contact(invert=False):
     start((-8,1250,-119),(1,0,.08),(0,1,-.41),(1,0,0),(0,1,-.35))
     upright_leg('L',77,29,52,-23)
     upright_leg('R',-69,54,-58,47)
@@ -257,9 +222,6 @@ def crucifix_contact(invert=False):
     if invert:
         pb['root'].matrix=Matrix.Translation(Z*2.85) @ R(X,180).to_4x4() @ pb['root'].matrix
         update()
-
-def inv_crucifix(): crucifix(True)
-
 
 def butterfly():
     start((-245,1650,42.4),(0,0,1),(-.38,-1,0),(0,0,1),(-.38,-1,0),(18,15))
@@ -275,18 +237,6 @@ def butterfly():
     pb['upper_arm_tweak.R'].matrix_basis=R(Y,-26).to_4x4()
     update()
 
-# R2: revised pose identity. The historic R1 samples remain as hidden rollback frames.
-def radial_at(s):
-    p=xyz(point('upper_arm.'+s))
-    return (p[0],p[2])
-
-def chair_r2():
-    start((-315,1000,-45),(.85,-.13,-.53),(.12,1,.04),(.8,-.13,-.59),(.10,1,.04),(-10,14))
-    leg('L',(215,10,335),(5,-375,-10))
-    leg('R',(185,-8,355),(-5,-375,-12))
-    split_grip('L',(-1,-.45),(-30,1600,-80),False,15)
-    arm('R',1184.0643840285188,(math.cos(2.0636225846331024),math.sin(2.0636225846331024)),(-421.57572524513523,1229.699698555437,444.17314433775323),True,-5.18112076411116)
-
 def horiz_leg(s,foot_xz,knee_y,hint_xz):
     # A horizontal lower leg imposes equal knee and ankle height. Intersect
     # the projected thigh-reach circle with the shin-reach circle in XZ.
@@ -298,22 +248,6 @@ def horiz_leg(s,foot_xz,knee_y,hint_xz):
     u,v=bend(h,end,web((hint_xz[0],knee_y,hint_xz[1])),projected,b)
     limb(s,False,h+u-p,v)
 
-def front_hook_r2():
-    x,z,yaw,delta,phi,psi,dx,dz=(-252.20934560119372,111.5832598384353,18.62591845846547,261.66926321176277,-.33628650088420625,-2.0508253781413397,-102.47176292709796,50.92212000155146)
-    t=math.radians(yaw)
-    start((x,1160,z),(math.cos(t),0,math.sin(t)),(.10,1,0),(1,-.1,-.24),(.24,1,.01),(14,7))
-    # Both knees share one height, both shins in the world-horizontal plane.
-    p=point('thigh.L')
-    a,b=[pb[k+'_fk.L'].bone.length*1000 for k in ('thigh','shin')]
-    h=math.sqrt(a*a-delta*delta)
-    u=web((h*math.cos(phi),-delta,h*math.sin(phi)))
-    v=web((b*math.cos(psi),0,b*math.sin(psi)))
-    limb('L',False,u,v)
-    f=xyz(point('foot.L'))
-    horiz_leg('R',(f[0]+dx,f[2]+dz),xyz(p+u)[1],(-90,330))
-    split_grip('L',radial_at('L'),(-70,1800,120),False,2.4)
-    arm('R',1355.5864197530857,(math.cos(2.9959327846364876),math.sin(2.9959327846364876)),(-271.8124142661179,1303.5253772290803,359.36556927297676),True,1.2671467764060362)
-
 def upright_leg(s, kx,kz,fx,fz):
     p=point('thigh.'+s)
     a,b=[pb[k+'_fk.'+s].bone.length*1000 for k in ('thigh','shin')]
@@ -324,44 +258,7 @@ def upright_leg(s, kx,kz,fx,fz):
     v.y=-math.sqrt(b*b-v.length_squared)
     limb(s,False,web(u),web(v))
 
-def fireman_r2():
-    yaw=math.radians(29.691291669525768)
-    start((-44.794614431752194,1170,-263.369663810299),(math.cos(yaw),0,math.sin(yaw)),(0,1,.09759611211127589),(1,0,-.28),(0,1,.04),(-14,18))
-    upright_leg('L',92.1905745756487,19.397322366170116,42.77924804939818,-25.033345184011083)
-    upright_leg('R',-45.008282048639416,-29.26936366634733,-46.07413187140435,29.45642368721964)
-    split_grip('L',(.55,-.84),(190,1750,-160),False,2.4)
-    arm('R',1848.229683642532,(math.cos(-2.9716797759153266),math.sin(-2.9716797759153266)),(-13.755935420122213,1607.229683642532,-72.52066496252567),False,6.295729835581438)
-
-def crucifix_r2(invert=False):
-    # Face the pole; stagger the two lower legs in depth.
-    yaw=math.radians(4.11117373880721)
-    start((-7.839000210473646,1250,-131.0),(math.cos(yaw),0,math.sin(yaw)),(0,1,-.35106189011293454),(1,0,0),(0,1,-.35106189011293454))
-    upright_leg('L',70.94148578413126,11.170785397922607,41.73944295965626,-25.07410403250789)
-    upright_leg('R',-65.27215604055465,49.35219938810056,-52.98707750573064,48.653762353807906)
-    cross_arms()
-    if invert:
-        pb['root'].matrix=Matrix.Translation(Z*2.85) @ R(X,180).to_4x4() @ pb['root'].matrix
-        update()
-
-def inv_crucifix_r2(): crucifix_r2(True)
-
-
-def butterfly_r2():
-    x,z,yaw,kx,kz,fx,fz=(-189.90638731921635,100.18840826493732,20.376185010714106,92.11999708747345,110.074024983053,82.50748258187807,-104.3184218175551)
-    t=math.radians(yaw)
-    start((x,1590,z),(0,0,1),(-.42,-.9,0),(0,0,1),(-.70,-.714,0),(12,12))
-    p=xyz(point('thigh.L'))
-    a,b=[pb[k+'_fk.L'].bone.length*1000 for k in ('thigh','shin')]
-    u=V((kx-p[0],0,kz-p[2]));v=V((fx-kx,0,fz-kz))
-    u.y=-math.sqrt(a*a-u.length_squared);v.y=math.sqrt(b*b-v.length_squared)
-    limb('L',False,web(u),web(v))
-    long_leg('R',(-520,435,-180),(-260,225,-88))
-    split_grip('L',(-1,-.10),(-230,1430,390),False,2.4)
-    split_grip('R',(-.86,-.5),(-420,1160,-180),True,8)
-
-# R3: use the calibrated upright grip on both sides. The elbow plane of
-# elevated arms follows the raised shoulder girdle, including near extension.
-def chair_r3():
+def chair():
     start((-369,1000,-137),(.85,-.13,-.53),(.01,1,-.19),(.8,-.13,-.59),(.15,1,.10),(29,0))
     round_back((11,18,8))
     leg('L',(215,-23,335),(5,-375,-10))
@@ -381,14 +278,7 @@ def chair_r3():
     arm('L',None,(-2,-78),(80,1690,-211),roll=-35,grip=chair_grip,elbow_angle=10)
     arm('R',1290,(-51,66),(-295,1270,260),roll=5)
 
-def front_hook_r3():
-    start((-202.823,1160,-173.443),(.95959,0,.28141),(.10,1,0),(1,-.1,.29),(.18,1,.19),(27,1))
-    leg('L',(49.65,-282.06,282.45),(-13.36,0,-380.12))
-    horiz_leg('R',(-185,-133),xyz(point('shin.L'))[1],(-650,300))
-    split_grip('L',radial_at('L'),(120,1860,-450),False,2.4)
-    arm('R',1500,(-1,.22),(-400,1430,410))
-
-def front_hook_r4():
+def front_hook():
     # Wrap the inside knee around the pole. Both shins share a horizontal plane.
     start((-264.92631,1160,-76.64222),(0.52061,0,0.85379),(.10,1,-.28),(1,-.1,.12),(.20,1,-.20),(27,1))
     leg('L',(285.34951,-261.67,107.98216),(52.23663,0,-376.50941))
@@ -423,14 +313,8 @@ def front_hook_r4():
         move_abs(foot,R(Z,turn) @ rotation(foot) @ R(X,5))
         update()
 
-def fireman_r3():
-    fireman_r2()
-    move_abs('shoulder.L',rotation('chest') @ R(Y,-29))
-    update()
-    split_grip('L',(.55,-.84),(340,1750,-410),False,2.4)
-
-def chopper_r4():
-    # Original side study in data/work/chopper/r4. Local +Z points toward
+def chopper():
+    # Local +Z points toward
     # the pelvis, +X across the straddle. Solve from neutral, in mm.
     # Keep pelvic and thoracic pitch close and share the turn with the shoulders.
     start((114,1550,186),(1,.06,.04),(0,-1.60,-1),(1,.54,.21),(.32,-1.18,-1))
@@ -460,33 +344,6 @@ def chopper_r4():
     # 90 degrees gives the profile, plus 53 for the initial three-quarter view.
     pb['root'].matrix=R(Z,143).to_4x4() @ pb['root'].matrix
     update()
-
-def inv_crucifix_r3(shoes=False):
-    inv_crucifix_r2()
-    # World XYZ in the viewer, then the lower leg correction about the knee.
-    def place(s,x,y,z,kz,kx):
-        foot,shin='foot_fk.'+s,'shin_fk.'+s
-        f=rotation(foot)
-        k=R(X,kx) @ R(-Y,kz)
-        move_abs(shin,k @ rotation(shin))
-        update()
-        move_abs(foot,k @ R(X,x) @ R(Z,y) @ R(-Y,z) @ f)
-        update()
-    if shoes:
-        place('L',10.44,13.99,2.125,-.368,1.411)
-        place('R',-22.56,-15.2,2.82,-.591,2.132)
-    else:
-        place('L',18.34,50.78,15.31,-1.564,-.424)
-
-def butterfly_r3():
-    start((-276,1550,4),(0,0,1),(-.36,-1,0),(0,0,1),(-.38,-1,0),(14,10))
-    move_abs('shoulder.L',rotation('chest') @ R(Z,-32) @ R(Y,-4))
-    move_abs('shoulder.R',rotation('chest') @ R(Z,21) @ R(Y,28))
-    update()
-    leg('L',(372,143,-12),(-22,350,-89))
-    long_leg('R',(-520,435,-180),(-260,225,-88))
-    split_grip('L',(-.47,1),(-390,1320,260),False,4,-94)
-    split_grip('R',(-.34,-1),(-320,910,-390),True,8,90)
 
 def extended_butterfly():
     start((-455,1560,100),(0,-.22,1),(.19,-1,-.22),(0,-.22,1),(.22,-1,-.22),(14,10))
@@ -518,37 +375,31 @@ def arm_balance(side, clavicle, arm, upper, elbow, lower):
 # Gallery frame -> side -> additional local rotations in degrees:
 # clavicle, proximal/distal upper arm, proximal/distal forearm.
 adjustments={
-    8: {'R':(-17,-8,0,0,0)},
-    9: {'R':(0,9,6,-13,-6)},
-    10:{'L':(0,43,0,0,0),'R':(0,-43,0,0,0)},
-    11:{'L':(0,-33,0,-51,0)},
-    12:{'L':(0,-23,0,0,0)},
-    14:{'L':(-5,26,0,-39,0),'R':(0,-53,0,-13,0)},
-    29:{'L':(9,-26,0,0,0)},
-    34:{'L':(0,-20,0,0,0),'R':(0,0,0,3,-4)},
-    36:{'L':(0,32,0,0,0),'R':(0,18,0,53,0)},
+    4: {'R':(-17,-8,0,0,0)},
+    5: {'R':(0,9,6,-13,-6)},
+    6:{'L':(0,43,0,0,0),'R':(0,-43,0,0,0)},
+    7:{'L':(0,-33,0,-51,0)},
+    8:{'L':(0,-23,0,0,0)},
+    10:{'L':(-5,26,0,-39,0),'R':(0,-53,0,-13,0)},
+    13:{'L':(9,-26,0,0,0)},
+    14:{'L':(0,-20,0,0,0),'R':(0,0,0,3,-4)},
+    16:{'L':(0,32,0,0,0),'R':(0,18,0,53,0)},
 }
 
-scene.frame_set(7)
-record(7)
+scene.frame_set(3)
+record(3)
 gallery = [
     ('Back Hook Spin',hook), ('Hello Boys (Wrist Sit)',wrist),
     ('Forearm Stand',forearm), ('Pole Sit',sit), ('Jasmine',jasmine),
-    ('Cupid',cupid), ('Ayesha',ayesha),
-    ('Chair Spin',chair), ('Front Hook Spin',front_hook), ('Fireman Spin',fireman),
-    ('Crucifix',crucifix), ('Inverted Crucifix',inv_crucifix), ('Chopper',chopper_r4), ('Butterfly',butterfly),
-    ('Chair Spin R2',chair_r2), ('Front Hook Spin R2',front_hook_r2), ('Fireman Spin R2',fireman_r2),
-    ('Crucifix R2',crucifix_r2), ('Inverted Crucifix R2',inv_crucifix_r2), ('Inverted Crucifix R3',inv_crucifix_r3), ('Butterfly R2',butterfly_r2),
-    ('Chair Spin R3',chair_r3), ('Front Hook Spin R3',front_hook_r3), ('Fireman Spin R3',fireman_r3),
-    ('Inverted Crucifix R3 Heels',lambda: inv_crucifix_r3(True)), ('Butterfly R3',butterfly_r3),
-    ('Front Hook Spin R4',front_hook_r4), ('Cupid Bare',lambda: cupid(True)),
-    ('Fireman Spin Contact',fireman_contact), ('Crucifix Contact',crucifix_contact),
-    ('Inverted Crucifix Contact',lambda: crucifix_contact(True)),
+    ('Cupid Heels',cupid), ('Ayesha',ayesha),
+    ('Chopper',chopper), ('Butterfly',butterfly), ('Chair Spin',chair),
+    ('Front Hook Spin',front_hook), ('Cupid Bare',lambda: cupid(True)),
+    ('Fireman Spin',fireman), ('Crucifix',crucifix),
+    ('Inverted Crucifix',lambda: crucifix(True)),
     ('Extended Butterfly',extended_butterfly),
 ]
-scene.frame_end = 7 + len(gallery)
-for i,(title,fn) in enumerate(gallery,8):
-    print('POSE',title)
+scene.frame_end = 3 + len(gallery)
+for i,(title,fn) in enumerate(gallery,4):
     fn()
     for s,angles in adjustments.get(i,{}).items(): arm_balance(s,*angles)
     record(i)
@@ -570,9 +421,10 @@ def sample_shape(key,frame,strength=1):
     for i,value in [(frame-1,0),(frame,strength),(frame+1,0)]:
         key.value=value
         key.keyframe_insert('value',frame=i)
-sample_shape(back,14,.63)
-sample_shape(back,20)
-sample_shape(back,29,.48)
+# Adjacent poses share one shape key. Key each sample only once.
+for frame,value in [(9,0),(10,.63),(11,1),(12,0),(13,.48),(14,0)]:
+    back.value=value
+    back.keyframe_insert('value',frame=frame)
 
 # Small contact correctives in bind space. Preserve the ankle, wrist and
 # elbow transforms while fitting the soft surface to the 44 mm cylinder.
@@ -593,14 +445,14 @@ def contact_shape(name,frame,bone,low,high,radius,reach,pad=6):
         key.data[v.index].co+=skin.to_3x3().inverted() @ delta
     sample_shape(key,frame)
 
-contact_shape('Calf contact',36,'DEF-shin',735,905,23.1,38)
-contact_shape('Forearm contact',36,'DEF-forearm.L',1542,1715,23.92,40)
-contact_shape('Plantar contact',35,'DEF-foot.L',408,530,23.05,48,15)
-contact_shape('Ball contact',35,'DEF-toe.L',342,441,22.85,42,10)
+contact_shape('Calf contact',16,'DEF-shin',735,905,23.1,38)
+contact_shape('Forearm contact',16,'DEF-forearm.L',1542,1715,23.92,40)
+contact_shape('Plantar contact',15,'DEF-foot.L',408,530,23.05,48,15)
+contact_shape('Ball contact',15,'DEF-toe.L',342,441,22.85,42,10)
 
 # Round the compressed deltoids in Back Hook Spin.
 def hook_shoulder():
-    scene.frame_set(8)
+    scene.frame_set(4)
     key=body.shape_key_add(name='Raised arm contour',from_mix=False)
     center=point('upper_arm.R')*.001
     left=point('upper_arm.L')*.001
@@ -682,7 +534,7 @@ def hook_shoulder():
                           for i in left_region if (js:=neighbors[i])})
     for i,(inv,weight) in left_region.items():
         key.data[i].co+=inv @ ((positions[i]-original[i])*weight)
-    sample_shape(key,8)
+    sample_shape(key,4)
 
 hook_shoulder()
 
@@ -690,8 +542,8 @@ hook_shoulder()
 # space so the body and fitted garments share the same shoulder contour.
 def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_iterations=0):
     scene.frame_set(frame)
-    name='Butterfly shoulder' if frame==21 else f'Arm contour {frame}'
-    key=body.data.shape_keys.key_blocks['Raised arm contour'] if frame==8 else body.shape_key_add(name=name,from_mix=False)
+    name='Butterfly shoulder' if frame==12 else f'Arm contour {frame}'
+    key=body.data.shape_keys.key_blocks['Raised arm contour'] if frame==4 else body.shape_key_add(name=name,from_mix=False)
     cuffs=[pb['DEF-hand.'+s].bone.head_local for s in wrists]
     hinges=[]
     for s in elbows:
@@ -711,7 +563,7 @@ def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_
         fade=0
         if side in shoulders and bone.startswith(('DEF-shoulder','DEF-upper_arm','DEF-breast','DEF-spine.003','DEF-spine.004')):
             center=V((.155 if side=='L' else -.155,0,1.267))
-            fade=smooth((.158-(v.co-center).length)/.064)*smooth((abs(v.co.x)-(.014 if frame==14 else .044))/.043)
+            fade=smooth((.158-(v.co-center).length)/.064)*smooth((abs(v.co.x)-(.014 if frame==10 else .044))/.043)
         if bone.startswith(('DEF-upper_arm','DEF-forearm')):
             for hinge,joint,outside in hinges:
                 crease=smooth((.004-(p-joint).dot(outside))/.026)
@@ -721,7 +573,7 @@ def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_
                 fade=max(fade,smooth((.063-(v.co-cuff).length)/.028)*.85)
         # Keep the contact band and all weight-bearing surfaces fixed.
         fade*=smooth((math.hypot(p.x,p.y)-.032)/.029)
-        if frame==39 and side=='L' and bone.startswith('DEF-breast'):
+        if frame==19 and side=='L' and bone.startswith('DEF-breast'):
             fade=max(fade,smooth((.145-(v.co-web((.080,1.19,.140))).length)/.095))
         if fade: region[v.index]=(skin.to_3x3().inverted(),fade)
     neighbors={i:[] for i in region}
@@ -732,7 +584,7 @@ def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_
     original=positions.copy()
     # Separate the inner upper arm from the chest before fairing the crease.
     outward=rotation('chest') @ X
-    offsets={21:(.030,0),29:(0,-.013),34:(0,-.036),36:(.027,0),39:(.036,0)}
+    offsets={12:(.030,0),13:(0,-.013),14:(0,-.036),16:(.027,0),19:(.036,0)}
     for i in region:
         v=body.data.vertices[i]
         side='L' if v.co.x>0 else 'R'
@@ -742,14 +594,14 @@ def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_
         shift=outward*amount
         # Share compression with the chest. Fade before the neckline
         # and elbow so the shaft stays centred and the straps keep their width.
-        chest_share=(.51 if frame==39 else .70)*smooth((1.345-v.co.z)/(.078 if frame==34 else .061))
+        chest_share=(.51 if frame==19 else .70)*smooth((1.345-v.co.z)/(.078 if frame==14 else .061))
         positions[i]=positions[i]+shift*((arm-chest_share)*region[i][1]*smooth((v.co.z-1.11)/.06))
     # Deep elbow folds may need more passes than the deltoid.
     for step in range(max(iterations,elbow_iterations)):
         positions.update({i:positions[i].lerp(sum((positions[j] for j in js),V())/len(js),.55*region[i][1])
                           for i,js in neighbors.items() if js and (step<iterations or body.data.vertices[i].co.z<1.15)})
     for i,(inv,_) in region.items():
-        if frame==36:
+        if frame==16:
             # Open the inner crease as the left elbow folds across the chest.
             # Taper the shear to zero well before the forearm contact band.
             d=body.data.vertices[i].co-V((.148,-.020,1.237))
@@ -758,22 +610,22 @@ def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_
         key.data[i].co+=inv @ (positions[i]-original[i])
     sample_shape(key,frame)
 
-arm_contour(21,'L')
-arm_contour(10,'LR','LR')
-arm_contour(11,elbows='L',iterations=6)
-arm_contour(14,'LR')
-arm_contour(29,'LR','R')
-arm_contour(9,elbows='R',iterations=6)
-arm_contour(12,'R')
-arm_contour(8,elbows='L')
-arm_contour(34,'LR',wrists='L')
-arm_contour(36,'LR','L',iterations=12,elbow_iterations=17)
-arm_contour(39,'LR',iterations=16,wrists='L')
+arm_contour(12,'L')
+arm_contour(6,'LR','LR')
+arm_contour(7,elbows='L',iterations=6)
+arm_contour(10,'LR')
+arm_contour(13,'LR','R')
+arm_contour(5,elbows='R',iterations=6)
+arm_contour(8,'R')
+arm_contour(4,elbows='L')
+arm_contour(14,'LR',wrists='L')
+arm_contour(16,'LR','L',iterations=12,elbow_iterations=17)
+arm_contour(19,'LR',iterations=16,wrists='L')
 
 # Matrix assignment can leave unkeyed scale on the controls of the last sample.
 for k in controls: pb[k].scale=(1,1,1)
-scene.frame_set(7)
-output = Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else src.parent
+scene.frame_set(3)
+output = src.parent
 bpy.ops.object.select_all(action='DESELECT')
 bpy.context.view_layer.objects.active=rig
 rig.select_set(True)
@@ -782,7 +634,8 @@ for obj in scene.objects:
     if obj.name.startswith(body.name+'.eye.'): obj.select_set(True)
 bpy.context.preferences.filepaths.save_version = 0
 bpy.context.preferences.filepaths.file_preview_type = 'NONE'
-bpy.ops.wm.save_as_mainfile(filepath=str(output / ('blender/RealisticFemale.blend' if output == src.parent else 'RealisticFemale.blend')),compress=True)
+if '--save-blend' in sys.argv:
+    bpy.ops.wm.save_as_mainfile(filepath=str(src/'RealisticFemale.blend'),compress=True)
 bpy.ops.export_scene.gltf(
     filepath=str(output/'RealisticFemale.glb'), export_format='GLB', use_selection=True,
     export_def_bones=True, export_animations=True, export_animation_mode='SCENE',

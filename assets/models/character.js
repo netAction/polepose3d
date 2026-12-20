@@ -1,7 +1,7 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import { dressForm } from './tailor.js?v=fit4';
-import { polewear, cuts } from './polewear.js?v=shoulders3';
-import { wineSuit } from './wine.js?v=heartbreak4';
+import { dressForm } from './tailor.js';
+import { polewear, cuts } from './polewear.js';
+import { wineSuit } from './wine.js';
 
 export const modelUrl = new URL('./RealisticFemale.glb', import.meta.url);
 
@@ -108,7 +108,7 @@ export function createCharacter({scene, animations}, envMap=null) {
         character.updateWorldMatrix(true, true);
     }
     // Prepare each corrective before the first GPU upload.
-    const contours=[[8,'Raised arm contour'],[21,'Butterfly shoulder']];
+    const contours=[[4,'Raised arm contour'],[12,'Butterfly shoulder']];
     for (const name of Object.keys(torso[0].morphTargetDictionary??{})) {
         const match=/^Arm contour (\d+)$/.exec(name);
         if (match) contours.push([Number(match[1]),name]);

@@ -2,3 +2,7 @@
 *.blend[0-9]*
 __pycache__/
 *.py[cod]
+
+# Local pose studies and preflight runs
+/.scratch/
+/assets/models/blender/RealisticFemale.blend

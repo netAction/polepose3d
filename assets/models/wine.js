@@ -405,7 +405,7 @@ export function wineSuit(meshes) {
             const {positions,indices} = fitMeshes(pattern,meshes);
             // In Peter Pan and Bird of Paradise the back/torso presses on
             // the pole. Radial projection there would bury the straps in skin.
-            if (frame!==5 && frame!==7) for (const p of positions) {
+            if (frame!==2 && frame!==3) for (const p of positions) {
                 const radius=Math.hypot(p.x,p.z);
                 if (radius>0 && radius<22.5) {
                     p.x*=22.5/radius;
