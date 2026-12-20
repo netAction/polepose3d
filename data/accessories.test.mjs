@@ -346,3 +346,21 @@ test('Extended Butterfly - split, straight legs and left shoe contact', () => {
         heels.release();
     }
 });
+
+test('Butterfly – linker Stützarm ohne Einschnürungen und Selbstüberschneidungen', () => {
+    heels.release();
+    const inspect=prepareBodyCheck(rig);
+    const chain=['upper_armL','upper_armL001','forearmL','forearmL001','handL'];
+    const rotations=()=>chain.map(k=>rig.bones['DEF-'+k].getWorldQuaternion(new Quaternion()));
+    const rest=rotations();
+    rig.apply(fullPoses.Butterfly,'sport');
+    // Compare neighboring skin transforms after removing each bone's rest orientation.
+    const delta=rotations().map((q,i)=>q.multiply(rest[i].invert()));
+    for (let i=1;i<chain.length;i++) {
+        const angle=delta[i-1].angleTo(delta[i])*180/Math.PI;
+        assert.ok(angle<45,chain[i]+' '+angle);
+    }
+    const arm=new Set([...chain,'shoulderL'].map(k=>'DEF-'+k));
+    assert.deepEqual(inspect().filter(({a,b})=>arm.has(a.bone)||arm.has(b.bone)),[]);
+    rig.reset();
+});

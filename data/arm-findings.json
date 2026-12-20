@@ -1,0 +1,27 @@
+{
+  "Bird of Paradise L": {
+    "armPairs": 4,
+    "shoulderPairs": 30
+  },
+  "Bird of Paradise R": {
+    "shoulderPairs": 21
+  },
+  "Peter Pan L": {
+    "armPairs": 26,
+    "shoulderPairs": 31
+  },
+  "Cupid R": {
+    "shoulderPairs": 13
+  },
+  "Chopper L": {
+    "armPairs": 55,
+    "shoulderPairs": 51
+  },
+  "Chopper R": {
+    "shoulderPairs": 36,
+    "armPairs": 64
+  },
+  "Cupid Heels R": {
+    "shoulderPairs": 13
+  }
+}

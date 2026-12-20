@@ -1,5 +1,5 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import { tailor, fabricStrain } from './tailor.js?v=fit3';
+import { tailor, fabricStrain } from './tailor.js?v=fit4';
 
 const {min,max,abs,hypot}=Math;
 const mix=THREE.MathUtils.lerp;
@@ -137,6 +137,20 @@ function printedMaterial(cut,envMap) {
 function measureCloth(cut,{dx,dy},form,body) {
     const posed=new THREE.Vector3(),center=new THREE.Vector3(),rest=new THREE.Vector3();
     const {skeleton}=form.points[0].mesh;
+    const chest=skeleton.getBoneByName('DEF-spine003');
+    const chestSpace=chest.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(chest)]).invert();
+    // The broad Nova neckline shares the front of the shoulder. When the
+    // arm folds inward, allow its inner edge to follow the compressed panel.
+    const inset=side=>{
+        let total=0,count=0;
+        form.points.forEach(({p},i)=>{
+            if (p.y<=1290 || p.y>=1340 || p.z<=0 || side*p.x<=90 || side*p.x>=120) return;
+            total+=side*(p.x-posed.copy(body.positions[i]).applyMatrix4(chestSpace).x*1000);
+            count++;
+        });
+        return 33*ramp(17,42,total/max(1,count));
+    };
+    const neckline=cut==='nova'?[inset(-1),inset(1)]:null;
     const hip=skeleton.getBoneByName('DEF-spine');
     const hipSpace=hip.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(hip)]).invert();
     // The gusset slides over the thighs. Use a single pelvic centre line
@@ -176,6 +190,14 @@ function measureCloth(cut,{dx,dy},form,body) {
             const distance=x-side*centre;
             const weight=ramp(1200,1280,y)*(1-ramp(35,75,abs(distance)));
             uv.x+=distance*(local(dx)-1)*weight;
+            // The rear strap can slide across the shoulder blade. Follow the
+            // chest when shoulder rotation carries the skin out onto the arm.
+            posed.setScalar(0);
+            for (let j=0;j<3;j++) posed.addScaledVector(body.positions[ids[j]],w.getComponent(j));
+            const lateral=posed.applyMatrix4(chestSpace).x*1000;
+            const slide=ramp(1220,1290,y)*ramp(0,40,-z)*ramp(10,32,abs(lateral)-abs(x));
+            uv.x=mix(uv.x,lateral,.75*slide);
+            if (neckline) uv.x+=side*neckline[side>0?1:0]*ramp(0,15,abs(x))*ramp(0,40,z)*ramp(1240,1310,y)*(1-ramp(50,90,abs(x)));
         } else if(y<920) {
             if(cut!=='nova' && y>715 && y<900 && abs(x)<119) {
                 posed.setScalar(0);

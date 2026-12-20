@@ -99,7 +99,7 @@ def hook():
     leg('L',(340,-197,-92),(-203,-124,-300))
     leg('R',(-143,-338,-165),(322,-9,-206))
     move_abs('shoulder.L',rotation('chest') @ R(Z,-14) @ R(Y,-4) @ R(pb['DEF-shoulder.L'].bone.matrix_local.to_3x3() @ Y,-33))
-    move_abs('shoulder.R',rotation('chest') @ R(Z,10) @ R(Y,19) @ R(X,-48))
+    move_abs('shoulder.R',rotation('chest') @ R(Z,14) @ R(Y,22) @ R(X,-48))
     move_abs('neck',rotation('chest') @ R(X,-17) @ R(Z,-18))
     move_abs('head',rotation('chest') @ R(X,12) @ R(Z,-38))
     update()
@@ -120,10 +120,10 @@ def wrist():
     arm('R',1476,(-29,-78),(12,1393,-301),roll=108)
 
 def forearm():
-    start((107.8,926.3,40.8),(-91,0,240),(107,-510,41),(-118,0,295),(148,-440,56),(17,17))
+    start((107.8,968.4,40.8),(-91,0,240),(107,-510,41),(-118,0,295),(148,-440,56),(35,35))
     chestrot=rotation('chest')
     move_abs('neck',chestrot @ R(X,-19))
-    move_abs('head',chestrot @ R(X,-54))
+    move_abs('head',chestrot @ R(X,-50))
     update()
     for s,sign in [('L',1),('R',-1)]:
         side=V((-.355,0,.935))*sign
@@ -183,11 +183,13 @@ def cupid(bare=False):
     limb('L',True,web((180,-158,44)),web((185,-137,81)))
 
 def ayesha():
-    start((490,1570,0),(0,0,-1),(-34,-94,0),(19,-42,-312),(-45,-90,0),(23,11),0)
+    start((527,1618,0),(0,0,-1),(-34,-94,0),(19,-42,-312),(-45,-90,0),(46,11),0)
     round_back((9,13,5))
     for s,sign in [('L',-1),('R',1)]:
         long_leg(s,(-264,-46,737*sign),(-148,-23,375*sign))
-    split_grip('L',(.809,-.588),(179.7,872.4,-83.5),True,2.2,0)
+    move_abs('shoulder.L',rotation('chest') @ R(Z,4) @ R(Y,-44))
+    update()
+    split_grip('L',(.809,-.588),(130,830,-20),True,2.2,0)
     split_grip('R',(.848,.530),(182,1360,315),False,32,-35)
     # Turn the complete solution around the pole for the opening view.
     pb['root'].matrix=R(Z,49).to_4x4() @ pb['root'].matrix
@@ -229,6 +231,8 @@ def fireman_contact():
         pivot=Z*33
         wrist=tilt @ (target-pivot)+pivot+target.normalized()+palm.normalized()*14
         return wrist,tilt @ rot
+    move_abs('shoulder.R',rotation('chest') @ R(Y,29))
+    update()
     arm('L',1747,(48,-65),(-5,1516,-65),roll=42,grip=tilted_grip)
     arm('R',1960,(-.63,-.78),(-400,1800,-200))
 
@@ -261,8 +265,15 @@ def butterfly():
     start((-245,1650,42.4),(0,0,1),(-.38,-1,0),(0,0,1),(-.38,-1,0),(18,15))
     leg('L',(381,90,-84),(-144,-200,-290))
     long_leg('R',(-590,345,-125),(-295,182,-64))
-    split_grip('L',(-.81,.59),(-330,920,130),True,5)
-    split_grip('R',(-.85,-.53),(-400,1430,-265),False,43)
+    move_abs('shoulder.L',rotation('chest') @ R(Z,-30) @ R(Y,-23) @ R(pb['DEF-shoulder.L'].bone.matrix_local.to_3x3() @ Y,-16))
+    move_abs('shoulder.R',rotation('chest') @ R(Z,10) @ R(Y,7))
+    update()
+    # At near extension the elbow hint also sets axial rotation. Keep
+    # both arm segments on the short rotation path to the lower grip.
+    split_grip('L',(-.365,.931),(-130,1117,181),True,5)
+    split_grip('R',(-.985,-.17),(-354,1380,-305),False,56,-48)
+    pb['upper_arm_tweak.R'].matrix_basis=R(Y,-26).to_4x4()
+    update()
 
 # R2: revised pose identity. The historic R1 samples remain as hidden rollback frames.
 def radial_at(s):
@@ -394,6 +405,8 @@ def front_hook_r4():
     # Protract the right shoulder and share the grip rotation with the forearm.
     move_abs('shoulder.R',rotation('chest') @ R(Z,13) @ R(Y,1))
     update()
+    move_abs('shoulder.L',rotation('chest') @ R(Y,-40))
+    update()
     arm('L',None,(-.1,-1),(80,1800,230),roll=10,grip=high_grip,elbow_angle=2.4)
     arm('R',1570,(-1,.74),(-520,1650,410),roll=49)
     # Keep elbow flexion in the hinge plane and distribute pronation
@@ -478,7 +491,7 @@ def butterfly_r3():
 def extended_butterfly():
     start((-455,1560,100),(0,-.22,1),(.19,-1,-.22),(0,-.22,1),(.22,-1,-.22),(14,10))
     move_abs('shoulder.L',rotation('chest') @ R(Z,-32) @ R(Y,-4))
-    move_abs('shoulder.R',rotation('chest') @ R(Z,21) @ R(Y,28))
+    move_abs('shoulder.R',rotation('chest') @ R(Z,22) @ R(Y,43))
     update()
     long_leg('L',(511,573,-145.4),(310,230,-68))
     move_abs('foot_fk.L',R(-Y,-6) @ R(X,10) @ rotation('foot_fk.L'))
@@ -486,6 +499,35 @@ def extended_butterfly():
     long_leg('R',(-740,110,-190),(-340,125,-85))
     split_grip('L',(-.47,1),(-410,1281,67),False,4,-39)
     split_grip('R',(-.34,-1),(-126,1047,-372),True,8,35)
+
+# Clavicle roll must not rotate the entire FK chain with it. Restore the
+# upper-arm orientation before distributing twist along each segment.
+def arm_balance(side, clavicle, arm, upper, elbow, lower):
+    if clavicle:
+        k='shoulder.'+side
+        before=rotation('upper_arm_fk.'+side)
+        move_abs(k,rotation(k) @ R(pb['DEF-'+k].bone.matrix_local.to_3x3() @ Y,clavicle))
+        update()
+        move_abs('upper_arm_fk.'+side,before)
+        update()
+    for name,degrees in zip(arm_tweaks(side),(arm,upper,elbow,lower)):
+        if degrees:
+            pb[name].matrix_basis=pb[name].matrix_basis @ R(Y,degrees).to_4x4()
+    update()
+
+# Gallery frame -> side -> additional local rotations in degrees:
+# clavicle, proximal/distal upper arm, proximal/distal forearm.
+adjustments={
+    8: {'R':(-17,-8,0,0,0)},
+    9: {'R':(0,9,6,-13,-6)},
+    10:{'L':(0,43,0,0,0),'R':(0,-43,0,0,0)},
+    11:{'L':(0,-33,0,-51,0)},
+    12:{'L':(0,-23,0,0,0)},
+    14:{'L':(-5,26,0,-39,0),'R':(0,-53,0,-13,0)},
+    29:{'L':(9,-26,0,0,0)},
+    34:{'L':(0,-20,0,0,0),'R':(0,0,0,3,-4)},
+    36:{'L':(0,32,0,0,0),'R':(0,18,0,53,0)},
+}
 
 scene.frame_set(7)
 record(7)
@@ -508,6 +550,7 @@ scene.frame_end = 7 + len(gallery)
 for i,(title,fn) in enumerate(gallery,8):
     print('POSE',title)
     fn()
+    for s,angles in adjustments.get(i,{}).items(): arm_balance(s,*angles)
     record(i)
     scene.timeline_markers.new(title,frame=i)
 
@@ -562,7 +605,6 @@ def hook_shoulder():
     center=point('upper_arm.R')*.001
     left=point('upper_arm.L')*.001
     left_region={}
-    upper_arm={}
     matrices={group.index:pb[group.name].matrix @ pb[group.name].bone.matrix_local.inverted()
               for group in body.vertex_groups if group.name.startswith('DEF-') and group.name in pb}
     positions={}
@@ -575,8 +617,6 @@ def hook_shoulder():
         # Ease the abrupt change of direction between clavicle and humerus
         # across the deltoid. Keep the elbow, head and torso out of the blend.
         bone=body.vertex_groups[weights[0][1]].name
-        if bone.startswith(('DEF-upper_arm.R','DEF-forearm.R')):
-            upper_arm[v.index]=skin.to_3x3().inverted()
         if bone.startswith(('DEF-shoulder.R','DEF-upper_arm.R','DEF-breast.R','DEF-spine.003')):
             d=(p-center).length
             if d<.162:
@@ -624,7 +664,7 @@ def hook_shoulder():
         x,y,t=uv[i]
         x,y=(x*math.cos(t*twist)-y*math.sin(t*twist),x*math.sin(t*twist)+y*math.cos(t*twist))
         u=1-t
-        origin=center+axis*(.16*t-.042*u)+side*(.086*u**1.25+.004)+normal*(.005+.014*t*u)
+        origin=center+axis*(.16*t-.042*u)+side*(.086*u**2.5+.002)+normal*(.005+.014*t*u)
         inward=(axis*u**3+side*(t+.18*u)).normalized()
         radius=.042+.09*u**3
         surface=origin+(inward*x+normal*y).normalized()*radius
@@ -635,17 +675,6 @@ def hook_shoulder():
     for _ in range(23):
         positions.update({i:positions[i].lerp(sum((positions[j] for j in neighbors[i]),V())/len(neighbors[i]),amounts[i])
                           for i in region})
-    # Carry the shoulder offset along the upper arm, tapering before the wrist.
-    for i,inv in (upper_arm | region).items():
-        along=(positions[i]-center).dot(axis)
-        if i in region:
-            amount=smooth((along+.015)/.08)*(1-.32*smooth((along-.065)/.095))
-            amount*=smooth((.162-(positions[i]-center).length)/.066+smooth((along-.09)/.055))*smooth((.155-(positions[i]-center).dot(side))/.083)
-        else:
-            if along>.36: continue
-            amount=.68*smooth((.36-along)/.20)
-        positions[i]=positions[i]+amount*(side*.024+normal*.004)
-        region[i]=inv
     for i,inv in region.items():
         key.data[i].co+=inv @ (positions[i]-original[i])
     for _ in range(26):
@@ -656,6 +685,90 @@ def hook_shoulder():
     sample_shape(key,8)
 
 hook_shoulder()
+
+# Relax the axillary fold in posed space. Return displacements to bind
+# space so the body and fitted garments share the same shoulder contour.
+def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_iterations=0):
+    scene.frame_set(frame)
+    name='Butterfly shoulder' if frame==21 else f'Arm contour {frame}'
+    key=body.data.shape_keys.key_blocks['Raised arm contour'] if frame==8 else body.shape_key_add(name=name,from_mix=False)
+    cuffs=[pb['DEF-hand.'+s].bone.head_local for s in wrists]
+    hinges=[]
+    for s in elbows:
+        joint=point('forearm.'+s)
+        outside=((joint-point('upper_arm.'+s)).normalized()-(point('hand.'+s)-joint).normalized()).normalized()
+        hinges.append((pb['DEF-forearm.'+s].bone.head_local,joint*.001,outside))
+    matrices={group.index:pb[group.name].matrix @ pb[group.name].bone.matrix_local.inverted()
+              for group in body.vertex_groups if group.name.startswith('DEF-') and group.name in pb}
+    positions,region={},{}
+    for v in body.data.vertices:
+        weights=sorted([(g.weight,g.group) for g in v.groups if g.group in matrices],reverse=True)[:4]
+        if not weights: continue
+        skin=sum((matrices[i]*w for w,i in weights),Matrix.Identity(4)*0)*(1/sum(w for w,i in weights))
+        p=positions[v.index]=skin @ v.co
+        bone=body.vertex_groups[weights[0][1]].name
+        side='L' if v.co.x>0 else 'R'
+        fade=0
+        if side in shoulders and bone.startswith(('DEF-shoulder','DEF-upper_arm','DEF-breast','DEF-spine.003','DEF-spine.004')):
+            center=V((.155 if side=='L' else -.155,0,1.267))
+            fade=smooth((.158-(v.co-center).length)/.064)*smooth((abs(v.co.x)-(.014 if frame==14 else .044))/.043)
+        if bone.startswith(('DEF-upper_arm','DEF-forearm')):
+            for hinge,joint,outside in hinges:
+                crease=smooth((.004-(p-joint).dot(outside))/.026)
+                fade=max(fade,crease*smooth((.082-(v.co-hinge).length)/.042))
+        if bone.startswith(('DEF-forearm','DEF-hand','DEF-palm')):
+            for cuff in cuffs:
+                fade=max(fade,smooth((.063-(v.co-cuff).length)/.028)*.85)
+        # Keep the contact band and all weight-bearing surfaces fixed.
+        fade*=smooth((math.hypot(p.x,p.y)-.032)/.029)
+        if frame==39 and side=='L' and bone.startswith('DEF-breast'):
+            fade=max(fade,smooth((.145-(v.co-web((.080,1.19,.140))).length)/.095))
+        if fade: region[v.index]=(skin.to_3x3().inverted(),fade)
+    neighbors={i:[] for i in region}
+    for edge in body.data.edges:
+        a,b=edge.vertices
+        if a in neighbors: neighbors[a].append(b)
+        if b in neighbors: neighbors[b].append(a)
+    original=positions.copy()
+    # Separate the inner upper arm from the chest before fairing the crease.
+    outward=rotation('chest') @ X
+    offsets={21:(.030,0),29:(0,-.013),34:(0,-.036),36:(.027,0),39:(.036,0)}
+    for i in region:
+        v=body.data.vertices[i]
+        side='L' if v.co.x>0 else 'R'
+        amount=offsets.get(frame,(0,0))[side=='R']
+        if not amount: continue
+        arm=sum(g.weight for g in v.groups if body.vertex_groups[g.group].name.startswith('DEF-upper_arm.'+side))
+        shift=outward*amount
+        # Share compression with the chest. Fade before the neckline
+        # and elbow so the shaft stays centred and the straps keep their width.
+        chest_share=(.51 if frame==39 else .70)*smooth((1.345-v.co.z)/(.078 if frame==34 else .061))
+        positions[i]=positions[i]+shift*((arm-chest_share)*region[i][1]*smooth((v.co.z-1.11)/.06))
+    # Deep elbow folds may need more passes than the deltoid.
+    for step in range(max(iterations,elbow_iterations)):
+        positions.update({i:positions[i].lerp(sum((positions[j] for j in js),V())/len(js),.55*region[i][1])
+                          for i,js in neighbors.items() if js and (step<iterations or body.data.vertices[i].co.z<1.15)})
+    for i,(inv,_) in region.items():
+        if frame==36:
+            # Open the inner crease as the left elbow folds across the chest.
+            # Taper the shear to zero well before the forearm contact band.
+            d=body.data.vertices[i].co-V((.148,-.020,1.237))
+            weight=max(0,1-d.length_squared/.095**2)**2
+            positions[i]+=V((.10*d.x+.30*d.y,-.10*d.y,-.15*d.y))*weight
+        key.data[i].co+=inv @ (positions[i]-original[i])
+    sample_shape(key,frame)
+
+arm_contour(21,'L')
+arm_contour(10,'LR','LR')
+arm_contour(11,elbows='L',iterations=6)
+arm_contour(14,'LR')
+arm_contour(29,'LR','R')
+arm_contour(9,elbows='R',iterations=6)
+arm_contour(12,'R')
+arm_contour(8,elbows='L')
+arm_contour(34,'LR',wrists='L')
+arm_contour(36,'LR','L',iterations=12,elbow_iterations=17)
+arm_contour(39,'LR',iterations=16,wrists='L')
 
 # Matrix assignment can leave unkeyed scale on the controls of the last sample.
 for k in controls: pb[k].scale=(1,1,1)

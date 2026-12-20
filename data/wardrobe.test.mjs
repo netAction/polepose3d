@@ -155,17 +155,18 @@ function transverseSpan(mesh,y,side) {
 for (const cut of styles) {
     test(cut+' – Breite bei angehobenen Schultern und in der Grätsche',()=>{
         heels.release();
-        function widths(frame) {
+        function widths(frame,checkGusset) {
             rig.apply({frame},cut);
             const mesh=rig.outfit.suit.children[0];
             const values=[-1,1].map(side=>transverseSpan(mesh,1320,side));
             // Nova is continuous from waist to ankle, without a leg opening.
-            if(cut!=='nova') for(const y of [774,788]) values.push(transverseSpan(mesh,y,0));
+            if(checkGusset && cut!=='nova') for(const y of [774,788]) values.push(transverseSpan(mesh,y,0));
             return values;
         }
-        const neutral=widths(1);
-        for(const name of ['Peter Pan','Bird of Paradise','Ayesha','Chopper','Butterfly']) {
-            widths(fullPoses[name].frame).forEach((width,i)=>{
+        const neutral=widths(1,true);
+        for(const name of Object.keys(fullPoses)) {
+            const straddle=['Peter Pan','Bird of Paradise','Ayesha','Chopper','Butterfly'].includes(name);
+            widths(fullPoses[name].frame,straddle).forEach((width,i)=>{
                 const factor=width/neutral[i];
                 assert.ok(factor>=.83 && factor<=1.09,name+' '+i+' '+width+' / '+neutral[i]);
             });
@@ -218,5 +219,21 @@ test('Plateaulaufsohle und Absatzfleck bleiben mattschwarz',()=>{
             assert.equal(material[1].metalness,0);
         }
         heels.release();
+    }
+});
+
+test('Gigi – hintere Träger bleiben beidseits am Brustkorb',()=>{
+    heels.release();
+    const {skeleton}=rig.torso[0], chest=rig.bones['DEF-spine003'];
+    for (const [name,pose] of Object.entries(fullPoses)) {
+        rig.apply(pose,'gigi');
+        const local=chest.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(chest)]).invert();
+        const mesh=rig.outfit.suit.children[0], pattern=mesh.geometry.attributes.pattern;
+        const vertices=rig.vertices(mesh);
+        for (const side of [-1,1]) {
+            const edge=vertices.filter((p,i)=>side*pattern.getX(i)>0 && pattern.getZ(i)<0 &&
+                Math.abs(pattern.getY(i)-1320)<4).map(p=>side*p.applyMatrix4(local).x);
+            assert.ok(edge.length && Math.max(...edge)<.135,name+' '+side);
+        }
     }
 });

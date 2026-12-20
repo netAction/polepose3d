@@ -1,13 +1,13 @@
 {
   "units": "m",
   "sha256": {
-    "assets/models/RealisticFemale.glb": "9684cbc6c783efa2073b2160ebec6ae97e015d9051257943ed2876c2f0fc93db",
-    "assets/models/character.js": "4735779b8cbd28894a5ece55c3a853d41342557db7a8848ee0f322750b389312",
+    "assets/models/RealisticFemale.glb": "986c172fc0202a266ed68bf5e26b4bac52422083eb5501cfc66d734363ee3e3d",
+    "assets/models/character.js": "d0e0bf129d5e49012c27362ce76789eb3dcfb1deb20d93eb29c0b70fb8b2caf0",
     "assets/models/wine.js": "d4b7b77efcf10168636fe666823833ae76a98c48d648d6476f13acea4b8f73c8",
-    "assets/models/tailor.js": "7264f16dafb0d1e7178c2fd001a5aa8d29243dd29deb886450edf58616eec5ec",
-    "assets/models/polewear.js": "4a105467842937c8559383635528eb8c558eb0ef286c8c01493c0fcf82691763",
+    "assets/models/tailor.js": "cf35b0ee2a5d60a9776db27dbee306f2316fdf7544a6f2030f37e3d1666777fc",
+    "assets/models/polewear.js": "2381781869ad499929af9abd89299142f4dbb759955dcb1f1037c9efbe37e9e9",
     "assets/models/blender/RigifyBase.blend": "74d05dfa444d6ba32aa8305b9674f4e075ae3835048f96d141d305ad632fa489",
-    "assets/models/blender/build-gallery.py": "1f3678f8b1356940f585bf3e3bc27f68ed5c98b453db36df20e5bb92d63e8371",
+    "assets/models/blender/build-gallery.py": "26bee5d30698f84e53cd8e50669e2ec5c25448f63143e607d5f994c5ec3205d9",
     "assets/models/blender/rig_controls.py": "fc56426441fc6eb7b6d82c42742fa6df04ba98d71d447687f77921eac7597f99",
     "data/poses.js": "f60413c8a4879ca6550fe4627c0db146e6b319f3b1fb5f55322c11abb3ac13f7",
     "data/rig.mjs": "466b6e6a057669a02cfd256a436dbacced970df64440a2ab6cba61c65350ac01",
@@ -458,7 +458,7 @@
       "frame": 8,
       "floor": 0.4481633,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035723,
+        "GEO-body_female_realistic_1": -0.0045631,
         "GEO-body_female_realistic_2": -0.0009484,
         "GEO-body_female_realistic_3": -0.0018892,
         "Metallic Wine": 0.0420086
@@ -468,7 +468,7 @@
       "frame": 9,
       "floor": 0.4906716,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035728,
+        "GEO-body_female_realistic_1": -0.0035729,
         "GEO-body_female_realistic_2": 0.0948436,
         "GEO-body_female_realistic_3": -0.0039642,
         "Metallic Wine": 0.09123
@@ -486,7 +486,7 @@
     },
     "Forearm Stand": {
       "frame": 10,
-      "floor": 0.0001687,
+      "floor": 0.0003951,
       "minPoleGap": {
         "GEO-body_female_realistic_1": -0.0058106,
         "GEO-body_female_realistic_2": 0.0441616,
@@ -516,9 +516,9 @@
     },
     "Jasmine": {
       "frame": 12,
-      "floor": 0.6708753,
+      "floor": 0.6708754,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035423,
+        "GEO-body_female_realistic_1": -0.0035422,
         "GEO-body_female_realistic_2": 0.122351,
         "GEO-body_female_realistic_3": -0.0072728,
         "Metallic Wine": 0.1169644
@@ -536,32 +536,32 @@
     },
     "Ayesha": {
       "frame": 14,
-      "floor": 0.4285018,
+      "floor": 0.4395551,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035726,
-        "GEO-body_female_realistic_2": 0.1617383,
-        "GEO-body_female_realistic_3": 0.3174409,
-        "Metallic Wine": 0.2014376
+        "GEO-body_female_realistic_1": -0.0035725,
+        "GEO-body_female_realistic_2": 0.1582826,
+        "GEO-body_female_realistic_3": 0.3544409,
+        "Metallic Wine": 0.2373846
       }
     },
     "Chair Spin": {
       "frame": 29,
       "floor": 0.2897349,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035726,
-        "GEO-body_female_realistic_2": 0.1291254,
+        "GEO-body_female_realistic_1": -0.0048124,
+        "GEO-body_female_realistic_2": 0.1314039,
         "GEO-body_female_realistic_3": 0.0647935,
-        "Metallic Wine": 0.1840839
+        "Metallic Wine": 0.1841022
       }
     },
     "Front Hook Spin": {
       "frame": 34,
       "floor": 0.6516593,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035722,
-        "GEO-body_female_realistic_2": 0.0570198,
+        "GEO-body_female_realistic_1": -0.0035725,
+        "GEO-body_female_realistic_2": 0.0632177,
         "GEO-body_female_realistic_3": -0.0021246,
-        "Metallic Wine": 0.0632565
+        "Metallic Wine": 0.0696908
       }
     },
     "Fireman Spin": {
@@ -569,9 +569,9 @@
       "floor": 0.2799225,
       "minPoleGap": {
         "GEO-body_female_realistic_1": -0.0040361,
-        "GEO-body_female_realistic_2": 0.0366096,
+        "GEO-body_female_realistic_2": 0.0348178,
         "GEO-body_female_realistic_3": -0.0008293,
-        "Metallic Wine": 0.1410228
+        "Metallic Wine": 0.1410223
       }
     },
     "Crucifix": {
@@ -606,9 +606,9 @@
     },
     "Butterfly": {
       "frame": 21,
-      "floor": 0.6626701,
+      "floor": 0.5718872,
       "minPoleGap": {
-        "GEO-body_female_realistic_1": -0.0035728,
+        "GEO-body_female_realistic_1": -0.0035727,
         "GEO-body_female_realistic_2": 0.1312857,
         "GEO-body_female_realistic_3": -0.0003091,
         "Metallic Wine": 0.1244991
@@ -616,12 +616,12 @@
     },
     "Extended Butterfly": {
       "frame": 39,
-      "floor": 0.4880646,
+      "floor": 0.4463236,
       "minPoleGap": {
         "GEO-body_female_realistic_1": -0.0035709,
-        "GEO-body_female_realistic_2": 0.1489067,
+        "GEO-body_female_realistic_2": 0.1471486,
         "GEO-body_female_realistic_3": 0.1654881,
-        "Metallic Wine": 0.2129435
+        "Metallic Wine": 0.2129442
       }
     }
   }

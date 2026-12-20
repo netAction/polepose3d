@@ -62,7 +62,7 @@ export function fabricStrain(form,body) {
             const l=u[axis]*vv-v[axis]*uv,m=v[axis]*uu-u[axis]*uv;
             const rest=tmp.copy(u).multiplyScalar(l).addScaledVector(v,m).length();
             if(rest<.25*weight*weight) return 1;
-            return THREE.MathUtils.clamp(tmp.copy(a).multiplyScalar(l).addScaledVector(b,m).length()*1000/rest,.8,2.8);
+            return THREE.MathUtils.clamp(tmp.copy(a).multiplyScalar(l).addScaledVector(b,m).length()*1000/rest,axis==='x' && origin.y>1200 ? .38 : .8,2.8);
         }
         const x=stretch('x'),y=stretch('y');
         for(const id of ids) {

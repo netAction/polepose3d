@@ -1,22 +1,22 @@
 import * as THREE from '../../vendor/three/three.module.js';
-import { dressForm } from './tailor.js?v=fit3';
-import { polewear, cuts } from './polewear.js?v=hip4';
+import { dressForm } from './tailor.js?v=fit4';
+import { polewear, cuts } from './polewear.js?v=shoulders3';
 import { wineSuit } from './wine.js?v=heartbreak4';
 
 export const modelUrl = new URL('./RealisticFemale.glb', import.meta.url);
 
 // The corrective shape is sculpted in posed space. Its bind-space normals
 // can point inwards after skinning. Rebuild them once before GPU upload.
-function raisedArmNormals(meshes) {
+function raisedArmNormals(meshes,name) {
     const V=THREE.Vector3, shared=new Map(), updates=[];
     for (const mesh of meshes) {
-        const k=mesh.morphTargetDictionary?.['Raised arm contour'];
+        const k=mesh.morphTargetDictionary?.[name];
         if (k===undefined || mesh.morphTargetInfluences[k]<.99) continue;
         const {attributes:{position,normal},index,morphAttributes}=mesh.geometry;
         const delta=morphAttributes.normal[k], n=new V();
         const vertices=[];
         for (let i=0;i<position.count;i++) {
-            if (position.getY(i)<.90 || position.getY(i)>1.46) continue;
+            if (position.getY(i)<.76 || position.getY(i)>1.46) continue;
             const key=new V().fromBufferAttribute(position,i).toArray().join('/');
             if (!shared.has(key)) shared.set(key,{p:mesh.getVertexPosition(i,new V()),sum:new V()});
             const vertex=vertices[i]=shared.get(key);
@@ -107,12 +107,18 @@ export function createCharacter({scene, animations}, envMap=null) {
         fitClothes();
         character.updateWorldMatrix(true, true);
     }
-    // Sample the Back Hook correction before any pose is rendered.
-    if (times.length>=8 && torso.some(m=>m.morphTargetDictionary?.['Raised arm contour']!==undefined)) {
-        apply({frame:8},'sport');
-        raisedArmNormals(torso);
-        apply({frame:1},'sport');
+    // Prepare each corrective before the first GPU upload.
+    const contours=[[8,'Raised arm contour'],[21,'Butterfly shoulder']];
+    for (const name of Object.keys(torso[0].morphTargetDictionary??{})) {
+        const match=/^Arm contour (\d+)$/.exec(name);
+        if (match) contours.push([Number(match[1]),name]);
     }
+    for (const [frame,name] of contours) {
+        if (times.length<frame || !torso.some(m=>m.morphTargetDictionary?.[name]!==undefined)) continue;
+        apply({frame},'sport');
+        raisedArmNormals(torso,name);
+    }
+    apply({frame:1},'sport');
     return { character, bones, meshes, torso, skin, sport, apply, times, fittingForm, fitClothes,
         get outfit() { return selected; }, get suit() { return wine?.suit; } };
 }

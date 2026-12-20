@@ -6,6 +6,13 @@
 
 Für Chopper R4 und Butterfly R3 prüft `node --test data/review-r3.test.mjs` technische Obergrenzen in Grad (axial / gesamt). Becken gegen Brustkorb 30 / 50, Schlüsselbein gegen Brustkorb 35 / 50, Hand gegen distalen Unterarm 40 / 80, zweites gegen erstes Rig-Segment von Oberarm, Unterarm, Ober- und Unterschenkel 45 / 50. Diese Grenzen dienen der Fehlererkennung am Rig. Sie ersetzen weder die Prüfung der Beugeebenen noch die Sichtkontrolle. Jeder fehlgeschlagene Pflichtcheck sperrt die Freigabe.
 
+## Schulter und Arm bei jeder Pose prüfen
+
+1. Nach dem Export `node data/arm-audit.mjs` ausführen. Die Prüfung umfasst beide Seiten aller Galerieposen und getrennte Schuhframes. Sie misst vom Brustkorb über das Schlüsselbein bis zur Hand die relative Drehung der benachbarten Segmente. Winkel in Grad sind aufgerundet. Die Prüfgrenzen in [arm-audit.mjs](arm-audit.mjs) sind technische Warnschwellen des Modells.
+2. Die exportierte Haut mit allen aktiven Formkorrekturen prüfen. Bei 65 mm Abstand zur Schulter darf die Querschnittsmitte höchstens 32 mm von der Schulter-Ellenbogen-Achse abweichen, bei 90 mm höchstens 20 mm, bei 120, 145, 170 und 195 mm höchstens 14 mm. Ab mehr als 60° Beugung muss die Ellenbogenspitze mindestens 13 mm über den Gelenkpunkt in Richtung der äußeren Winkelhalbierenden hinausragen. Diese modellbezogenen Grenzen sperren die Freigabe unabhängig von den Kontaktbefunden. Zusätzlich aus der Aufsicht und im Profil kontrollieren, dass die Schulter in den geraden Oberarm übergeht und die Beugung am Gelenk bleibt.
+3. `node --test data/*.test.mjs` prüft zusätzlich Beugerichtung, Kontakte und die Trägerbreite von Gigi, Imogen und Nova. Bei Gigi wird auch die hintere Außenkante relativ zum Brustkorb gemessen. In der Nahansicht von vorne, hinten und schräg auf Schulterkappe, Achselfalte, eingeschnürte Armabschnitte, Handgelenk und Träger achten. Bei fast gestrecktem Arm die Ellenbogenebene ausdrücklich kontrollieren.
+4. [Offene Befunde](arm-findings.json) dokumentieren den Bestand pro Pose und Seite. Die Felder mit der Endung `Pairs` zählen sich schneidende Dreieckspaare gegenüber der Neutralpose. Kontaktfalten können dabei mitgezählt werden. Die Zahl ist kein Maß für die Eindringtiefe. Ein grüner Regressionstest bedeutet, dass keine zusätzlichen oder größeren Befunde vorliegen. Neue Posen haben keine Ausnahmen. Bei Korrekturen behobene Einträge entfernen und geringere Werte nach Sichtprüfung nachführen. Die Datei nicht automatisch aus einem neuen Export überschreiben.
+
 ```mermaid
 flowchart TD
     A["Beschreibung und Referenzen klären"] --> S["Schuhvarianten und Kontaktträger festlegen"]
