@@ -29,6 +29,46 @@ function skinRelief() {
     return map;
 }
 
+
+// Local nail beds in the neutral mesh (mm). The depth gate keeps colour
+// off the fingertip pads and soles when the digits curl around the pole.
+const nails = `
+float polishMask(vec2 uv, float depth) {
+    vec2 sq = uv*uv;
+    return (1.-smoothstep(.76,1.15,dot(sq,sq))) * smoothstep(-3.,-1.6,depth);
+}
+float fingerNail(vec3 p, vec3 centre, vec2 axis, vec2 size) {
+    vec3 d = p-centre;
+    return polishMask(vec2(dot(d.yz,axis),dot(d.yz,vec2(axis.y,-axis.x)))/size,d.x);
+}
+float toeNail(vec3 p, vec3 centre, vec2 size, float slope, float drift) {
+    vec3 d = p-centre;
+    return polishMask(vec2(d.x-drift*d.z,d.z)/size,d.y+slope*d.z);
+}
+float nailPolish(vec3 p) {
+    p.x = abs(p.x);
+    if (p.y<30. && p.z>88. && p.x>130.) {
+        if (p.x<153.) return toeNail(p,vec3(142.,22.7,137.),vec2(6.6,6.3),.08,.12);
+        if (p.x<171.) return toeNail(p,vec3(165.,16.5,130.),vec2(4.,4.1),.47,.21);
+        if (p.x<182.) return toeNail(p,vec3(177.,16.,118.6),vec2(3.55,3.55),.68,.22);
+        if (p.x<191.) return toeNail(p,vec3(187.,15.,106.5),vec2(3.1,3.05),.78,.15);
+        return toeNail(p,vec3(194.3,13.7,95.),vec2(2.7,2.55),.6,.15);
+    }
+    if (p.x>335. && p.y>690. && p.y<815.) {
+        if (p.x<375. && p.z>124.) {
+            vec3 d=p-vec3(353.6,799.7,137.5);
+            return polishMask(vec2(d.x+.24*d.y,.73*d.z-.68*d.y)/vec2(5.45,7.6),
+                              .73*d.y+.68*d.z);
+        }
+        if (p.z>115.) return fingerNail(p,vec3(410.6,729.,131.),vec2(-.854,.52),vec2(6.6,4.35));
+        if (p.z>85.) return fingerNail(p,vec3(421.,706.,103.),vec2(-.92,.392),vec2(7.05,4.45));
+        if (p.z>48.) return fingerNail(p,vec3(414.5,703.,71.1),vec2(-.94,.34),vec2(6.65,4.1));
+        return fingerNail(p,vec3(406.9,713.,27.),vec2(-.997,.08),vec2(5.6,3.6));
+    }
+    return 0.;
+}
+`;
+
 // Paint in bind space. This keeps small details aligned with the face across
 // the boundaries of the source model's UDIM tiles and during skinning.
 function paint(material, uniforms, fragment) {
@@ -38,6 +78,7 @@ function paint(material, uniforms, fragment) {
         shader.vertexShader = 'varying vec3 rest;\n' + shader.vertexShader.replace(
             '#include <begin_vertex>', '#include <begin_vertex>\nrest = position * 1000.;');
         shader.fragmentShader = `
+            ${fragment===face ? nails : ''}
             varying vec3 rest;
             uniform float styleLevel;
             uniform vec3 iris;
@@ -56,11 +97,13 @@ function paint(material, uniforms, fragment) {
                 float sheen=bell((rest.y-1320.)/110.)+bell((rest.y-700.)/165.);
                 roughnessFactor=clamp(roughnessFactor-.055*sheen
                     +.03*sin(rest.y*.06+rest.x*.025)*sin(rest.z*.04),.32,.82);
+                roughnessFactor=mix(roughnessFactor,.24,lacquer);
             }`);
     };
 }
 
 const face = `
+float lacquer = styleLevel>1.5 ? nailPolish(rest) : 0.;
 if (styleLevel > .5) {
     float x = abs(rest.x), y = rest.y, z = rest.z;
     float glam = (styleLevel-1.)*.5;
@@ -109,6 +152,7 @@ if (styleLevel > .5) {
         c = mix(c,tint,lips);
         diffuseColor.rgb = mix(diffuseColor.rgb,c,smoothstep(83.,113.,z));
     }
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.58,.006,.019),lacquer);
 }`;
 
 const eye = `

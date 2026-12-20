@@ -50,12 +50,18 @@ function briefs({x,y,z},body) {
     const crotch=24*(1-ramp(5,32,x));
     if (body) return y-leg+crotch;
     const angle=Math.atan2(x,z-14);
-    const rise=mix(867,958,ramp(0,1.58,angle))-31*ramp(1.58,3.14,angle)
-        +12*ramp(0,38,z)*ramp(80,125,x);
+    const rise=mix(867,958,ramp(0,1.58,angle))-26*ramp(1.58,3.14,angle)
+        +6*ramp(-15,55,z)*ramp(65,118,x);
     // Cut both straps from the same waist curve, with a higher lower edge.
     const opening=oval(110*(angle-1.6),y-rise+35,106,15);
     const hem=mix(leg,rise-70,ramp(50,112,x));
-    return min(y-hem+crotch,rise-y,-opening);
+    // A slim seat with a radiused transition into the lower hip band.
+    // The two edges meet tangentially, including where the band rises.
+    const inset=19+.037*(y-760)+4*(1-ramp(760,795,y))-x;
+    const band=y-rise+70;
+    const radius=39;
+    const seat=hypot(max(0,inset+radius),max(0,band+radius))-radius;
+    return min(mix(min(seat,y-734),y-hem+crotch,ramp(-46,5,z)),rise-y,-opening);
 }
 
 export const cuts={
@@ -172,7 +178,8 @@ function measureCloth(cut,{dx,dy},form,body) {
         while(i<anchors.length-1 && anchors[i].angle<a0) i++;
         const a=anchors[i-1],b=anchors[i];
         const t=THREE.MathUtils.clamp((a0-a.angle)/max(.001,b.angle-a.angle),0,1);
-        const lateral=posed.x-mix(a.x,b.x,t);
+        const offset=mix(a.x,b.x,t);
+        const lateral=posed.x-offset*(cut==='gigi' ? .45+.55*ramp(0,55,z) : 1);
         // A lifted thigh can point forward. Account for depth as well as width
         // above the gusset, where the panel flares out over the front.
         center.lerpVectors(a.center,b.center,t);
@@ -180,6 +187,16 @@ function measureCloth(cut,{dx,dy},form,body) {
         const arc=posed.distanceTo(center)*abs(p.x)/max(1,p.distanceTo(rest));
         return mix(lateral,Math.sign(p.x)*max(.9*abs(p.x),arc),ramp(8,50,z));
     }
+    // Measure shoulder lift once per side. The two sides of the top
+    // slide together over the ribs as the strap is lifted.
+    const lift=[0,0], counts=[0,0];
+    if(cut==='gigi') form.points.forEach(({p},id)=>{
+        if(p.y<1330 || p.y>1380 || abs(p.x)<75 || abs(p.x)>112 || abs(p.z)>55) return;
+        const i=p.x>0?1:0;
+        lift[i]+=body.positions[id].clone().applyMatrix4(chestSpace).y*1000-p.y;
+        counts[i]++;
+    });
+    const shoulder=lift.map((v,i)=>THREE.MathUtils.clamp(v/max(1,counts[i]),-12,44));
     return (p,ids,w)=>{
         const {x,y,z}=p;
         if(y<650) return p;
@@ -210,19 +227,59 @@ function measureCloth(cut,{dx,dy},form,body) {
         } else if(cut==='nova') {
             uv.y+=(y-1100)*(local(dy)-1)*(1-ramp(46,102,abs(y-1100)));
         }
-        if (cut==='gigi' && y>805 && y<1000) {
-            const sideBand=ramp(50,103,abs(x))*ramp(805,862,y)*(1-ramp(961,1000,y));
-            if (sideBand>0) {
-                posed.setScalar(0);
-                for (let j=0;j<3;j++) posed.addScaledVector(body.positions[ids[j]],w.getComponent(j));
+        if(cut==='gigi' && y>715) {
+            posed.setScalar(0);
+            for(let j=0;j<3;j++) posed.addScaledVector(body.positions[ids[j]],w.getComponent(j));
+            if(y<1030) {
                 posed.applyMatrix4(hipSpace).multiplyScalar(1000);
-                // Keep folds of the raised thigh from producing a second band.
-                uv.y+=sideBand*min(8*ramp(853,879,y),posed.y-y);
-                uv.z+=sideBand*(posed.z-z);
+                const back=1-ramp(-46,6,z);
+                const waist=ramp(805,875,y)*(1-ramp(974,1030,y));
+                const seat=back*ramp(765,814,y)*(1-ramp(900,990,y));
+                const fit=max(seat,waist);
+                uv.x=mix(uv.x,posed.x,fit);
+                // A folded thigh can reach the same height as the belt.
+                // Keep the cut on the hip side of that fold and ease into
+                // the full pelvic correction as the skin descends.
+                const rise=posed.y-y;
+                const lift=rise>0 ? 17*Math.tanh(rise/30)*ramp(816,880,y) : rise;
+                uv.y=y+lift*max(waist,seat*ramp(765,833,y));
+                uv.z=mix(z,posed.z,waist*(1-.45*ramp(0,20,rise)));
+            } else {
+                posed.applyMatrix4(chestSpace).multiplyScalar(1000);
+                const rise=mix(shoulder[0],shoulder[1],ramp(-98,98,x));
+                const strap=ramp(1150,1230,y);
+                uv.y=mix(y,posed.y,ramp(1030,1090,y)*(1-ramp(1250,1320,y)))
+                    -rise*ramp(1030,1110,y)*(.46+.54*strap)*(1-ramp(1250,1320,y));
+                const rear=.78*ramp(0,32,-z)*ramp(1150,1210,y)*(1-ramp(1240,1320,y))*(1-ramp(115,145,abs(x)));
+                uv.x=mix(uv.x,posed.x,rear);
+                if(abs(x)>125) uv.y=mix(uv.y,y,ramp(125,149,abs(x))*ramp(1140,1200,y));
             }
         }
         return uv;
     };
+}
+
+// Bridge the inner thigh crease in pelvic space, where the skin
+// normals of opposing thighs can point in opposite directions.
+function tensionGusset(geometry,form) {
+    const {skeleton}=form.points[0].mesh;
+    const hip=skeleton.getBoneByName('DEF-spine');
+    const world=hip.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(hip)]);
+    const local=world.clone().invert();
+    const {position,pattern}=geometry.attributes;
+    const p=new THREE.Vector3();
+    for(let i=0;i<position.count;i++) {
+        const y=pattern.getY(i),z=pattern.getZ(i);
+        const weight=(1-ramp(768,800,y))*(1-ramp(22,65,abs(z+16)));
+        if(!weight) continue;
+        p.fromBufferAttribute(position,i).applyMatrix4(local);
+        const depth=max(0,-p.z-.029);
+        const fold=ramp(-.076,-.045,p.z)*ramp(.752,.775,p.y);
+        p.z-=weight*fold*min(.016,depth);
+        p.applyMatrix4(world);
+        position.setXYZ(i,p.x,p.y,p.z);
+    }
+    geometry.computeBoundingSphere();
 }
 
 export function polewear(form,cut,envMap) {
@@ -250,6 +307,7 @@ export function polewear(form,cut,envMap) {
         for(const {mesh,field,lift} of panels) {
             const layer=tailor(form,field,lift,{coordinates,bounds:p=>p.y>(cut==='nova'?60:650)});
             layer.fit(body);
+            if(cut==='gigi') tensionGusset(layer.geometry,form);
             mesh.geometry.dispose();
             mesh.geometry=layer.geometry;
         }

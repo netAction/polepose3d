@@ -1,6 +1,6 @@
 # Pole Pose 3D
 
-Interaktive Galerie mit 17 Pole-Posen. Die Kacheln zeigen die Figur mit dem gewählten Look. Kleidung, Schuhe, Frisur, Licht und Umgebung bleiben beim Wechsel der Pose erhalten.
+Interaktive Galerie mit 18 Pole-Posen. Die Kacheln zeigen die Figur mit dem gewählten Look. Kleidung, Schuhe, Frisur, Licht und Umgebung bleiben beim Wechsel der Pose erhalten.
 
 ## Start
 

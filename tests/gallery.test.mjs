@@ -46,7 +46,7 @@ test('Eine Figur, nur belegte Galerieframes und Neutralstellung',()=>{
     assert.equal(Object.keys(rig.bones).length,73);
     const used = [1,...Object.values(fullPoses).flatMap(p=>p.heelFrame?[p.frame,p.heelFrame]:[p.frame])];
     assert.deepEqual(used.sort((a,b)=>a-b),Array.from(rig.times,(_,i)=>i+1));
-    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,17);
+    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,18);
     assert.equal(rig.torso.reduce((n,m)=>n+m.geometry.index.count/3,0),21160);
     assert.throws(()=>rig.apply({frame:0}));
     assert.throws(()=>rig.apply({frame:rig.times.length+1}));
@@ -63,6 +63,7 @@ const anchors = {
     'Jasmine':['digitsL','shinR','thighR001','thighL'],
     'Cupid':['thighR001','shinR','toeL'],
     'Ayesha':['digitsL','digitsR'],
+    'Inverted Pencil':['digitsL','digitsR'],
     'Chair Spin':['digitsL','digitsR'],
     'Front Hook Spin':['digitsL','digitsR','thighL001','shinL'],
     'Fireman Spin':['digitsL','digitsR','thighL001','thighR001','shinL','shinR','shinL001','shinR001','forearmL','forearmL001'],
@@ -94,6 +95,26 @@ for (const [name,pose] of Object.entries(fullPoses)) {
         assert.ok(Math.min(...Object.values(floor))>=0);
         assert.ok(Math.min(...Object.values(gaps))>=-.012);
         for (const k of anchors[name]) assert.ok(gaps[k]<=.002,k+' '+gaps[k]);
+        if (name==='Inverted Pencil') {
+            const middle=k=>point(k+'L').lerp(point(k+'R'),.5);
+            const up=point('footL').set(0,1,0);
+            const degrees=(a,b)=>a.angleTo(b)*180/Math.PI;
+            assert.ok(degrees(middle('thigh').sub(middle('upper_arm')),up)<10);
+            assert.ok(point('handR').y-point('handL').y>.7);
+            assert.ok(point('footL').distanceTo(point('footR'))<.12);
+            assert.ok(Math.abs(point('footL').y-point('footR').y)<.015);
+            for(const side of ['L','R']) {
+                const hip=point('thigh'+side), knee=point('shin'+side), ankle=point('foot'+side);
+                assert.ok(degrees(knee.clone().sub(hip),up)<9);
+                assert.ok(degrees(knee.clone().sub(hip),ankle.clone().sub(knee))<4);
+                assert.ok(point('toe'+side).y>ankle.y);
+                const elbow=point('forearm'+side);
+                const bend=degrees(elbow.clone().sub(point('upper_arm'+side)),point('hand'+side).sub(elbow));
+                assert.ok(side==='L' ? bend<5 : bend>15 && bend<55);
+            }
+            for(const [region,gap] of Object.entries(gaps))
+                assert.ok(/^(digits|hand)/.test(region) ? gap>=-.003 : gap>.005,region);
+        }
         if (name==='Front Hook Spin') {
             // Close to the pole on the same side is not a knee hook.
             const mean=ps=>ps.reduce((a,p)=>a.add(p),ps[0].clone().setScalar(0)).divideScalar(ps.length);

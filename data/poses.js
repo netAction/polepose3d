@@ -17,7 +17,8 @@ export const fullPoses = {
     'Inverted Crucifix': { frame: 18, heelContact: [[0,0,0,0],[0,0,3,.55]] },
     'Chopper': { frame: 11 },
     'Butterfly': { frame: 12 },
-    'Extended Butterfly': { frame: 19, heelContact: [[-2,0,0,-.58],[0,0,0,0]] }
+    'Extended Butterfly': { frame: 19, heelContact: [[-2,0,0,-.58],[0,0,0,0]] },
+    'Inverted Pencil': { frame: 20 }
 };
 
 export function poseForFootwear(pose, style) {

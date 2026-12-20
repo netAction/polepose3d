@@ -306,3 +306,13 @@ invertiert mit gestreckten Beinen · barfuß, Heels und Overknees
 - **FUSS-KONTAKT-L** - Vom Brustkorb aus gesehen greift der linke Knöchel hinter die Pole. Die Zehen zeigen nach außen, sodass die Mulde oberhalb des Knöchels an der Pole liegt. Dort liegt je nach Schuhwahl die Haut, der Knöchelriemen oder der Stiefelschaft an.
 
 [Referenz für den Knöchelkontakt](https://www.polefreaks.com/extended-butterfly/)
+
+### inverted-pencil - Inverted Pencil
+
+Kopfüber im Split Grip · barfuß, Heels und Overknees
+
+- **GRIFFE** - Links unten mit nahezu gestrecktem Arm, rechts oben mit gebeugtem Ellenbogen. Nur die Hände halten die Pole.
+- **LINIE** - Die Hüftmitte steht über der Schultermitte. Der Rumpf weicht höchstens 10° von der Senkrechten ab.
+- **BEINE** - Beide Beine zeigen gestreckt nach oben. Die Knöchel stehen eng nebeneinander und auf gleicher Höhe. Beine und Schuhe bleiben frei.
+
+[Referenz für die Körperlinie](https://fireflypoles.co.uk/perfect-pencil-pose/)

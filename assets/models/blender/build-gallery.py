@@ -191,6 +191,17 @@ def ayesha():
     update()
 
 
+def inverted_pencil():
+    start((355,1618,0),(0,0,-1),(0,-1,0),(19,-42,-312),(-.105,-1,0),(46,11))
+    for side,sign in [('L',-1),('R',1)]:
+        long_leg(side,(0,781,-35*sign),(-200,400,-110*sign))
+    move_abs('shoulder.L',rotation('chest') @ R(Z,4) @ R(Y,-44))
+    update()
+    split_grip('L',(.809,-.588),(115,910,60),True,3.8)
+    split_grip('R',(.848,.530),(182,1360,315),False,32,-35)
+    pb['root'].matrix=R(Z,49).to_4x4() @ pb['root'].matrix
+    update()
+
 def fireman():
     start((0,1170,-282),(1,0,0),(0,1,-.35),(1,0,.12),(.04,1,.315),(-20,20))
     upright_leg('L',77,63,47,-36)
@@ -384,6 +395,7 @@ adjustments={
     13:{'L':(9,-26,0,0,0)},
     14:{'L':(0,-20,0,0,0),'R':(0,0,0,3,-4)},
     16:{'L':(0,32,0,0,0),'R':(0,18,0,53,0)},
+    20:{'L':(-5,52,3,-44,0),'R':(0,-58,0,-13,0)},
 }
 
 scene.frame_set(3)
@@ -396,7 +408,7 @@ gallery = [
     ('Front Hook Spin',front_hook), ('Cupid Bare',lambda: cupid(True)),
     ('Fireman Spin',fireman), ('Crucifix',crucifix),
     ('Inverted Crucifix',lambda: crucifix(True)),
-    ('Extended Butterfly',extended_butterfly),
+    ('Extended Butterfly',extended_butterfly), ('Inverted Pencil',inverted_pencil),
 ]
 scene.frame_end = 3 + len(gallery)
 for i,(title,fn) in enumerate(gallery,4):
@@ -445,6 +457,8 @@ def contact_shape(name,frame,bone,low,high,radius,reach,pad=6):
         key.data[v.index].co+=skin.to_3x3().inverted() @ delta
     sample_shape(key,frame)
 
+# Preserve the grip frame while rounding the finger pads at the pole.
+contact_shape('Pencil grip',20,('DEF-f_','DEF-palm','DEF-thumb','DEF-hand'),480,1680,20.8,23.5,.2)
 contact_shape('Calf contact',16,'DEF-shin',735,905,23.1,38)
 contact_shape('Forearm contact',16,'DEF-forearm.L',1542,1715,23.92,40)
 contact_shape('Plantar contact',15,'DEF-foot.L',408,530,23.05,48,15)
@@ -621,6 +635,7 @@ arm_contour(4,elbows='L')
 arm_contour(14,'LR',wrists='L')
 arm_contour(16,'LR','L',iterations=12,elbow_iterations=17)
 arm_contour(19,'LR',iterations=16,wrists='L')
+arm_contour(20,'LR')
 
 # Matrix assignment can leave unkeyed scale on the controls of the last sample.
 for k in controls: pb[k].scale=(1,1,1)

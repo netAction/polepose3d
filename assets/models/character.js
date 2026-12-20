@@ -1,9 +1,9 @@
 import * as THREE from '../../vendor/three/three.module.js';
 import { dressForm } from './tailor.js';
-import { polewear, cuts } from './polewear.js';
+import { polewear, cuts } from './polewear.js?gigiFold';
 import { wineSuit } from './wine.js';
 
-export const modelUrl = new URL('./RealisticFemale.glb', import.meta.url);
+export const modelUrl = new URL('./RealisticFemale.glb?pencilGrip', import.meta.url);
 
 // The corrective shape is sculpted in posed space. Its bind-space normals
 // can point inwards after skinning. Rebuild them once before GPU upload.

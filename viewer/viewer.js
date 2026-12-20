@@ -1,15 +1,15 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createCharacter, modelUrl } from '../assets/models/character.js';
+import { createCharacter, modelUrl } from '../assets/models/character.js?pencilGrip';
 import { createStage, stageHeight } from '../assets/stage.js';
-import { fullPoses } from '../data/poses.js';
+import { fullPoses } from '../data/poses.js?pencil';
 import { setupLooks } from './looks.js?stylesVolumeDrape';
 import { setupGallery } from './gallery.js';
 import { reflectionStudio } from './finish.js';
 import { createHeels } from '../assets/models/heels.js';
 import { createHair } from '../assets/models/hair.js?stylesVolumeDrape';
-import { createPortrait } from './portrait.js';
+import { createPortrait } from './portrait.js?polish';
 import { setupStudio } from './studio.js';
 import { contactShading } from './contact-shading.js';
 

@@ -186,6 +186,39 @@ test('Höhere Beinausschnitte und Imogen-Seitenbänder',()=>{
     }
 });
 
+test('Gigi – schmales Rückteil, runde Übergänge und zusammenhängende Schnittteile',()=>{
+    heels.release();
+    const {skeleton}=rig.torso[0],hip=rig.bones['DEF-spine'];
+    for(const [name,pose] of Object.entries(fullPoses)) {
+        rig.apply(pose,'gigi');
+        const local=hip.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(hip)]).invert();
+        const mesh=rig.outfit.suit.children[0], {index}=mesh.geometry;
+        const points=rig.vertices(mesh).map(p=>p.applyMatrix4(local).multiplyScalar(1000));
+        const rear=points.filter(p=>p.z< -52);
+        for(const [y,min,max] of [[810,37,51],[825,38,47],[845,50,64]]) {
+            const row=rear.filter(p=>Math.abs(p.y-y)<3).map(p=>p.x);
+            const width=Math.max(...row)-Math.min(...row);
+            assert.ok(width>min && width<max,name+' Rückteil '+y+' / '+width);
+        }
+        // A raised thigh must not pick up a second stretch of the hip band.
+        if(name==='Back Hook Spin') {
+            const side=points.filter(p=>Math.abs(p.x)>105 && p.z< -20 && p.y<970);
+            assert.ok(side.length && side.every(p=>p.y>890 && Math.abs(p.x)<145),name);
+        }
+        const parent=points.map((_,i)=>i);
+        function root(i) {
+            while(parent[i]!==i) i=parent[i]=parent[parent[i]];
+            return i;
+        }
+        for(let i=0;i<index.count;i+=3) {
+            const a=root(index.getX(i));
+            parent[root(index.getX(i+1))]=a;
+            parent[root(index.getX(i+2))]=a;
+        }
+        assert.equal(new Set(parent.map(root)).size,2,name+' – Top und Shorts');
+    }
+});
+
 test('Gigi – Höhe und Breite beider Riemen im Beckenkoordinatensystem',()=>{
     heels.release();
     for(const name of ['Chair Spin','Fireman Spin']) {
