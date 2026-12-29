@@ -1,5 +1,5 @@
-import { createLooseHair } from './loose-hair.js?stylesVolumeDrape';
-import { createPonytail } from './ponytail.js';
+import { createLooseHair } from './loose-hair.js?outsideHang';
+import { createPonytail } from './ponytail.js?hangPosture';
 import * as THREE from '../../vendor/three/three.module.js';
 
 const tau=2*Math.PI;
@@ -87,7 +87,34 @@ export function createHair(rig) {
         root.add(mesh);
         return mesh;
     }
-    add(scalp(rig.torso.find(m=>m.material===rig.skin)),hair);
+    const cap=add(scalp(rig.torso.find(m=>m.material===rig.skin)),hair);
+    // Flatten only the hair where the skull rests against the pole.
+    const positions=cap.geometry.attributes.position, neutral=positions.clone();
+    const local=new THREE.Matrix4(), point=new V();
+    let compressed=false;
+    rig.character.addEventListener('posed',()=>{
+        const world=cap.matrixWorld;
+        point.set(0,1549,49).applyMatrix4(world);
+        if (!compressed && Math.hypot(point.x,point.z)>.15) return;
+        const restore=compressed;
+        compressed=false;
+        local.copy(world).invert();
+        for (let i=0;i<positions.count;i++) {
+            point.fromBufferAttribute(neutral,i).applyMatrix4(world);
+            const radius=Math.hypot(point.x,point.z);
+            if(radius<.024) {
+                point.x*=.024/radius;
+                point.z*=.024/radius;
+                compressed=true;
+                point.applyMatrix4(local);
+                positions.setXYZ(i,point.x,point.y,point.z);
+            } else if(restore) positions.copyAt(i,neutral,i);
+        }
+        if(restore || compressed) {
+            positions.needsUpdate=true;
+            cap.geometry.computeVertexNormals();
+        }
+    });
     const core=add(new THREE.SphereGeometry(1,24,16),coil,0,1565,-62);
     core.scale.set(43,39,34);
     const wrap=add(new THREE.TorusGeometry(29,15,12,52),coil,0,1566,-73);
@@ -100,13 +127,26 @@ export function createHair(rig) {
     add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiral),64,7.2,8),coil);
     head.add(root);
     const coils=root.children.slice(1);
+    // Swing tied styles around the skull when the pole occupies the knot.
+    const rest=coils.map(mesh=>[mesh.position.clone(),mesh.quaternion.clone()]);
+    const pivot=new V(0,1550,49), swing=new THREE.Quaternion();
+    rig.character.addEventListener('posed',()=>{
+        point.set(0,1565,-62).applyMatrix4(root.matrixWorld);
+        const angle=Math.hypot(point.x,point.z)<.065 ? -.41 : 0;
+        swing.setFromAxisAngle(new V(0,1,0),angle);
+        coils.forEach((mesh,i)=>{
+            mesh.position.copy(rest[i][0]).sub(pivot).applyQuaternion(swing).add(pivot);
+            mesh.quaternion.copy(rest[i][1]).premultiply(swing);
+            mesh.updateMatrixWorld(true);
+        });
+    });
     let ponytail, loose;
     function style(name,key) {
         root.visible=name!=='none';
         for(const mesh of coils) mesh.visible=name==='bun';
         if(name==='pony') {
             ponytail ??= createPonytail(rig,root,hair);
-            ponytail.fit(key);
+            ponytail.fit(key,swing,pivot);
         }
         const open=name==='bob' || name==='waves';
         if(open) {

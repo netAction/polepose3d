@@ -230,6 +230,13 @@ button[type=reset] svg { width: 16px; }
     border:1px solid var(--line);
     border-radius:8px;
 }
+.jewelry label:has(input[type=checkbox]) {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:6px;
+    accent-color:var(--accent);
+}
 .styles label:hover { border-color:#828990; }
 .styles label:has(:checked) {
     background:#18312d;

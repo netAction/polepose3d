@@ -146,6 +146,14 @@ function cut(rig,root,waves) {
             const rootPoint=onCap(start);
             const rootWorld=rootPoint.clone().addScaledVector(start,layer===3?6:1).applyMatrix4(world);
             if(layer) partAroundArm(rootWorld,normalRoot);
+            // Part roots sideways where the scalp touches the pole. Pushing
+            // radially away from the pole here would bury them in the head.
+            const rootRadius=Math.hypot(rootWorld.x,rootWorld.z);
+            if(rootRadius<36) {
+                const tangent=new V(-head.z,0,head.x).normalize();
+                const offset=rootWorld.dot(tangent);
+                rootWorld.addScaledVector(tangent,(offset<0?-1:1)*Math.sqrt(36**2-rootRadius**2+offset**2)-offset);
+            }
             avoid(rootWorld,3);
             const path=[rootWorld];
             // Gravity releases the outer layer close to the parting when

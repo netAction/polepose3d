@@ -244,6 +244,22 @@ export function createHeels(rig, envMap=null) {
         return {parts,group,foot,toe,axis,ids,cache:new Map()};
     });
     let boots;
+    // With the platform pitch, neighbouring toe tips must move together.
+    // Blend to rigid toe weights distally, keeping the ball of the foot flexible.
+    const toeBindings=rig.torso.map(({geometry,skeleton})=>{
+        const {skinIndex,skinWeight}=geometry.attributes;
+        const shod=skinWeight.clone();
+        let changed=false;
+        for(let i=0;i<skinWeight.count;i++) {
+            const weight=skinWeight.getX(i);
+            if(weight<=.6 || weight>=1 || !skeleton.bones[skinIndex.getX(i)].name.startsWith('DEF-toe')) continue;
+            const blend=THREE.MathUtils.smoothstep(weight,.6,.8);
+            shod.setX(i,weight+(1-weight)*blend);
+            for(let j=1;j<4;j++) shod.setComponent(i,j,skinWeight.getComponent(i,j)*(1-blend));
+            changed=true;
+        }
+        return changed ? {geometry,skinWeight,shod} : null;
+    }).filter(Boolean);
     const saved=new Map();
     function turn(bone,axis,angle) {
         saved.set(bone,bone.quaternion.clone());
@@ -253,8 +269,10 @@ export function createHeels(rig, envMap=null) {
     function release() {
         for(const [bone,q] of saved) bone.quaternion.copy(q);
         saved.clear();
+        for(const {geometry,skinWeight} of toeBindings) geometry.setAttribute("skinWeight",skinWeight);
     }
     function update({frame,heelKneeExtension=0,heelContact},enabled,color,style='classic') {
+        if(enabled) for(const {geometry,shod} of toeBindings) geometry.setAttribute("skinWeight",shod);
         const tall=enabled && style==='overknee';
         if (enabled && heelKneeExtension) {
             const knee=rig.bones['DEF-shinR'];

@@ -8,7 +8,7 @@ if Path(bpy.data.filepath).resolve() != src / 'RigifyBase.blend':
     raise ValueError(f"Load {src / 'RigifyBase.blend'}")
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(src))
-from rig_controls import rig, body, scene, pb, V, X, Y, Z, I, R, align, torso, limb, fk, update, move_abs
+from rig_controls import centre, rig, body, scene, pb, V, X, Y, Z, I, R, align, torso, limb, fk, update, move_abs
 
 # Coordinates in viewer millimetres. Convert to Blender at the rig boundary.
 def web(p): return V((p[0],-p[2],p[1]))
@@ -23,7 +23,7 @@ for s in ('L','R'):
     controls += [k+'.'+s for k in ['shoulder','upper_arm_fk','forearm_fk','hand_fk','thigh_fk','shin_fk','foot_fk',*digits]]
 def arm_tweaks(side):
     return [f'{bone}_tweak.{side}{suffix}' for bone in ('upper_arm','forearm') for suffix in ('','.001')]
-controls+=arm_tweaks('L')+arm_tweaks('R')
+controls+=arm_tweaks('L')+arm_tweaks('R')+['thigh_tweak.L','thigh_tweak.R']
 scene.frame_set(2)
 handle = point('hand.L')
 template = {k:rotation(k+'.L') for k in ['hand_fk',*digits]}
@@ -190,6 +190,53 @@ def ayesha():
     pb['root'].matrix=R(Z,49).to_4x4() @ pb['root'].matrix
     update()
 
+
+def martini():
+    start((7.2897,1010,-110.6),(.94,0.5354,-0.0756),(-.23,0.17,-1.04),(.90,0.1112,1.1461),(-0.4033,1,-0.1815),(9,9),-29)
+    leg('L',(-230,350,69.8),(122,-136.2056,252),roll=3)
+    axis=V((-271.59,604,579))
+    lateral=V((.94,0.5354,-0.0756))
+    long_leg('R',axis,R(axis,5) @ axis.cross(lateral))
+    for side in 'LR':
+        k='foot_fk.'+side
+        move_abs(k,rotation(k) @ R(X,21))
+    update()
+    move_abs('foot_fk.L',rotation('foot_fk.L') @ R(Y,-8))
+    update()
+    limb('L',True,web((8.86,63.15,240)),web((-185.6639,-116,112.8)),2)
+    # Reach back and up in the chest frame. Keep a small elbow bend
+    # to define the plane, with the palm open toward the ceiling.
+    chest=rotation('chest')
+    reach=chest @ V((-.90,.41,.42))
+    forearm=R(reach,20) @ (chest @ V((-.93,.35,.47)))
+    limb('R',True,reach,forearm,85)
+    # Face the unmirrored view with the hooked ankle left of the pole.
+    pb['root'].matrix=R(Z,-17).to_4x4() @ pb['root'].matrix
+    update()
+    # Match the thigh roll to the knee plane in the flexed pose.
+    for side in 'LR':
+        shaft=(point('shin.'+side)-point('thigh.'+side)).normalized()
+        a=rotation('DEF-thigh.'+side) @ X
+        b=rotation('thigh_fk.'+side) @ X
+        twist=math.degrees(math.atan2(shaft.dot(a.cross(b)),a.dot(b)))
+        pb['thigh_tweak.'+side].matrix_basis=R(Y,twist*.85).to_4x4()
+    update()
+    # Close the fingers around the upper shin. Wrist angles use the
+    # viewer frame after the root turn.
+    forearm_axis=(point('hand.L')-point('forearm.L')).normalized()
+    hand=rotation('hand_fk.L')
+    move_abs('hand_fk.L',R(X,-8.32) @ R(Y,17.12) @ R(Z,-31.8) @ R(forearm_axis,-22) @ hand)
+    for finger,base,middle,spread in [
+        ('f_index',10.5,32.82,3),
+        ('f_middle',15.4,37.21,4),
+        ('f_ring',13.5,19,-5),
+        ('f_pinky',-2.7,10,0),
+    ]:
+        for i,angle in enumerate((base,middle,16),1):
+            pb[f'{finger}.0{i}.L'].matrix_basis=((R(Z,spread) if i==1 else I) @ R(X,angle)).to_4x4()
+    pb['thumb.01.L'].matrix_basis=(R(Z,3) @ R(X,25.32)).to_4x4()
+    pb['thumb.02.L'].matrix_basis=R(X,-5).to_4x4()
+    update()
 
 def inverted_pencil():
     start((355,1618,0),(0,0,-1),(0,-1,0),(19,-42,-312),(-.105,-1,0),(46,11))
@@ -370,6 +417,67 @@ def extended_butterfly():
 
 # Clavicle roll must not rotate the entire FK chain with it. Restore the
 # upper-arm orientation before distributing twist along each segment.
+def outside_leg_hang():
+    origin=(55.01977,1789,-122.81179)
+    start(origin,(-85,58.77467,-18.91124),(13.99086,-90,2.63994),
+          (2.61694,0,-100),(26.12722,-100,8.59539))
+    # Set the rib cage independently of the steep pelvic axis.
+    hip,chest=rotation('hips'),rotation('chest')
+    move_abs('root',R(Y,36) @ R(X,-29) @ R(Z,24.27199) @ R(X,-40.51126) @ R(Y,15.87823) @ rotation('root'))
+    update()
+    # Turn pelvis and hooked leg together so the knee hinge stays aligned.
+    turn=R(Z,-14)
+    hip=turn @ hip
+    move_abs('hips',hip)
+    # Keep the sternum nearly upright and direct the gaze with the neck.
+    chest=R(Z,-3) @ chest @ R(X,9.791)
+    move_abs('chest',chest)
+    update()
+    pb['root'].location+=web(origin)*.001-centre()
+    pb['spine_fk.003'].matrix_basis=R(X,3.8).to_4x4()
+    update()
+    for name,(dx,dz) in zip(lumbar,[(18,-26),(6,-21),(-19,-31)]):
+        mat=pb[name].matrix.copy()
+        mat.translation+=web((dx,0,dz))*.001
+        pb[name].matrix=mat
+    pb[lumbar[0]].matrix_basis=pb[lumbar[0]].matrix_basis @ R(Y,10).to_4x4()
+    pb[lumbar[2]].matrix_basis=pb[lumbar[2]].matrix_basis @ R(Y,-18).to_4x4()
+    update()
+    limb('L',False,turn @ web((-96.66393,400,347.21268)),turn @ web((200,-27,-22.31336)))
+    shaft=web((1,.045,-.18)).normalized()
+    lateral=(-hip.col[2]).rotation_difference(shaft) @ hip.col[0]
+    limb('R',False,shaft,R(R(shaft,-18) @ lateral,.7) @ shaft)
+    for side,angle in [('L',22),('R',25)]:
+        key='foot_fk.'+side
+        move_abs(key,rotation(key) @ R(X,angle))
+    update()
+    for side,yaw,lift in [('L',18.76329,8.39625),('R',-28.3,-7)]:
+        move_abs('shoulder.'+side,chest @ R(Z,yaw) @ R(Y,lift))
+    update()
+    move_abs('neck',chest @ R(X,-9*.45))
+    move_abs('head',chest @ R(X,-9))
+    update()
+
+    # Aim the palm at the free knee and keep a small bend to define elbow roll.
+    def reach(side,direction,swivel):
+        def bone(key): return pb[key+'.'+side].bone
+        def axis(key): return (bone(key).tail_local-bone(key).head_local).normalized()
+        vec=web(direction).normalized()
+        target=point('shin.R')-point('upper_arm.'+side)-vec*495
+        wrist=bone('hand_fk').head_local
+        palm=(bone('f_index.01').head_local-wrist).cross(bone('f_pinky.01').head_local-wrist)
+        if side=='L': palm.negate()
+        lower=align(axis('forearm_fk'),palm,vec,target)
+        bend_axis=vec.cross(R(vec,swivel) @ lower @ axis('upper_arm_fk'))
+        limb(side,True,R(bend_axis,1.2) @ vec,vec,-swivel,lower)
+    reach('R',(100,18.48411,42),-34)
+    reach('L',(100,35.48411,-51),38)
+    # Mirror the spread at the knuckles, preserving the palms and wrists.
+    for side,sign in [('L',1),('R',-1)]:
+        for finger,spread in [('index',-13),('middle',-1),('ring',7),('pinky',26)]:
+            pb[f'f_{finger}.01.{side}'].matrix_basis=R(Z,sign*spread).to_4x4()
+    update()
+
 def arm_balance(side, clavicle, arm, upper, elbow, lower):
     if clavicle:
         k='shoulder.'+side
@@ -395,6 +503,7 @@ adjustments={
     13:{'L':(9,-26,0,0,0)},
     14:{'L':(0,-20,0,0,0),'R':(0,0,0,3,-4)},
     16:{'L':(0,32,0,0,0),'R':(0,18,0,53,0)},
+    21:{'L':(0,30,0,34,18),'R':(0,0,-9,-49,-16)},
     20:{'L':(-5,52,3,-44,0),'R':(0,-58,0,-13,0)},
 }
 
@@ -409,6 +518,8 @@ gallery = [
     ('Fireman Spin',fireman), ('Crucifix',crucifix),
     ('Inverted Crucifix',lambda: crucifix(True)),
     ('Extended Butterfly',extended_butterfly), ('Inverted Pencil',inverted_pencil),
+    ('Martini',martini),
+    ('Outside Leg Hang',outside_leg_hang),
 ]
 scene.frame_end = 3 + len(gallery)
 for i,(title,fn) in enumerate(gallery,4):
@@ -585,8 +696,16 @@ def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_
         if bone.startswith(('DEF-forearm','DEF-hand','DEF-palm')):
             for cuff in cuffs:
                 fade=max(fade,smooth((.063-(v.co-cuff).length)/.028)*.85)
+        if frame in (21,22) and bone=='DEF-spine.006' and v.co.y<-.06:
+            # The neck influences even the inner eyelids and lips. Keep them
+            # rigid in skull space during the turn, tapering at the jaw.
+            head=pb['DEF-spine.006']
+            target=head.matrix @ head.bone.matrix_local.inverted() @ v.co
+            weight=smooth((-v.co.y-.06)/.035)*smooth((v.co.z-1.42)/.036)
+            key.data[v.index].co+=skin.to_3x3().inverted() @ ((target-p)*weight)
         # Keep the contact band and all weight-bearing surfaces fixed.
-        fade*=smooth((math.hypot(p.x,p.y)-.032)/.029)
+        if not (frame==21 and v.co.z<1.35):
+            fade*=smooth((math.hypot(p.x,p.y)-.032)/.029)
         if frame==19 and side=='L' and bone.startswith('DEF-breast'):
             fade=max(fade,smooth((.145-(v.co-web((.080,1.19,.140))).length)/.095))
         if fade: region[v.index]=(skin.to_3x3().inverted(),fade)
@@ -623,6 +742,7 @@ def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_
             positions[i]+=V((.10*d.x+.30*d.y,-.10*d.y,-.15*d.y))*weight
         key.data[i].co+=inv @ (positions[i]-original[i])
     sample_shape(key,frame)
+    return key
 
 arm_contour(12,'L')
 arm_contour(6,'LR','LR')
@@ -636,9 +756,65 @@ arm_contour(14,'LR',wrists='L')
 arm_contour(16,'LR','L',iterations=12,elbow_iterations=17)
 arm_contour(19,'LR',iterations=16,wrists='L')
 arm_contour(20,'LR')
+arm_contour(21,shoulders='LR',elbows='L',iterations=16)
+arm_contour(22,shoulders='LR',iterations=16)
+
+# Bake the local blend of neighbouring bone influences for this frame.
+# Limit the blend to the abdominal fold above the hips.
+def flexion_binding(frame):
+    scene.frame_set(frame)
+    update()
+    key=body.shape_key_add(name='Flexion binding',from_mix=False)
+    matrices={group.index:pb[group.name].matrix @ pb[group.name].bone.matrix_local.inverted()
+              for group in body.vertex_groups if group.name.startswith('DEF-') and group.name in pb}
+    region,positions,skins={},{},{}
+    for v in body.data.vertices:
+        x,y,z=v.co
+        if abs(x)>.235 or not .90<z<1.2: continue
+        weights=sorted([(g.weight,g.group) for g in v.groups if g.group in matrices],reverse=True)[:4]
+        if not weights: continue
+        skin=sum((matrices[i]*w for w,i in weights),Matrix.Identity(4)*0)*(1/sum(w for w,i in weights))
+        skins[v.index]=skin
+        positions[v.index]=skin @ v.co
+        fade=smooth((.095-abs(z-1.066))/.058)*smooth((-y-.07)/.044)
+        if fade: region[v.index]=fade
+    neighbors={i:[] for i in region}
+    for edge in body.data.edges:
+        a,b=edge.vertices
+        if a in neighbors and b in positions: neighbors[a].append(b)
+        if b in neighbors and a in positions: neighbors[b].append(a)
+    original=positions.copy()
+    # Restrict the relaxation to convex combinations of bone transforms.
+    options={}
+    for i,js in neighbors.items():
+        local={i}
+        for _ in range(4):
+            local.update({k for j in local for k in neighbors.get(j,[])})
+        options[i]=[skins[j] @ body.data.vertices[i].co for j in local]
+    for _ in range(40):
+        changes={}
+        for i,js in neighbors.items():
+            pos=positions[i]
+            target=sum((positions[j] for j in js),V())/len(js)
+            delta=target-pos
+            candidates=[p-pos for p in options[i]]
+            d=max(candidates,key=lambda d:delta.dot(d))
+            changes[i]=pos+d*(region[i]*.78*max(0,min(1,delta.dot(d)/max(d.length_squared,1e-12))))
+        positions.update(changes)
+    for i in region:
+        key.data[i].co+=skins[i].to_3x3().inverted() @ (positions[i]-original[i])
+    sample_shape(key,frame)
+
+flexion_binding(21)
 
 # Matrix assignment can leave unkeyed scale on the controls of the last sample.
 for k in controls: pb[k].scale=(1,1,1)
+# glTF TRS loses shear between scaled Rigify spine segments in this twist.
+# Preserve their local transforms on the armature for the gallery player.
+scene.frame_set(22)
+spine=[pb['DEF-spine'+suffix].matrix for suffix in ('','.001','.002','.003','.004')]
+rig['spineMatrices']={'22':[v for a,b in zip(spine,spine[1:])
+                          for column in (a.inverted() @ b).col for v in column]}
 scene.frame_set(3)
 output = src.parent
 bpy.ops.object.select_all(action='DESELECT')
@@ -653,6 +829,6 @@ if '--save-blend' in sys.argv:
     bpy.ops.wm.save_as_mainfile(filepath=str(src/'RealisticFemale.blend'),compress=True)
 bpy.ops.export_scene.gltf(
     filepath=str(output/'RealisticFemale.glb'), export_format='GLB', use_selection=True,
-    export_def_bones=True, export_animations=True, export_animation_mode='SCENE',
+    export_extras=True, export_def_bones=True, export_animations=True, export_animation_mode='SCENE',
     export_frame_range=True, export_force_sampling=True, export_rest_position_armature=True,
     export_optimize_animation_size=False, export_influence_nb=4, export_materials='EXPORT')

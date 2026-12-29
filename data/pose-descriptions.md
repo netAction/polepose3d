@@ -316,3 +316,54 @@ Kopfüber im Split Grip · barfuß, Heels und Overknees
 - **BEINE** - Beide Beine zeigen gestreckt nach oben. Die Knöchel stehen eng nebeneinander und auf gleicher Höhe. Beine und Schuhe bleiben frei.
 
 [Referenz für die Körperlinie](https://fireflypoles.co.uk/perfect-pencil-pose/)
+
+### martini - Martini
+
+Seitlicher Sitz mit hohem linken Knie · barfuß, Heels und Overknees. Links und rechts beziehen sich auf die Figur.
+
+Das Referenzfoto ist gegenüber der Modellpose gespiegelt. In der ungespiegelten Modellfront liegt der linke Knöchel links der Pole (−X).
+
+- **RUMPF** - Oberkörper seitlich geneigt.
+- **KOPF** - Kopf relativ zum Brustkorb nach rechts gedreht. Die Kopfdrehung unabhängig vom Blick der Augen prüfen.
+- **KNIE** - Ziel ist der Kontakt außen am linken Knie. Freigegebener Zwischenstand: außen am oberen Unterschenkel, etwa 12 cm unter dem Knie. Keine Formänderung für Stangenkontakt. Die Kniekehle folgt der normalen Skelettbindung. Verdeckte lokale Beugefalten im Profil prüfen. Linkes Knie stark gebeugt, Beugung in der natürlichen Knieebene. Bei mehr als 140° gemäß Rig-Prüfwert anhalten und klären.
+- **BEUGER** - Die Rückseite des linken Oberschenkels darf die Pole berühren. Kein Pflichtkontakt und keine Anpassung der Haut an die Pole. Beide Oberschenkel vorn auf Knicke prüfen.
+- **SITZ** - Zweiter Haltepunkt an der rechten Gesäßfalte. Damm frei halten.
+- **FUSS** - Innenrotation aus der linken Hüfte wie bei einer X-Beinstellung. Das Knie folgt nach innen, die Beinbeuger drehen nach außen zur Pole. Linker Knöchel links der Pole, Fußrücken nach innen, Fuß abwärts gestreckt. Keine erzwungene Verdrehung im Knie.
+- **ARM** - Linke Ellenbeuge umfasst die Pole. Der Unterarm berührt die Vorderseite des linken Schienbeins knapp unter dem Knie. Die linke Hand umfasst das obere Ende des rechten Schienbeins fest.
+- **LINIE** - Rechtes Bein schräg aufwärts, rechtes Knie und rechter Fuß gestreckt. Beide Füße frei.
+- **FREI** - Rechter Arm nach hinten oben gestreckt, rechte Hand offen, Handfläche leicht nach oben.
+
+[Haltung und Griff](https://www.superflyhoney.com/blogs/pole-tutorials/4-pole-tutorial-martini) · [Knie- und Ellenbogenhaken](https://www.youtube.com/watch?v=-ajBpPOjkBc)
+
+### outside-leg-hang - Outside Leg Hang
+
+Statische Umkehrhaltung, linkes Bein eingehakt. Seitenangaben beziehen sich auf die Figur. Referenz ist die Nutzeraufnahme „Screenshot 2026-12-29 140917.png“. Bildrechts ist die Richtung des freien Fußes. Höhen werden senkrecht zum Boden gemessen. Die Aufnahme zeigt nur eine Ansicht, die Tiefe ist daraus nicht eindeutig bestimmbar.
+
+- **KONTAKT-WADE-L** - Die Pole drückt nahe am linken Knie quer auf die Wade. Kontakt auf der Rückseite des oberen Unterschenkels und Querrichtung zur Knie-Knöchel-Achse getrennt prüfen.
+- **KONTAKT-KNIE-L** - Die Pole verläuft außen um das linke Knie. Der bestätigte Haken lässt etwas Luft in der Kniekehle. Die obere äußere Wade übernimmt den Druck.
+- **KONTAKT-SCHENKEL-L** - Vom äußeren Knie aus verläuft die Pole diagonal über die Rückseite des linken Oberschenkels. Den Verlauf an mehreren Querschnitten prüfen.
+- **KONTAKT-INNEN-L** - An der Innenseite des linken Oberschenkels liegt eine zusammenhängende Kontaktfläche an der Pole. Über mehrere benachbarte Querschnitte auf der medialen Seite prüfen.
+- **LEISTE-L** - Bei festem linkem Kniehaken verläuft die Pole nahe der linken Leiste. In der Seitenansicht der Vorschau liegt der Schritt sichtbar rechts der Pole, auf der Seite des freien Fußes.
+- **BECKENKAMM-R** - Die Pole berührt den rechten Beckenkamm.
+- **TAILLE-R** - Vom rechten Beckenkamm bis zur rechten Taille hält die Pole durchgehend Kontakt. Die rechte Taille ist ein Haltepunkt. Den Verlauf an der rechten Flanke in mehreren Höhen prüfen. Kontakt am Becken allein genügt nicht.
+- **RIPPEN-R** - Die Pole berührt seitlich die rechten Rippen. Den Kontakt getrennt von Brust, Taille und Oberarm prüfen.
+- **KONTAKT-ARM-R** - Die Pole liegt an der Innenseite des rechten Oberarms nahe der Achsel an. Die Ellenbeuge bleibt frei.
+- **HINTERKOPF-R** - Der rechte Hinterkopf berührt die Pole. Am Kopf selbst prüfen, unabhängig von der Frisur.
+- **BECKEN** - Das Becken schiebt sich leicht in Richtung des gestreckten rechten Beins. Das rechte Hüftgelenk liegt deutlich tiefer als das linke.
+- **RUMPF** - Das Becken ist stärker zum Brustkorb ausgerichtet. In der Draufsicht bilden Hüft- und Schulterachse im Modell etwa 61° zueinander. Die Drehung verteilt sich über den Rumpf. Natürliches Hohlkreuz. Der Brustkorb neigt sich nur wenig stärker kopfüber als das Becken. Die leichte Überstreckung im Nacken richtet den Blick zum Boden. Im unteren Rücken soll sie gering bleiben. Drehung und seitliche Neigung der Wirbelsäule getrennt prüfen.
+- **SCHULTERN** - Beide Schultergelenke liegen auf gleicher Höhe über dem Boden. Beide gestreckten Arme steigen leicht zu den Händen hin an und öffnen sich deutlich sichtbar zu einem V. Die Außenstellung der Oberarme und die Rotation beider Schultern aus mehreren Richtungen prüfen. Der Abstand nimmt von den Schultern über die Ellenbogen bis zu den Handgelenken zu.
+- **KNIE-L** - Linkes Knie stark in der natürlichen Beugeebene gebeugt.
+- **SCHIENBEIN-L** - Der linke Knöchel liegt etwas tiefer als das linke Knie. Der Unterschenkel weist in der Referenz zum freien Bein hin.
+- **FUSS-L** - Linker Fuß leicht gestreckt, mit erkennbarem Winkel im Sprunggelenk.
+- **RICHTUNG-FUSS-L** - Die linken Zehen weisen leicht zum Boden.
+- **KNIE-R** - Rechtes Knie gestreckt.
+- **BEIN-R** - Rechtes Bein wie in der Referenz bevorzugt annähernd waagerecht vom Becken weg.
+- **POLSEITE-R** - In der Ansicht der Referenz verläuft das gestreckte rechte Bein hinter der Pole. Die Pole verdeckt das Bein an der Kreuzung.
+- **FUSS-R** - Rechter Fuß gestreckt.
+- **ELLENBOGEN-L** - Linker Ellenbogen gestreckt.
+- **ELLENBOGEN-R** - Rechter Ellenbogen gestreckt.
+- **FINGER** - Finger beider Hände locker zusammennehmen, Handflächen offen lassen.
+- **HANDFLAECHE-L** - Die linke Handfläche weist zum rechten Knie.
+- **HANDFLAECHE-R** - Die rechte Handfläche weist zum rechten Knie.
+- **KOPF** - Kopf nur nach hinten überstreckt, ohne seitliche Neigung oder Drehung gegenüber dem Brustkorb.
+- **BLICK** - Blick leicht zum Boden gerichtet.

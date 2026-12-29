@@ -56,7 +56,7 @@ function addPalette(form, {name, label, finishes}) {
     row.className = 'swatches';
     group.append(legend, row);
     const container=form.querySelector('#finishes');
-    const before=name==='fabric'?'.footwear':['shoes','skin'].includes(name)?'.styles:not(.footwear)':name==='iris'?'.hairstyle':null;
+    const before=name==='fabric'?'.footwear':['shoes','skin'].includes(name)?'.styles:not(.footwear)':name==='iris'?'.hairstyle':'.jewelry';
     container.insertBefore(group,before?container.querySelector(before):null);
 
     for (const [i, [title, color, roughness=.48]] of finishes.entries()) {
@@ -84,7 +84,7 @@ function addPalette(form, {name, label, finishes}) {
     };
 }
 
-export function setupLooks(rig, {heels,hairstyles,portrait}, render) {
+export function setupLooks(rig, {heels,hairstyles,portrait,jewelry}, render) {
     const panel = document.querySelector('#wardrobe');
     const form = panel.querySelector('form');
     const toggle = document.querySelector('#toggle');
@@ -102,6 +102,7 @@ export function setupLooks(rig, {heels,hairstyles,portrait}, render) {
         portrait(Number(form.elements.styleLevel.value),iris().color,hairColor);
         heels.update(pose,style!=='bare',shoes().color,style);
         hairstyles.style(form.elements.hairstyle.value,pose.frame+':'+style);
+        jewelry(form.elements.earrings.value,form.elements.choker.checked);
         const finish = fabric();
         if (rig.outfit) {
             rig.outfit.material.setValues(finish);

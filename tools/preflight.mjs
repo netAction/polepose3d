@@ -71,7 +71,8 @@ export function getSpecification(id, text = readFileSync(descriptions,'utf8')) {
         if(bullet)add(bullet[1],bullet[2]);
     }
     if(!requirements.size)throw Error('Missing explicit requirement IDs: '+id);
-    return {id,descriptionSha256:hash(section),requirements:[...requirements.values()]};
+    const questions=section.split('\n').filter(line=>/^Rückfrage\b/i.test(line.trim()));
+    return {id,questions,descriptionSha256:hash(section),requirements:[...requirements.values()]};
 }
 
 export function makeDraft(spec, footwear = null) {
@@ -91,13 +92,14 @@ export function makeDraft(spec, footwear = null) {
         requirements:spec.requirements.map(q=>({...q,state:'unknown',observation:'',sourceIds:[],targetIds:[]})),
         contactPlan:[],
         pairChecks:[],
-        conflicts:[]
+        conflicts:(spec.questions??[]).map(question=>({state:'open',question}))
     };
 }
 
 export function validatePreflight(plan, targetDoc, spec) {
     const errors=[];
     const require=(condition,msg)=>{if(!condition)errors.push(msg);};
+    for(const question of spec.questions??[]) errors.push('Pending user clarification: '+question);
     require(plan?.version===2,'Preflight format version must be 2');
     const footwear=plan?.footwear, equipment=plan?.equipmentPlan;
     require(footwearModes.includes(footwear)&&targetDoc?.footwear===footwear,'Explicit matching footwear in plan and targets required');

@@ -137,16 +137,18 @@ export function createPonytail(rig,root,hair) {
     tail.name='Strähnen';
     group.add(tail);
     let last;
-    function fit(key) {
+    function fit(key,swing,pivot) {
         if(last===key && key!==undefined) return;
         root.updateWorldMatrix(true,true);
         // A raised forearm can occupy the tie position in Chair Spin.
         const crown=anchor.clone().applyMatrix4(root.matrixWorld);
         const blocked=Object.entries(rig.bones).some(([name,bone])=>
             name.startsWith('DEF-forearm') && bone.getWorldPosition(new V()).distanceTo(crown)<.07);
-        group.rotation.x=blocked ? -.54 : 0;
+        group.rotation.set(blocked ? -.54 : 0,0,0);
         group.position.set(0,blocked?1569:1614,blocked?-49:-28)
             .sub(anchor.clone().applyQuaternion(group.quaternion));
+        group.position.sub(pivot).applyQuaternion(swing).add(pivot);
+        group.quaternion.premultiply(swing);
         group.updateWorldMatrix(false,true);
         const geometry=locks(drape(rig,group));
         tail.geometry.dispose();

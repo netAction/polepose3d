@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Box3, Quaternion, Ray, Vector3 } from '../vendor/three/three.module.js';
+import { Box3, Matrix4, Quaternion, Ray, Triangle, Vector3 } from '../vendor/three/three.module.js';
 import { loadRig, pole } from '../tools/rig.mjs';
 import { fullPoses, poseForFootwear } from '../data/poses.js';
-import { prepareBodyCheck } from '../tools/body-check.mjs';
+import { prepareBodyCheck, prepareBodyReview } from '../tools/body-check.mjs';
 import { triangleGaps } from '../tools/geometry.mjs';
 import { createHeels } from '../assets/models/heels.js';
+import { createJewelry } from '../assets/models/jewelry.js';
 import { createHair } from '../assets/models/hair.js';
 import { patternForMeshes } from '../assets/models/wine.js';
 import { createPortrait } from '../viewer/portrait.js';
@@ -71,6 +72,28 @@ for (const [name, pose] of Object.entries(fullPoses)) {
             assert.ok(width>.004 && width<.009, 'Breite in mm: '+width*1000);
         }
     });
+
+    if(name==='Martini' || name==='Hello Boys (Wrist Sit)'){
+        test(name+' – Metallic Wine liegt im Schritt glatt und ohne Hautdurchtritt',()=>{
+            rig.apply(pose,'wine');
+            const points=rig.vertices(rig.suit);
+            const patch=triangles(rig.suit,i=>i>=start && i<start+2*layer &&
+                (i-start)%layer>=40*cols && (i-start)%layer<82*cols);
+            assert.ok(patch.length && !intersects(patch,rig.torso.flatMap(mesh=>triangles(mesh))));
+            for(let j=1;j<rear.length-1;j++){
+                const {rest,half}=rear[j][12];
+                if(rest.z< -10 || rest.z>26) continue;
+                const i=start+j*cols;
+                const span=points[i].distanceTo(points[i+cols-1])*1000;
+                assert.ok(span>29 && span>1.9*half);
+                for(const k of [i,i+12,i+cols-1]){
+                    const a=points[k].clone().sub(points[k-cols]);
+                    const b=points[k+cols].clone().sub(points[k]);
+                    assert.ok(a.angleTo(b)<Math.PI/6);
+                }
+            }
+        });
+    }
 
     test(name + ' – Platz für Dutt und Heels, Rückkehr zur Barfußpose', () => {
         rig.apply(pose,'wine');
@@ -478,4 +501,254 @@ test('Butterfly – linker Stützarm ohne Einschnürungen und Selbstüberschneid
     const arm=new Set([...chain,'shoulderL'].map(k=>'DEF-'+k));
     assert.deepEqual(inspect().filter(({a,b})=>arm.has(a.bone)||arm.has(b.bone)),[]);
     rig.reset();
+});
+
+function checkHoopContacts(model,hoops,name) {
+    const surfaces = model.torso.map(mesh => ({vertices:model.vertices(mesh),index:mesh.geometry.index.array}));
+    for (const hoop of hoops) {
+        const ring = hoop.children[0], {radius,tube} = ring.geometry.parameters;
+        const origin = hoop.position;
+        const near = [], point = new Vector3();
+        for (const {vertices,index} of surfaces) {
+            for (let i=0; i<index.length; i+=3) {
+                const a=vertices[index[i]], b=vertices[index[i+1]], c=vertices[index[i+2]];
+                if (Math.min(a.distanceTo(origin),b.distanceTo(origin),c.distanceTo(origin)) < .10)
+                    near.push(new Triangle(a,b,c));
+            }
+        }
+        const label = name+' '+hoop.name+' '+radius;
+        for (const sign of [-1,1]) {
+            let exit = Infinity;
+            let previous = origin;
+            for (let i=1;i<=12 && !Number.isFinite(exit);i++) {
+                const angle = sign*i*.001/radius;
+                const end = new Vector3(Math.sin(angle)*radius,-Math.cos(angle)*radius,0)
+                    .applyQuaternion(ring.quaternion).add(ring.position).add(origin);
+                const ray = new Ray(previous,end.clone().sub(previous).normalize());
+                for (const {a,b,c} of near) {
+                    if (ray.intersectTriangle(a,b,c,false,point) && point.distanceTo(previous)<=.001)
+                        exit = Math.min(exit,point.distanceTo(origin));
+                }
+                previous=end;
+            }
+            assert.ok(exit > .002 && exit < .009,label+' lobe depth '+exit);
+        }
+        // Sample more densely than the fitting code, including between its samples.
+        for (let i=0; i<256; i++) {
+            const angle = 2*Math.PI*i/256;
+            const p = new Vector3(Math.sin(angle)*radius,-Math.cos(angle)*radius,0)
+                .applyQuaternion(ring.quaternion).add(ring.position).add(origin);
+            assert.ok(p.y > pole.bottom+tube && Math.hypot(p.x,p.z) > pole.radius+tube,label);
+            if (p.distanceTo(origin) < .008) continue;
+            assert.ok(!near.some(face=>face.closestPointToPoint(p,point).distanceTo(p)<tube),label+' skin collision');
+        }
+    }
+}
+
+test('Hoops follow the ears and the crystal choker stays continuous across poses', async () => {
+    const model = await loadRig();
+    const jewelry = createJewelry(model);
+    const hoops = ['L','R'].map(side => model.character.getObjectByName('Hoop '+side));
+    // In the upright bind pose the top of each ring passes through the lobe.
+    for (const style of ['mini','statement']) {
+        jewelry(style,false);
+        for (const hoop of hoops) {
+            assert.equal(hoop.children.length,1);
+            const ring = hoop.children[0];
+            const radius = ring.geometry.parameters.radius;
+            assert.ok(ring.position.distanceTo(new Vector3(0,-radius,0)) < 1e-6);
+            const top = new Vector3(0,-radius,0).applyQuaternion(ring.quaternion).add(ring.position);
+            assert.ok(top.length() < 1e-6);
+            assert.ok(Math.abs(Math.abs(hoop.position.x)-.0775) < .0001);
+            assert.ok(Math.abs(hoop.position.y-1.489) < .0001);
+        }
+        checkHoopContacts(model,hoops,'Upright');
+    }
+    const poses = [...Object.entries(fullPoses), ['Cupid Heels',poseForFootwear(fullPoses.Cupid,'classic')]];
+    for (const [name,pose] of poses) {
+        model.apply(pose,'gigi');
+        jewelry('statement',true);
+        model.character.updateMatrixWorld(true);
+        const choker = model.character.getObjectByName('Crystal Choker');
+        assert.ok(choker.visible);
+        const [links,stones] = choker.children;
+        const matrix = new Matrix4();
+        const points = Array.from({length:links.count}, (_,i) => {
+            links.getMatrixAt(i,matrix);
+            return new Vector3().setFromMatrixPosition(matrix);
+        });
+        for (const [i,p] of points.entries()) {
+            const gap = p.distanceTo(points[(i+1)%points.length]);
+            assert.ok(gap > .002 && gap < .010, name+' link spacing '+gap);
+        }
+        assert.ok(stones.boundingSphere.radius < .10, name);
+        for (const hoop of hoops) {
+            const ring = hoop.children[0];
+            // On a sideways head the upper hoop can rest against the ear.
+            const upperEar = hoop.position.y - stones.boundingSphere.center.y > .075;
+            assert.ok(hoop.visible && ring.position.y < (upperEar ? .007 : 0), name);
+            assert.ok(Math.abs(ring.position.length() - .031) < 1e-6, name);
+            assert.ok(Math.abs(ring.quaternion.length()-1) < 1e-6, name);
+            assert.ok(hoop.position.distanceTo(stones.boundingSphere.center) < .20, name);
+        }
+        checkHoopContacts(model,hoops,name);
+        jewelry('mini',false);
+        checkHoopContacts(model,hoops,name);
+        assert.ok(!choker.visible && hoops.every(h => h.visible && h.children[0].position.length() < .010));
+        jewelry('none',true);
+        assert.ok(choker.visible && hoops.every(h => !h.visible));
+    }
+});
+
+test('Martini – Sitz, Schienbeinkontakt und Griff am oberen Schienbein mit allen Schuhvarianten', () => {
+    const pose=fullPoses.Martini;
+    const rightShin=rig.bones['DEF-shinR'];
+    for (const style of ['bare','classic','overknee']) {
+        heels.release();
+        rig.apply(pose,'gigi');
+        heels.update(pose,style!=='bare','#101010',style);
+        const boot=style==='overknee';
+        checkMartiniContact(boot);
+        const hand=[],surface=[];
+        const knee=rightShin.getWorldPosition(new Vector3());
+        const axis=rig.position('DEF-footR').sub(knee).normalize();
+        for (const mesh of rig.torso) {
+            const {skinIndex}=mesh.geometry.attributes;
+            const bone=i=>mesh.skeleton.bones[skinIndex.getX(i)].name;
+            rig.vertices(mesh).forEach((p,i)=>{
+                const part=bone(i).match(/^DEF-(f_[a-z]+|thumb|palm)\d+L$/);
+                if(part) hand.push({p,part:part[1]});
+            });
+            surface.push(...triangles(mesh,i=>/^DEF-(thighR001|shinR)$/.test(bone(i))));
+        }
+        if (boot) surface.push(...triangles(heels.boots.mesh));
+        const near=surface.filter(t=>t.box.distanceToPoint(knee)<.15)
+            .map(t=>new Triangle(...t.vertices)).filter(t=>t.getArea()>1e-12);
+        const q=new Vector3(),contacts=new Set();
+        for(const {p,part} of hand) {
+            let distance=Infinity, signed;
+            for(const tri of near) {
+                tri.closestPointToPoint(p,q);
+                if (q.distanceTo(p)>=distance) continue;
+                distance=q.distanceTo(p);
+                signed=tri.getNormal(new Vector3()).dot(p.clone().sub(q))<0 ? -distance : distance;
+            }
+            if(distance>.015) continue;
+            assert.ok(signed>=-.003,style+' '+part+' intersects shin');
+            const along=p.clone().sub(knee).dot(axis);
+            if(along>=.01 && along<=.12 && signed<=.002) contacts.add(part);
+        }
+        for(const part of ['palm','f_middle','f_ring','f_pinky'])
+            assert.ok(contacts.has(part),style+' missing upper shin contact at '+part);
+    }
+    heels.release();
+});
+
+// Measure separate contacts on the actual skin. A continuous row of
+// contacts would force the shape of the thigh to match the cylinder.
+function checkMartiniContact(boot) {
+    const joint=k=>rig.position('DEF-'+k+'L');
+    const hip=joint('thigh'), knee=joint('shin'), ankle=joint('foot');
+    const axis=knee.clone().sub(hip).normalize();
+    const shin=ankle.clone().sub(knee).normalize();
+    const posterior=shin.clone().projectOnPlane(axis).normalize();
+    const outside=axis.clone().cross(posterior);
+    let lateral=false, fold=false;
+    for(const mesh of rig.torso){
+        const points=rig.vertices(mesh), {index,attributes:{position}}=mesh.geometry;
+        triangleGaps(mesh,points,pole).forEach((gap,t)=>{
+            if(gap>.002) return;
+            assert.ok(gap>=-.003,'Body penetrates pole by '+(-gap*1000)+' mm');
+            const ids=[0,1,2].map(j=>index.getX(3*t+j));
+            const rest=ids.map(i=>new Vector3().fromBufferAttribute(position,i));
+            const p=new Triangle(...ids.map(i=>points[i])).getMidpoint(new Vector3());
+            const r=new Triangle(...rest).getMidpoint(new Vector3());
+            if(r.x<-.015 && r.x>-.13 && r.y>.73 && r.y<.82 && r.z<-.045) fold=true;
+            if(r.x<=0) return;
+            // Interim contact on the outer upper shin. The target is the knee itself.
+            const lower=p.clone().sub(knee);
+            if(r.y>.30 && r.y<.50 && lower.dot(shin)<.15 &&
+                lower.projectOnPlane(shin).normalize().dot(outside)>.65) lateral=true;
+        });
+    }
+    assert.ok(fold,'Right gluteal fold');
+    assert.ok(lateral,'Outer knee or proximal shin');
+    checkShin(boot,knee,ankle,hip);
+    assert.ok(ankle.x < -pole.radius,'Left ankle left of pole');
+}
+
+function checkShin(boot,knee,ankle,hip){
+    const arm=[], surface=[];
+    for(const mesh of rig.torso){
+        const bone=i=>mesh.skeleton.bones[mesh.geometry.attributes.skinIndex.getX(i)].name;
+        // Sample triangle interiors too. The forearm has long edges.
+        for(const {vertices:[a,b,c]} of triangles(mesh,i=>bone(i).startsWith('DEF-forearmL'))){
+            if(a.distanceTo(knee)>.24) continue;
+            const steps=8;
+            for(let i=0;i<=steps;i++) for(let j=0;j<=steps-i;j++)
+                arm.push(a.clone().multiplyScalar(i/steps).addScaledVector(b,j/steps)
+                    .addScaledVector(c,1-(i+j)/steps));
+        }
+        if(!boot) surface.push(...triangles(mesh,i=>bone(i).startsWith('DEF-shinL')));
+    }
+    if(boot) surface.push(...triangles(heels.boots.mesh));
+    const near=surface.filter(t=>t.box.distanceToPoint(knee)<.18).map(t=>new Triangle(...t.vertices));
+    const axis=ankle.clone().sub(knee).normalize();
+    const front=knee.clone().sub(hip).projectOnPlane(axis).normalize();
+    const q=new Vector3(),contact=new Vector3();
+    let gap=Infinity;
+    for(const p of arm){
+        if(p.distanceTo(knee)>.19) continue;
+        let signed=Infinity;
+        const nearest=new Vector3();
+        for(const t of near){
+            t.closestPointToPoint(p,q);
+            const d=q.distanceTo(p);
+            if(d>=Math.abs(signed)) continue;
+            nearest.copy(q);
+            signed=t.getNormal(new Vector3()).dot(p.clone().sub(q))<0?-d:d;
+        }
+        if(signed<gap){gap=signed;contact.copy(nearest);}
+    }
+    assert.ok(gap>=-.003 && gap<=.002,'Forearm/shin gap '+gap);
+    const along=contact.clone().sub(knee).dot(axis);
+    assert.ok(along>.035 && along<.16,'Upper shin');
+    // The rig axis runs off-centre in the lower leg. Measure the actual
+    // cross section in the knee plane, with the bone as orientation only.
+    const side=axis.clone().cross(front);
+    const section=new Box3();
+    const height=p=>axis.dot(p.clone().sub(contact));
+    for(const {a,b,c} of near){
+        for(const [u,v] of [[a,b],[b,c],[c,a]]){
+            const h=height(u),k=height(v);
+            if(h<=0 || k>0) continue;
+            const d=u.clone().lerp(v,h/(h-k)).sub(contact);
+            section.expandByPoint(new Vector3(d.dot(front),d.dot(side),0));
+        }
+    }
+    assert.ok(!section.isEmpty());
+    const outward=section.getCenter(new Vector3()).negate().normalize();
+    assert.ok(outward.x>.6,'Shin, not calf');
+}
+
+test('Outside Leg Hang – Körper und Zehenbindung in allen Schuhvarianten',()=>{
+    heels.release();
+    rig.reset();
+    const weights=rig.torso.map(mesh=>mesh.geometry.attributes.skinWeight);
+    const review=prepareBodyReview(rig);
+    try {
+        for(const style of ['bare','classic','overknee']){
+            heels.release();
+            const pose=poseForFootwear(fullPoses['Outside Leg Hang'],style);
+            rig.apply(pose,'sport');
+            heels.update(pose,style!=='bare','#16121b',style);
+            const {violations,folds,hipFolds}=review();
+            assert.deepEqual(violations,[],style);
+            assert.equal(hipFolds.L.length+hipFolds.R.length+folds.R.length,0);
+            assert.ok(folds.L.length<=47);
+        }
+    } finally {
+        heels.release();
+    }
+    rig.torso.forEach((mesh,i)=>assert.equal(mesh.geometry.attributes.skinWeight,weights[i]));
 });

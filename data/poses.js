@@ -18,7 +18,9 @@ export const fullPoses = {
     'Chopper': { frame: 11 },
     'Butterfly': { frame: 12 },
     'Extended Butterfly': { frame: 19, heelContact: [[-2,0,0,-.58],[0,0,0,0]] },
-    'Inverted Pencil': { frame: 20 }
+    'Inverted Pencil': { frame: 20 },
+    'Martini': { frame: 21 },
+    'Outside Leg Hang': { frame: 22 }
 };
 
 export function poseForFootwear(pose, style) {

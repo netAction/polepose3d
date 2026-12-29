@@ -1,19 +1,20 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createCharacter, modelUrl } from '../assets/models/character.js?pencilGrip';
+import { createCharacter, modelUrl } from '../assets/models/character.js?hangHands';
 import { createStage, stageHeight } from '../assets/stage.js';
-import { fullPoses } from '../data/poses.js?pencil';
-import { setupLooks } from './looks.js?stylesVolumeDrape';
+import { fullPoses } from '../data/poses.js?outsideHang';
+import { setupLooks } from './looks.js?silver';
 import { setupGallery } from './gallery.js';
 import { reflectionStudio } from './finish.js';
-import { createHeels } from '../assets/models/heels.js';
-import { createHair } from '../assets/models/hair.js?stylesVolumeDrape';
+import { createHeels } from '../assets/models/heels.js?outsideHang';
+import { createHair } from '../assets/models/hair.js?hangPosture';
+import { createJewelry } from '../assets/models/jewelry.js?lobeFit';
 import { createPortrait } from './portrait.js?polish';
 import { setupStudio } from './studio.js';
 import { contactShading } from './contact-shading.js';
 
-import { measurePose, centerView } from './framing.js';
+import { measurePose, centerView } from './framing.js?instances';
 
 const canvas = document.querySelector('#view > canvas');
 const gallery = document.querySelector('#gallery');
@@ -42,7 +43,7 @@ async function startViewer() {
     controls.maxDistance=7.8;
     function render() {
         if (!gallery.hidden || !frame || !canvas.clientWidth || !canvas.clientHeight) return;
-        centerView(camera,frame,canvas.clientWidth,canvas.clientHeight);
+        centerView(camera,frame,canvas.clientWidth,canvas.clientHeight,undefined,controls.target);
         draw(lights.orient(camera,controls.target));
     }
     const look=document.querySelector('#wardrobe form');
@@ -91,6 +92,7 @@ async function startViewer() {
 
     const heels = createHeels(rig, envMap);
     const hairstyles = createHair(rig);
+    const jewelry = createJewelry(rig, envMap);
     const portrait = createPortrait(rig);
 
     function resize() {
@@ -103,7 +105,7 @@ async function startViewer() {
     const requested = new URLSearchParams(location.search).get('pose');
     let active=Object.hasOwn(fullPoses,requested) ? requested : Object.keys(fullPoses)[0];
     let framedPose,framedLook;
-    const {show,preview} = setupLooks(rig, {heels,hairstyles,portrait}, () => {
+    const {show,preview} = setupLooks(rig, {heels,hairstyles,portrait,jewelry}, () => {
         // Include newly created garments and accessories after each change.
         rig.character.traverse(node=>{
             if(node.isMesh) node.receiveShadow=node.castShadow=true;
@@ -111,7 +113,8 @@ async function startViewer() {
         renderer.shadowMap.needsUpdate = true;
         syncLight();
         syncEnvironment();
-        const shape=['hairstyle','footwear','cut'].map(name=>look.elements[name].value).join('/');
+        const shape=['hairstyle','footwear','cut','earrings'].map(name=>look.elements[name].value)
+            .concat(look.elements.choker.checked).join('/');
         const changedPose=framedPose!==active;
         const changedLook=framedLook!==shape;
         if (changedPose || changedLook) {

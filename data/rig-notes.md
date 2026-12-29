@@ -20,6 +20,7 @@ Die Figur hat keine simulierten Weichteile. Eine kleine örtliche Überschneidun
 
 | Region | Schlüssel | Ziel beim Tragen oder Klemmen | Harte Grenze |
 |---|---|---:|---:|
+| Oberschenkel hinten außen | `thighLateral` | 2–4 mm | 6 mm |
 | Oberschenkelinnenseite | `thighMedial` | 4–8 mm | 12 mm |
 | Gesäß | `buttock` | 3–6 mm | 10 mm |
 | Kniekehle | `kneeBack` | 2–5 mm | 8 mm |

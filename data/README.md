@@ -6,6 +6,17 @@ In [pose-descriptions.md](pose-descriptions.md) je Variante eine Überschrift mi
 
 Griffseite, Daumenrichtung, Beugeebenen, Blick, Fußstaffelung, Kontaktflächen und freie Bereiche anhand der Vorgaben und mehrerer Ansichten festlegen. Widersprüche vor der inversen Kinematik klären. P0 umfasst technische Grenzen, P1 die Identität der Pose. Beide müssen vollständig erfüllt sein. P2 und P3 dienen der Auswahl unter zulässigen Lösungen.
 
+## Rückfragen vor der Umsetzung
+
+1. Kontaktfolge, Körperseite, Vorder- oder Rückseite des Beins, Gelenkbewegung und Blickrichtung getrennt festhalten. Bei einem möglicherweise gespiegelten Foto Bildseite und anatomische Seite ausdrücklich unterscheiden.
+2. Wenn eine Gelenkstellung unplausibel wirkt, eine Vorgabe mehrere mechanisch unterschiedliche Lösungen zulässt oder Referenzen einander widersprechen, die betroffenen Schritte anhalten. Die konkrete Unklarheit mit den betroffenen IDs als Rückfrage in der Posenbeschreibung markieren und dem Nutzer die Alternativen erklären. Auch bei einer erst während der Prüfung erkannten Unstimmigkeit zurück zu diesem Schritt.
+3. Antwort abwarten. Die bestätigte Lösung in der Posenbeschreibung festhalten, die Rückfrage entfernen und alle drei Prüfpläne erneuern. Die Antwort als Nutzerquelle mit den betroffenen Merkmalen und Messzielen verknüpfen. Nur den gültigen Stand aufbewahren.
+4. Vor Export und Abnahme kontrollieren, dass die Kontaktfläche tatsächlich auf der benannten anatomischen Seite liegt. Dazu jeden Abschnitt entlang der Pole prüfen. Ein geringer Abstand, eine plausible Silhouette oder ein kleiner Oberflächendrall allein reichen nicht. Bei Konflikten keine Grenzwerte lockern oder durch zusätzliche Hautverformung eine unpassende Gelenkstellung kaschieren.
+
+## Form vor Kontakt
+
+Eine Pose zuerst über Gelenke und Beckenlage lösen. Keine Hautpunkte zur Pole ziehen, keine Rinnen für die Stange formen und keine Kontaktlücken durch lokale Beulen überbrücken. Bei sichtbaren Knicken die gleiche Gelenkstellung ohne Formkorrekturen prüfen. Fehler in der Bindung am Rig beheben. Oberschenkelachse, Profil des Schienbeins und Gesäßfalte auch von hinten und schräg unten kontrollieren. Bei unvereinbaren Kontakt- und Formzielen nachfragen.
+
 ## Prüfplan
 
 Für `bare`, `classic` und `overknee` je einen eigenen Plan in einem lokalen Arbeitsverzeichnis anlegen. Das [Dateiformat](preflight-format.md) beschreibt die Felder, Messmethoden und Abnahme. Beispiel für eine Ausführung aus dem Projektstamm in PowerShell, mit einer bereits beschriebenen Pose.
@@ -37,9 +48,22 @@ node --test
 
 Die exportierte Haut mit allen aktiven Formkorrekturen prüfen. Bei 65 mm Abstand zur Schulter darf die Querschnittsmitte höchstens 32 mm von der Schulter-Ellenbogen-Achse abweichen, bei 90 mm höchstens 20 mm, bei 120, 145, 170 und 195 mm höchstens 14 mm. Ab mehr als 60° Beugung muss die Ellenbogenspitze mindestens 13 mm über den Gelenkpunkt in Richtung der äußeren Winkelhalbierenden hinausragen. Diese modellbezogenen Grenzen sperren die Freigabe unabhängig von den Kontaktbefunden. Zusätzlich aus der Aufsicht und im Profil kontrollieren, dass die Schulter in den geraden Oberarm übergeht und die Beugung am Gelenk bleibt.
 
+Für jede Pose und jeden Schuhframe prüft `tests/pose-geometry.test.mjs` die Querachsen von Becken, Knie und Fuß relativ zur Neutralstellung. Für den Längsdrall wird die Kniebeugung vor dem Vergleich herausgerechnet. Bei gebeugtem Knie die Beugeebene gegen die quer zum Oberschenkel projizierte Beckenachse prüfen. Bei fast gestrecktem Bein die Querachse aus der Neutralstellung mit dem Oberschenkel mitführen. Zusätzlich die Verdrehung der verformten Haut in sechs Querschnitten je Oberschenkel messen. Die größte Winkelabweichung zwischen zwei Querschnitten darf 40° betragen (Martini 25°, Butterfly links 56°). Diese Winkel dienen als Prüfgrenzen des Rigs. Für lange Kontakte die Innen- oder Außenseite und Vorder- oder Rückseite an jedem Querschnitt relativ zum Bein prüfen. Bei gestrecktem Bein die Knierichtung aus dem Becken ableiten und die Fußrichtung separat prüfen. Auffällige Drehungen vor der Freigabe am Rig korrigieren. Für Back Hook Spin links, Butterfly links, Peter Pan rechts und Bird of Paradise rechts gelten eigene Obergrenzen für bestehende Abweichungen.
+
 Die [Armtests](../tests/arm-audit.test.mjs) begrenzen zusätzlich die Zahl sich schneidender Dreieckspaare. Bei Bird of Paradise, Peter Pan, Cupid und Chopper sind lokale Überschneidungen dokumentiert. Bei Peter Pan und Bird of Paradise kann der Stoff die Pole am Rücken um bis zu 7,6 bzw. 3,5 mm schneiden. Die Tests erkennen Verschlechterungen. Sie belegen keine physische Tragfähigkeit.
 
 In Vorder-, Rück-, Seiten- und Schrägansicht Schulterkontur, Ellenbogen, Handgelenke, Knie, freie Bereiche und Kleidung kontrollieren. Bei langen Kontakten die Verteilung entlang des gesamten Abschnitts prüfen. Bei einer Klemme müssen die beiden Flächen auf gegenüberliegenden Seiten in denselben Höhenquerschnitten anliegen. Für Schuhe zählen die sichtbaren Kontaktflächen. Zusätzlich auf gedehnte Träger, Hüftbänder und Schrittbreiten achten.
+
+### Beugefalten und Körperkollisionen
+
+Vor dem Anwenden der Pose einmal `const review = prepareBodyReview(rig)` aus [body-check.mjs](../tools/body-check.mjs) vorbereiten. Dabei wird die Neutralstellung geladen. Erst danach die Pose anwenden und `const {violations, folds, hipFolds} = review()` ausführen. Die Rohprüfung `prepareBodyCheck` meldet weiterhin alle neuen Schnittpaare.
+
+- `violations` separat auswerten. Kontakte mit Pole, Kleidung und Schuhen haben eigene Prüfungen. Keine Toleranz aus der Kniekehle darauf übertragen.
+- `folds.L` und `folds.R` sind Prüfhinweise. Nur bei 100–140° Beugung kommen lokale Schnitte auf der Innenseite der Beugung zwischen knienahen Flächen desselben Beins infrage. Jeder gemessene Schnittpunkt muss innerhalb der räumlichen Grenzen liegen und mindestens 30 mm Abstand zu beiden Knochenachsen halten. Das sind Orientierungswerte für dieses Mesh.
+- `hipFolds.L` und `hipFolds.R` erfassen nur die vordere Beugefalte zwischen Becken und Oberschenkel derselben Seite. Die Schnittpunkte müssen mindestens 55 mm von Oberschenkel- und Rumpfachse entfernt bleiben. Treffer am Gesäß bleiben Fehler. Beide Seiten einzeln sichten und protokollieren.
+- Bei kantigen Schatten zuerst die Hautpositionen mit der reinen Knochenbindung vergleichen. Danach die Summe aller aktiven Normalenkorrekturen gegen die Dreiecke der fertigen Pose prüfen, auch an Materialgrenzen.
+- Vor der Freigabe beide Seiten im Profil und schräg mit der reinen Skelettbindung bei identischen Gelenkwinkeln vergleichen. Peter Pan dient als Vergleich für die Kniekehle. Volumen, Kniescheibe und Übergang zur Wade erhalten. Bei einer Delle, einem Knick oder einem sichtbaren Durchstoß die Pose zurückstellen. Auch null Schnittpaare garantieren keine natürliche Form.
+- Im Prüfbericht Seite, Anzahl der Schnittpaare und Sichtbefund festhalten. Nur verdeckte lokale Beugefalten akzeptieren. Keine Hautglättung zum Erreichen einer Nullzahl. Bei unklarer Zuordnung nachfragen.
 
 ### Toleranzen
 

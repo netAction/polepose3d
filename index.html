@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pole Pose 3D</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-    <link rel="stylesheet" href="./viewer/viewer.css?stylesVolumeDrape">
+    <link rel="stylesheet" href="./viewer/viewer.css?silver">
     <script type="importmap">
         {
             "imports": {
@@ -14,7 +14,7 @@
             }
         }
     </script>
-    <script type="module" src="./viewer/viewer.js?polish"></script>
+    <script type="module" src="./viewer/viewer.js?instances"></script>
 </head>
 <body>
     <main>
@@ -114,6 +114,13 @@
                         <label><input type="radio" name="hairstyle" value="pony" checked>High Ponytail</label>
                         <label><input type="radio" name="hairstyle" value="bob">Short Bob</label>
                         <label><input type="radio" name="hairstyle" value="waves">Loose Waves</label>
+                    </fieldset>
+                    <fieldset class="styles jewelry">
+                        <legend>Jewelry <output>Silver</output></legend>
+                        <label><input type="radio" name="earrings" value="none" checked>No earrings</label>
+                        <label><input type="radio" name="earrings" value="mini">Mini Hoops</label>
+                        <label><input type="radio" name="earrings" value="statement">Statement Hoops</label>
+                        <label><input type="checkbox" name="choker">Crystal Choker</label>
                     </fieldset>
                 </div>
                 <button type="reset">

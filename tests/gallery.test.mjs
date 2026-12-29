@@ -9,6 +9,8 @@ const chains = ['L','R'].flatMap(side=>[
     {joints:['upper_arm','forearm','hand'].map(k=>'DEF-'+k+side), lengths:[.25432675,.2407863]},
     {joints:['thigh','shin','foot'].map(k=>'DEF-'+k+side), lengths:[.40224495,.3803498]}
 ]);
+const chestRest=rig.bones['DEF-spine003'].quaternion.clone();
+rig.bones['DEF-spine003'].getWorldQuaternion(chestRest).invert();
 const point = key => rig.position('DEF-'+key);
 
 // Identify the dominant surface region for regression checks. This does
@@ -46,7 +48,7 @@ test('Eine Figur, nur belegte Galerieframes und Neutralstellung',()=>{
     assert.equal(Object.keys(rig.bones).length,73);
     const used = [1,...Object.values(fullPoses).flatMap(p=>p.heelFrame?[p.frame,p.heelFrame]:[p.frame])];
     assert.deepEqual(used.sort((a,b)=>a-b),Array.from(rig.times,(_,i)=>i+1));
-    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,18);
+    assert.equal(new Set(Object.values(fullPoses).map(p=>p.frame)).size,20);
     assert.equal(rig.torso.reduce((n,m)=>n+m.geometry.index.count/3,0),21160);
     assert.throws(()=>rig.apply({frame:0}));
     assert.throws(()=>rig.apply({frame:rig.times.length+1}));
@@ -64,6 +66,8 @@ const anchors = {
     'Cupid':['thighR001','shinR','toeL'],
     'Ayesha':['digitsL','digitsR'],
     'Inverted Pencil':['digitsL','digitsR'],
+    'Outside Leg Hang':['upper_armR','shinL','thighL','spine006','spine001','spine002','pelvisR'],
+    'Martini':['upper_armL001','forearmL','shinL','thighR'],
     'Chair Spin':['digitsL','digitsR'],
     'Front Hook Spin':['digitsL','digitsR','thighL001','shinL'],
     'Fireman Spin':['digitsL','digitsR','thighL001','thighR001','shinL','shinR','shinL001','shinR001','forearmL','forearmL001'],
@@ -95,6 +99,67 @@ for (const [name,pose] of Object.entries(fullPoses)) {
         assert.ok(Math.min(...Object.values(floor))>=0);
         assert.ok(Math.min(...Object.values(gaps))>=-.012);
         for (const k of anchors[name]) assert.ok(gaps[k]<=.002,k+' '+gaps[k]);
+        if (name==='Outside Leg Hang') {
+            const {skeleton}=rig.torso[0];
+            const pitch=key=>{
+                const bone=rig.bones['DEF-'+key];
+                const transform=bone.matrixWorld.clone().multiply(skeleton.boneInverses[skeleton.bones.indexOf(bone)]);
+                const forward=point(key).set(0,0,1).transformDirection(transform);
+                return Math.asin(-forward.y)*180/Math.PI;
+            };
+            const chest=pitch('spine003'), neck=pitch('spine004'), gaze=pitch('spine006');
+            assert.ok(chest>0 && chest<9 && chest<neck && neck<gaze && gaze<20);
+            assert.ok(gaps.breastR>=0);
+            // Compare horizontal axes independently of the hip height difference.
+            const axis=k=>point(k+'L').sub(point(k+'R')).setY(0);
+            assert.ok(axis('thigh').angleTo(axis('upper_arm'))<70*Math.PI/180);
+            const span=joint=>point(joint+'L').distanceTo(point(joint+'R'));
+            assert.ok(span('hand')>.55 && span('forearm')>span('upper_arm')+.12);
+            assert.ok(Math.abs(point('upper_armL').y-point('upper_armR').y)<.015);
+            assert.ok(point('thighL').y-point('thighR').y>.08);
+            const bend=(a,b,c)=>point(b).sub(point(a)).angleTo(point(c).sub(point(b)))*180/Math.PI;
+            for(const side of 'LR'){
+                assert.ok(bend('upper_arm'+side,'forearm'+side,'hand'+side)<3);
+                assert.ok(point('hand'+side).y>point('upper_arm'+side).y);
+            }
+            const knee=bend('thighL','shinL','footL');
+            assert.ok(knee>100 && knee<=140);
+            assert.ok(bend('thighR','shinR','footR')<3);
+            assert.ok(bend('shinL','footL','toeL')>11);
+            for(const side of 'LR'){
+                const width=point('f_index03'+side).distanceTo(point('f_pinky03'+side));
+                assert.ok(width>.055 && width<.075);
+            }
+            assert.ok(point('footL').y<point('shinL').y);
+            assert.ok(gaps.spine006>=0 && gaps.spine002>=-.008);
+        }
+        if (name==='Martini') {
+            const bend=(a,b,c)=>point(b).sub(point(a)).angleTo(point(c).sub(point(b)))*180/Math.PI;
+            const knee=bend('thighL','shinL','footL');
+            assert.ok(knee>115 && knee<=140);
+            assert.ok(bend('thighR','shinR','footR')<4);
+            const up=point('thighL').set(0,1,0);
+            const incline=point('shinL').sub(point('thighL')).angleTo(up)*180/Math.PI;
+            assert.ok(incline>10 && incline<35);
+            assert.ok(point('forearmL').y>point('shinL').y && point('handL').y<point('shinL').y);
+            for (const s of 'LR') assert.ok(bend('shin'+s,'foot'+s,'toe'+s)<18);
+            const leftFoot=point('toeL').sub(point('footL'));
+            assert.ok(leftFoot.y<0 && point('footL').x<0);
+            assert.ok(point('footR').y>point('shinR').y && point('footL').y<point('shinL').y);
+            const arm=point('handR').sub(point('upper_armR'));
+            const chest=rig.bones['DEF-spine003'].getWorldQuaternion(chestRest.clone()).multiply(chestRest);
+            const forward=up.clone().set(0,0,1).applyQuaternion(chest);
+            assert.ok(arm.y>.12 && arm.dot(forward)<-.08);
+            assert.ok(bend('upper_armR','forearmR','handR')<6);
+            const finger=k=>point('f_'+k+'01R').sub(point('handR'));
+            const palm=finger('index').cross(finger('pinky')).normalize();
+            assert.ok(palm.y>.2 && palm.y<.85);
+            assert.ok(bend('handR','f_middle01R','f_middle03R')<35);
+            assert.ok(gaps.upper_armL001>=0 && gaps.forearmL>=0);
+
+            for (const [region,gap] of Object.entries(gaps))
+                if (/^(digits|hand|foot|toe|shinR)/.test(region)) assert.ok(gap>.005,region);
+        }
         if (name==='Inverted Pencil') {
             const middle=k=>point(k+'L').lerp(point(k+'R'),.5);
             const up=point('footL').set(0,1,0);

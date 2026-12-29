@@ -6,6 +6,7 @@ import { pole } from './rig.mjs';
 // Je Region [unteres Ziel, oberes Ziel, absolutes Maximum] bei tragendem Kontakt.
 export const compressionMm = {
     thighMedial: [4, 8, 12],
+    thighLateral: [2, 4, 6],
     buttock: [3, 6, 10],
     kneeBack: [2, 5, 8],
     calf: [2, 4, 6],
@@ -64,7 +65,7 @@ export function preparePoleCheck(rig, contacts = [], equipmentMeshes = []) {
     // calibrated soft shaft/upper regions may opt in to visual compression.
     for (const { id, mesh, compressionRegions = [] } of equipmentMeshes) {
         if(typeof id!=='string'||!id.trim()||plan.has(id)||[...plan.values()].some(p=>p.mesh===mesh)||!mesh?.geometry?.index||
-            !Array.isArray(compressionRegions)||compressionRegions.some(r=>!['calf','thighMedial','kneeBack','ankle','shinFront'].includes(r)))
+            !Array.isArray(compressionRegions)||compressionRegions.some(r=>!['calf','thighMedial','thighLateral','kneeBack','ankle','shinFront'].includes(r)))
             throw new Error('Invalid equipment surface '+id);
         plan.set(id,{mesh,assigned:new Map(),protectedIds:new Set(),compressionRegions:new Set(compressionRegions)});
     }

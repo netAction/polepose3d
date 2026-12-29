@@ -133,7 +133,8 @@ export function winePattern(rest, triangles) {
         const h = Math.max(0,y-766), tail = Math.max(0,y-844);
         const gusset = 10 + 9*smooth(-15,55,mid.rest.z);
         const half = mix(gusset+.0048*tail*tail,19+.086*h+.00132*h*h,smooth(15,55,mid.rest.z));
-        strip.push({mid,half});
+        const ease=5*smooth(-38,-8,mid.rest.z)*(1-smooth(26,69,mid.rest.z));
+        strip.push({mid,half:half+ease});
     }
     // The lower arc and the upper scoop share the last three rows.
     // Leave the front panel and the narrow part of the string unchanged.
@@ -196,7 +197,7 @@ export function fitWine(pattern,vertices) {
         const rows=grid.length, cols=grid[0].length, start=positions.length;
         const gusset = name==='Gusset';
         // Keep clearance for the inner shell when it rounds the pelvis.
-        const lifts = grid.map(row => gusset ? mix(lift,thickness+1.65,row[0].tuck) : lift);
+        const lifts = grid.map(row => gusset ? mix(lift,thickness+2.1,row[0].tuck) : lift);
         let cloth = grid.map((row,j)=>row.map(anchor=>{
             const p = sample(anchor,lifts[j]);
             if (anchor.raised) p.lerp(sample(anchor.raised,lifts[j]),flex[name.endsWith('-1')?0:1]);
@@ -263,8 +264,9 @@ export function fitWine(pattern,vertices) {
         // Use the fitted centre seam as the longitudinal axis. Skinning can
         // otherwise flatten one half of the scoop during an inverted split.
         const up=gusset?centres[0].clone().sub(centres[14]).normalize():null;
-        function tension() {
+        function tension(zone) {
             for(let j=0;j<rows;j++) {
+                if(zone && !zone[j]) continue;
                 const row=cloth[j];
                 if(width) {
                     const tangent=centres[Math.min(rows-1,j+2)].clone().sub(centres[Math.max(0,j-2)]);
@@ -309,6 +311,12 @@ export function fitWine(pattern,vertices) {
                             p.sub(row[mid]).multiplyScalar(f).add(row[mid]);
                         }
                     }
+                    // A folded ribbon can retain its arc length while both
+                    // edges collapse onto each other. Keep the centre fixed.
+                    if (grid[j][mid].tuck>.98 && row[0].distanceTo(row[cols-1])<width*1.25) {
+                        for (let i=0;i<cols;i++)
+                            row[i].copy(row[mid]).addScaledVector(across,width*(i-mid)/mid);
+                    }
                 }
             }
         }
@@ -326,6 +334,36 @@ export function fitWine(pattern,vertices) {
             for (let j=0;j<rows;j++) for (const p of cloth[j]) separate(p,lifts[j]-.4);
         }
         if (gusset || width) tension();
+        if (gusset) {
+            // Relax along the grain between the rear string and front panel.
+            // Keep each cross section taut, using the pelvis as its width axis.
+            const zone=grid.map(row=>{
+                const {y,z}=row[midCol].rest;
+                return smooth(-68,-40,z)*(1-smooth(809,860,y));
+            });
+            for(let pass=0;pass<32;pass++){
+                const next=cloth.slice();
+                for(let j=1;j<rows-1;j++){
+                    if(!zone[j]) continue;
+                    const row=cloth[j], half=grid[j][midCol].half;
+                    const mid=row[midCol].clone().lerp(tmp.addVectors(row[0],row[cols-1]).multiplyScalar(.5),.5);
+                    const normal=across.clone().cross(tmp.subVectors(cloth[j+1][midCol],cloth[j-1][midCol])).normalize();
+                    next[j]=row.map((p,i)=>{
+                        const q=p.clone().lerp(tmp.addVectors(cloth[j-1][i],cloth[j+1][i]).multiplyScalar(.5),.72*zone[j]);
+                        q.lerp(tmp.copy(mid).addScaledVector(across,half*(i/midCol-1)),.09*zone[j]);
+                        // Let the last pass soften individual triangle contacts.
+                        if(pass===31) q.lerp(p,.5);
+                        const contact=q.clone();
+                        separate(contact,pass===31?3.2:3.8);
+                        const shift=contact.sub(q);
+                        q.addScaledVector(shift,.7).addScaledVector(normal,.65*shift.length()*zone[j]);
+                        return q;
+                    });
+                }
+                cloth=next;
+                tension(zone);
+            }
+        }
         const outer = cloth.flat();
         positions.push(...outer);
         const inside=start+outer.length;

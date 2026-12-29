@@ -76,9 +76,15 @@ Das ist eine formale Mindestabsicherung, kein Ersatz für die inhaltliche Überp
 
 
 
+## Offene Rückfragen
+
+Direkt im Abschnitt der Variante eine Zeile wie `Rückfrage [KNIE, FUSS] Welche Bewegung ist gemeint?` eintragen. Der Entwurf übernimmt sie in `conflicts`. Solange die Zeile in der Beschreibung steht, bleibt die Prüfung gesperrt, auch wenn der lokale Plan sie auslässt oder als gelöst einstuft. Nach der Antwort die bestätigte Stellung an den betreffenden IDs dokumentieren und den Plan mit der Nutzerantwort als Quelle erneuern.
+
 ## Abnahme und Freigabe
 
 Je Ausführung `candidate.json`: `footwear`, `equipmentGeometryId`, `modelSha256` (GLB SHA-256, kleingeschrieben), `pose` (vollständiger Frame-Eintrag inklusive Gelenkanpassungen). `checks.json`: `footwear`, `equipmentGeometryId`, `modelSha256`, `preflightSha256`, `targetsSha256`, `candidateSha256` (je `documentHash` aus preflight.mjs über das geparste JSON; den exakten Plan nicht umsortieren/ändern).
+
+Für `bodyCheckPassed` die [Körperprüfung mit separater Sichtkontrolle der Beugefalten](README.md#beugefalten-und-körperkollisionen) dokumentieren. Ungeprüfte Falten gelten als offen.
 
 Pflichtfelder: `depthCheckPassed`, `violations: []`, `contacts` (pro geplantem Polepatch genau ein sichtbarer Mesh-/Region-/Rollenbefund mit `status: "ok"` und Kontaktspalt), `bodyCheckPassed`, `jointCheckPassed`, `equipmentCheckPassed`, `exportCheckPassed`; jede Prüfung mit Messbericht belegen. `views[]` enthält `{view,status,evidence}` mit Fundstelle der tatsächlich betrachteten Exportansicht. Je Ziel-ID in `results[]` ein Eintrag `{id,status,actual,evidence,views}` (tatsächlicher numerischer Wert bzw. erwarteter Text/Bool für qualitative Prüfungen). Bei P0/P1 müssen Status, Istwert und alle geforderten Ansichten passen. Bei gerichteten Landmarkenmetriken zusätzlich `landmarks` aus dem geladenen Export im selben Bezugssystem wie vor IK; der Code rechnet den Istwert unabhängig nach. `unknown`/`fail`, fehlendes Ziel oder nachträglich veränderte Zielakte sperren.
 

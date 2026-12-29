@@ -181,3 +181,15 @@ test('Vor der IK werden gerichtete Landmarken gemessen, nicht nur Sollwerte übe
     assert.ok(check(f).errors.some(e=>e.includes('proposed directed landmarks outside target interval')));
     t.proposal.landmarks.knee=[1,1,0];assert.ok(check(f).specified,check(f).errors.join('\n'));
 });
+
+test('Offene Rückfragen in der Beschreibung sperren auch einen lokal geschlossenen Plan',()=>{
+    const question='Rückfrage [KNIE] Welche Seite liegt an?';
+    const spec=getSpecification('probe','### probe - Probe\n- **KNIE** - Kontakt\n'+question);
+    assert.deepEqual(makeDraft(spec).conflicts,[{state:'open',question}]);
+    for(const mode of ['bare','classic','overknee']){
+        const f=fixture(mode);
+        f.spec.questions=spec.questions;
+        f.plan.conflicts=[{state:'resolved',reason:'Local assumption'}];
+        assert.ok(check(f).errors.some(e=>e.includes(question)));
+    }
+});
