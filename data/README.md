@@ -84,3 +84,30 @@ Prüfergebnisse je Schuhvariante mit dem Plan und dem geprüften Export abgleich
 node tools/preflight.mjs --accept <preflight.json> <targets.json> <candidate.json> <checks.json>
 node tools/preflight.mjs --release <release.json>
 ```
+
+## Gemeinsames Rig
+
+Vor der Anpassung von Griffen und Kleidung im Projektstamm ausführen. Jeder Blender-Aufruf beginnt mit der unveränderten Rigify-Vorlage.
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 assets/models/blender/RigifyBase.blend -P assets/models/blender/audit_rig.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 assets/models/blender/RigifyBase.blend -P assets/models/blender/build-gallery.py -- --rig-audit
+node tools/motion-audit.mjs --strict
+```
+
+1. [Steuerung](../assets/models/blender/rig_controls.py) und [Grenzwerte](../assets/models/blender/limits.json) sind gemeinsam. Bei frei wählbarer Ellenbogenebene `free_reach` mit der Richtung im Brustkorb verwenden. Mit `shoulder_rotation` das Schlüsselbein vor dem Oberarm stellen. Bei festen Griffen zuerst die Schulter ausrichten, dann die Reichweite und Beugeebene neu lösen. `distribute_turn` verteilt die Drehung zwischen Hüfte und Brustkorb. Bestehende Griffposen behalten ihre expliziten Steuerwinkel und durchlaufen dieselben Prüfungen.
+2. [Stützknochen](../assets/models/blender/rig_supports.py) folgen der halben Relativdrehung an Knie, Ellenbogen, Schulter und Hüfte. Die Gewichte am Gelenk, Schultergürtel und Becken werden einmal in Ruhe verteilt. Für sämtliche Frames gilt dieselbe Bindung. Keine Korrektur pro Pose, keine Verschiebung von Hautpunkten zur Pole. Neue Bewegungsfälle gehören in `motion_cases`.
+3. Der erste Lauf prüft isolierte Bewegungen ohne Kontakte, Formschlüssel oder Kleidung. Der zweite exportiert alle Galeriestellungen samt vorhandenen Steuerungen ohne Formschlüssel mit und ohne Stützknochen. Der Vergleich prüft auch die Transformationen der ursprünglichen Knochen. Die Galerieauswertung umfasst alle drei Schuhvarianten.
+4. `.scratch/motions/report.md` fasst die Ergebnisse zusammen. `report.json` enthält die isolierten Fälle in Blender, mit Volumenerhalt und im Webexport. `gallery.json` enthält die Galeriebefunde. Nach Änderungen beide Blender-Läufe wiederholen. Ohne `--strict` gelten die grundlegenden Regressionstests. Mit `--strict` sperrt jeder Gelenk- oder Hautbefund im gemeinsamen Web-Rig die Freigabe. Die zusätzliche Kollisionsprüfung zählt neue Dreiecksschnitte gegenüber der Neutralstellung, gruppiert nach Knochenpaar. Sie umfasst auch tiefe Beugefalten und Kontakte zwischen verschiedenen Gliedmaßen. Ein unauffälliger Kantenverlauf allein genügt nicht. Bei freien Vorwärtsbewegungen richtet `free_reach` die Ellenbogenebene zur Sagittalebene aus. Die Tests prüfen, ob Hände oder Unterarme einander schneiden. Auffälligkeiten am Original und beim Export getrennt untersuchen. Rücken-, Seiten- und Draufsicht einschließlich der Silhouette prüfen.
+5. Erst nach bestandener Prüfung den zweiten Blender-Aufruf mit `--shared-rig` anstelle von `--rig-audit` ausführen. Dieser Export prüft alle Varianten ohne Bestandsausnahme vor dem Ersetzen der Webdatei. Anschließend Kontakte, Kleidung und Schuhe prüfen. Der bisherige Export ohne Zusatzoption dient der Reproduktion der bestehenden Galerie.
+
+## Bewegungsgrenzen und Hautbindung
+
+Für freie seitliche Armbewegungen in Blender `free_arm` verwenden. Die Hebung folgt der Oberarmrichtung relativ zum Brustkorb. Bei festen Griffen das Schlüsselbein vor der Lösung für den Ellenbogen ausrichten, damit der Griff erhalten bleibt. Die Haut über dem Deltamuskel wird für seitliche freie Armhaltungen mit einem breiteren Gewichtsübergang berechnet. Die GLB speichert die Differenz zur gemeinsamen Bindung als Formschlüssel.
+
+- Vor dem Stellen der Gliedmaßen lehnt `limb` fehlende Beugeebenen sowie Beugungen über 145° am Knie und 155° am Ellenbogen ab.
+- [Gelenkprüfung](../tools/anatomy.mjs) misst relativ zur Neutralstellung und getrennt nach Körperseite. Die gespeicherten Drehungen der Steuerknochen rekonstruieren die Beugeebene unabhängig von der Rollverteilung der Hautknochen. Knierotation hängt von der Beugung ab, Schulterhebung von der Armhöhe. Winkel sind technische Grenzen des Rigs. Auffälligkeiten an stark gebeugten oder gespreizten Gelenken im Steuerrig nachprüfen.
+- Hautprüfung auf gültige Knochengewichte, lokale Stauchung und Dehnung, Flächenverlust sowie neu entstandene scharfe Falten. Sie erfasst die Körperregionen der großen Gelenke. Kanten unter 6 mm und Dreiecke unter 4 mm² bleiben bei der Formmessung außen vor. Die separate Kollisionsprüfung bleibt erforderlich. Ein Befund in einer Beugefalte muss am Mesh beurteilt werden.
+- Die Konturprüfung misst vom Gelenkzentrum zur Haut. Ab 30° Beugung prüft sie die Breite und den äußeren Bogen von Knie und Ellenbogen. Am Schultergelenk prüft sie zusätzlich fünf Richtungen im äußeren Bogen zwischen Schlüsselbein und Oberarm. Die Faltenprüfung schließt den Übergang von der Achsel zur Brust ein. Am Oberarm misst sie den schmalsten von vier Querschnitten auf Höhe des Deltamuskels. Die Grenzwerte in Millimetern gelten für dieses Modell. Bei Änderungen die Silhouette auch von oben, seitlich und von hinten vergleichen.
+- `node tools/anatomy.mjs` prüft die Galerie barfuß, mit Heels und mit Overknees. `--json` liefert Messwert, Grenzen und bei Dreiecks- und Kantenbefunden Mesh und Vertexindizes. Exitcode 1 sperrt die Freigabe. Bei Konflikten Gelenkstellung und Bindung getrennt prüfen, bei unklarer Zielhaltung nachfragen.
+- Der lokale Blender-Build vergleicht problematische Bestandsframes mit der vorhandenen GLB. Nur unveränderte Bestandsgeometrie darf mit Befunden weitergeführt werden. Neue und geänderte Frames mit Befunden blockieren das Ersetzen der GLB. Die Freigabe über `preflight.mjs --release` prüft alle drei Varianten der einzureichenden Pose ohne Bestandsausnahme.

@@ -342,7 +342,7 @@ export function validateFootwearRelease(runs,spec){
     return {approved:errors.length===0,errors};
 }
 
-function cli([first,second,third,fourth,fifth]){
+async function cli([first,second,third,fourth,fifth]){
     const json=path=>JSON.parse(readFileSync(path,'utf8'));
     const print=result=>{if(!result.approved){console.error(result.errors.join('\n'));process.exitCode=1;}else console.log('Recorded evidence structurally approved; inspect actual evidence before publication.');};
     if(first==='--accept'){
@@ -355,6 +355,16 @@ function cli([first,second,third,fourth,fifth]){
         const model=input.modelPath?readFileSync(resolve(root,input.modelPath)):readFileSync(new URL('../assets/models/RealisticFemale.glb',import.meta.url));
         const exportedHash=createHash('sha256').update(model).digest('hex');
         if(runs.some(r=>r.candidate.modelSha256!==exportedHash)){result.approved=false;result.errors.push('Release: model file differs from reviewed export');}
+        if(result.approved){
+            const {reviewer}=await import('./anatomy.mjs');
+            const audit=await reviewer(input.modelPath?resolve(root,input.modelPath):undefined);
+            for(const {candidate} of runs){
+                const {joints,skin}=audit.inspect(candidate.pose,candidate.footwear);
+                for(const f of [...joints,...skin])
+                    result.errors.push('Release: '+candidate.footwear+' '+f.key+' '+f.value+' outside ['+f.min+', '+f.max+']');
+            }
+            result.approved=result.errors.length===0;
+        }
         print(result);return;
     }
     if(first==='--init'){
@@ -374,5 +384,5 @@ function cli([first,second,third,fourth,fifth]){
         process.exitCode=1;
     }else console.log('Preflight specified. Verify the documented evidence and feasibility before IK; no pose approval yet.');
 }
-if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)cli(process.argv.slice(2));
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)await cli(process.argv.slice(2));
 

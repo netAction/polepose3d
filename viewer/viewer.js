@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createCharacter, modelUrl } from '../assets/models/character.js?hangHands';
+import { createCharacter, modelUrl } from '../assets/models/character.js?spinShoulders';
 import { createStage, stageHeight } from '../assets/stage.js';
 import { fullPoses } from '../data/poses.js?outsideHang';
 import { setupLooks } from './looks.js?silver';

@@ -3,11 +3,12 @@ import { dressForm } from './tailor.js';
 import { polewear, cuts } from './polewear.js?gigiFold';
 import { wineSuit } from './wine.js?wineGusset';
 
-export const modelUrl = new URL('./RealisticFemale.glb?hangHands', import.meta.url);
+export const modelUrl = new URL('./RealisticFemale.glb?spinShoulders', import.meta.url);
 
 // The corrective shape is sculpted in posed space. Its bind-space normals
 // can point inwards after skinning. Rebuild them once before GPU upload.
 function correctiveNormals(meshes,name) {
+    const minY=/^Arm contour 1[34]$/.test(name) ? .30 : .76;
     const lowerBody=name==='Flexion binding';
     const V=THREE.Vector3, shared=new Map(), updates=[];
     for (const mesh of meshes) {
@@ -18,7 +19,7 @@ function correctiveNormals(meshes,name) {
         const vertices=[];
         for (let i=0;i<position.count;i++) {
             const y=position.getY(i);
-            if (lowerBody ? y<.20 || y>1.24 : y<.76 || y>1.46) continue;
+            if (lowerBody ? y<.20 || y>1.24 : y<minY || y>1.46) continue;
             const key=new V().fromBufferAttribute(position,i).toArray().join('/');
             if (!shared.has(key)) shared.set(key,{p:mesh.getVertexPosition(i,new V()),sum:new V()});
             const vertex=vertices[i]=shared.get(key);

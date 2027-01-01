@@ -8,13 +8,12 @@ if Path(bpy.data.filepath).resolve() != src / 'RigifyBase.blend':
     raise ValueError(f"Load {src / 'RigifyBase.blend'}")
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(src))
-from rig_controls import centre, rig, body, scene, pb, V, X, Y, Z, I, R, align, torso, limb, fk, update, move_abs
+from rig_controls import centre, rig, body, scene, pb, V, X, Y, Z, I, R, align, torso, limb, fk, update, move_abs, rotation, hinge_frames, export_character, shoulder_rotation
 
 # Coordinates in viewer millimetres. Convert to Blender at the rig boundary.
 def web(p): return V((p[0],-p[2],p[1]))
 def point(k): return pb['DEF-'+k].head * 1000
 def xyz(p): return tuple(round(v,1) for v in (p.x,p.z,-p.y))
-def rotation(k): return pb[k].matrix.to_3x3() @ pb[k].bone.matrix_local.to_3x3().inverted()
 
 digits = [f'{d}.0{i}' for d in ('thumb','f_index','f_middle','f_ring','f_pinky') for i in range(1,4)]
 lumbar=['tweak_spine.001','tweak_spine.002','tweak_spine.003']
@@ -268,9 +267,21 @@ def fireman():
     arm('L',1747,(48,-65),(-5,1516,-65),roll=42,grip=tilted_grip)
     arm('R',1960,(-.63,-.78),(-400,1800,-200))
 
+lateral_reaches={}
+
+def free_arm(side,upper,lower):
+    # Raise the clavicle with the arm in chest space. Only use this for
+    # free reaches. For a fixed grip solve the clavicle before the wrist.
+    chest=rotation('chest')
+    if abs((chest @ X).dot(upper.normalized()))>.92:
+        lateral_reaches.setdefault(gallery_frame,set()).add(side)
+    move_abs('shoulder.'+side,chest @ shoulder_rotation(side,chest.inverted() @ upper))
+    update()
+    limb(side,True,upper,lower)
+
 def cross_arms():
     for s,sign in [('L',1),('R',-1)]:
-        limb(s,True,web((sign*250,0,12)),web((sign*238,-3,19)))
+        free_arm(s,web((sign*250,0,12)),web((sign*238,-3,19)))
 
 def crucifix(invert=False):
     start((-8,1250,-119),(1,0,.08),(0,1,-.41),(1,0,0),(0,1,-.35))
@@ -321,7 +332,7 @@ def chair():
     round_back((11,18,8))
     leg('L',(215,-23,335),(5,-375,-10))
     leg('R',(185,-32,355),(-5,-375,-12))
-    move_abs('shoulder.R',rotation('chest') @ R(Z,38) @ R(Y,-13))
+    move_abs('shoulder.R',rotation('chest') @ R(Z,48) @ R(Y,9))
     move_abs('shoulder.L',rotation('chest') @ R(Z,3) @ R(Y,-38) @ R(pb['DEF-shoulder.L'].bone.matrix_local.to_3x3() @ Y,-21))
     update()
     # Tip the closed grip around the middle knuckle so the forearm can
@@ -333,36 +344,43 @@ def chair():
         tilt=R(R(Z,30) @ palm.cross(Z).normalized(),12)
         pivot=Z*33
         return tilt @ (target-pivot)+pivot+palm.normalized()*3,tilt @ rot
-    arm('L',None,(-2,-78),(80,1690,-211),roll=-35,grip=chair_grip,elbow_angle=10)
-    arm('R',1290,(-51,66),(-295,1270,260),roll=5)
+    arm('L',None,(-2,-78),(80,1690,-211),roll=-37,grip=chair_grip,elbow_angle=10)
+    arm('R',1290,(-51,66),(-303,1275,178),roll=55)
 
 def front_hook():
     # Wrap the inside knee around the pole. Both shins share a horizontal plane.
-    start((-264.92631,1160,-76.64222),(0.52061,0,0.85379),(.10,1,-.28),(1,-.1,.12),(.20,1,-.20),(27,1))
-    leg('L',(285.34951,-261.67,107.98216),(52.23663,0,-376.50941))
-    horiz_leg('R',(-56.85844,-487.63215),xyz(point('shin.L'))[1],(-690.76517,-187.99861))
+    start((-264.92631,1160,-76.64222),(0.52061,0,0.85379),(0,1,-.05),(1,-.1,.20),(.20,1,-.20),(27,1))
+    # Reorient the rig base, retaining pelvis and chest in world space.
+    hip,chest=rotation('hips'),rotation('chest')
+    move_abs('root',R(Y,19) @ R(X,-13) @ rotation('root'))
+    update()
+    move_abs('hips',hip)
+    move_abs('chest',chest)
+    update()
+    move_abs('neck',chest)
+    move_abs('head',chest)
+    update()
+    pb['root'].location+=web((-264.92631,1160,-76.64222))*.001-centre()
+    update()
+    leg('L',(285.34951,-261.67,107.98216),(51,0,-376.50941))
+    horiz_leg('R',(-130,-535),xyz(point('shin.L'))[1],(-690.76517,-187.99861))
     # Tilt the upper grip about the middle knuckle, preserving the thumb-up wrap.
     def high_grip(target,rot):
         target.z=0
         palm=rot @ (template['hand_fk'] @ (pb['f_middle.01.L'].bone.head_local-pb['hand_fk.L'].bone.head_local))
         palm.z=0
-        tilt=R(R(Z,42) @ palm.cross(Z).normalized(),9)
+        tilt=R(R(Z,-23) @ palm.cross(Z).normalized(),10)
         pivot=Z*33
         wrist=tilt @ (target-pivot)+pivot+target.normalized()+palm.normalized()*4
         return wrist,tilt @ rot
     # Protract the right shoulder and share the grip rotation with the forearm.
-    move_abs('shoulder.R',rotation('chest') @ R(Z,13) @ R(Y,1))
+    move_abs('shoulder.R',rotation('chest') @ R(Z,47) @ R(Y,13))
     update()
-    move_abs('shoulder.L',rotation('chest') @ R(Y,-40))
+    move_abs('shoulder.L',rotation('chest') @ R(Z,-10) @ R(Y,-39))
     update()
-    arm('L',None,(-.1,-1),(80,1800,230),roll=10,grip=high_grip,elbow_angle=2.4)
-    arm('R',1570,(-1,.74),(-520,1650,410),roll=49)
-    # Keep elbow flexion in the hinge plane and distribute pronation
-    # towards the wrist without moving the fingers or elbow centre.
-    for name,degrees in zip(arm_tweaks('R'),(-50,-38,0,23)):
-        pb[name].matrix_basis=R(Y,degrees).to_4x4()
-    update()
-    for side,roll,turn in [('L',20,9),('R',-50,-9)]:
+    arm('L',None,(.06,-1),(49,1668,-81),roll=-80,grip=high_grip,elbow_angle=2.4)
+    arm('R',1610,(-1,.74),(-355,1555,220),roll=54)
+    for side,roll,turn in [('L',20,9),('R',-33,-12)]:
         shin='shin_fk.'+side
         foot='foot_fk.'+side
         axis=(point('foot.'+side)-point('shin.'+side)).normalized()
@@ -501,7 +519,7 @@ adjustments={
     8:{'L':(0,-23,0,0,0)},
     10:{'L':(-5,26,0,-39,0),'R':(0,-53,0,-13,0)},
     13:{'L':(9,-26,0,0,0)},
-    14:{'L':(0,-20,0,0,0),'R':(0,0,0,3,-4)},
+    14:{'L':(0,-15,0,49,-6),'R':(0,-49,0,0,16)},
     16:{'L':(0,32,0,0,0),'R':(0,18,0,53,0)},
     21:{'L':(0,30,0,34,18),'R':(0,0,-9,-49,-16)},
     20:{'L':(-5,52,3,-44,0),'R':(0,-58,0,-13,0)},
@@ -523,10 +541,39 @@ gallery = [
 ]
 scene.frame_end = 3 + len(gallery)
 for i,(title,fn) in enumerate(gallery,4):
+    gallery_frame=i
     fn()
     for s,angles in adjustments.get(i,{}).items(): arm_balance(s,*angles)
     record(i)
     scene.timeline_markers.new(title,frame=i)
+
+def publish(shared):
+    import subprocess, tempfile
+    project=src.parents[2]
+    destination=src.parent/'RealisticFemale.glb'
+    with tempfile.TemporaryDirectory(dir=src.parent) as temp:
+        candidate=Path(temp)/destination.name
+        export_character(candidate)
+        command=['node',str(project/'tools/anatomy.mjs'),'--shared' if shared else '--stage',str(candidate)]
+        if not shared and destination.exists(): command.append(str(destination))
+        subprocess.run(command,check=True,cwd=project)
+        candidate.replace(destination)
+    if '--save-blend' in sys.argv:
+        bpy.ops.wm.save_as_mainfile(filepath=str(src/'RealisticFemale.blend'),compress=True)
+
+if '--rig-audit' in sys.argv or '--shared-rig' in sys.argv:
+    out=src.parents[2]/'.scratch'/'motions'
+    out.mkdir(parents=True,exist_ok=True)
+    from rig_supports import add_supports
+    for k in controls: pb[k].scale=(1,1,1)
+    rig['hingeFrames']=hinge_frames()
+    if '--rig-audit' in sys.argv: export_character(out/'gallery.glb')
+    add_supports()
+    if '--rig-audit' in sys.argv:
+        export_character(out/'supported.glb')
+    else:
+        publish(shared=True)
+    sys.exit(0)
 
 # Correct the rest mesh's pronounced lumbar hollow locally, leaving the
 # pelvis, chest, arm weights and the neutral gallery frames unchanged.
@@ -544,6 +591,39 @@ def sample_shape(key,frame,strength=1):
     for i,value in [(frame-1,0),(frame,strength),(frame+1,0)]:
         key.value=value
         key.keyframe_insert('value',frame=i)
+def bind_deltoids(frame,sides):
+    # glTF uses fixed weights. Bake just the change of skinning matrix
+    # for lateral reaches. Do not edit the shared weights of other poses.
+    scene.frame_set(frame)
+    key=body.shape_key_add(name=f'Arm contour {frame}',from_mix=False)
+    matrices={g.index:pb[g.name].matrix @ pb[g.name].bone.matrix_local.inverted()
+              for g in body.vertex_groups if g.name.startswith('DEF-') and g.name in pb}
+    # Spread the change of influence across the outer deltoid, conserving
+    # the combined clavicle/humerus weight and leaving other groups alone.
+    for side in sorted(sides):
+        sign=1 if side=='L' else -1
+        shoulder,arm=[body.vertex_groups['DEF-'+k+'.'+side] for k in ('shoulder','upper_arm')]
+        for v in body.data.vertices:
+            x,y,z=v.co
+            x*=sign
+            if not (.115<x<.26 and 1.21<z<1.38): continue
+            weights={g.group:g.weight for g in v.groups}
+            a,b=weights.get(shoulder.index,0),weights.get(arm.index,0)
+            if a+b<.65: continue
+            fade=smooth((x-.125)/.045)*smooth((z-1.23)/.055)*smooth((.083-abs(y))/.042)
+            t=smooth(.5+((x-.195)*.72-(z-1.338)*.69)/.165)
+            w=b+fade*((a+b)*t-b)
+            if not fade: continue
+            influences=sorted(((weight,i) for i,weight in weights.items() if i in matrices),reverse=True)[:4]
+            skin=sum((matrices[i]*weight for weight,i in influences),Matrix.Identity(4)*0)
+            skin*=1/sum(weight for weight,i in influences)
+            delta=(matrices[arm.index] @ v.co - matrices[shoulder.index] @ v.co)*(w-b)
+            key.data[v.index].co+=skin.to_3x3().inverted() @ delta
+    sample_shape(key,frame)
+
+for frame,sides in lateral_reaches.items():
+    bind_deltoids(frame,sides)
+
 # Adjacent poses share one shape key. Key each sample only once.
 for frame,value in [(9,0),(10,.63),(11,1),(12,0),(13,.48),(14,0)]:
     back.value=value
@@ -665,6 +745,187 @@ hook_shoulder()
 
 # Relax the axillary fold in posed space. Return displacements to bind
 # space so the body and fitted garments share the same shoulder contour.
+def relax_binding(key,matrices):
+    # Reconstruct local rest edges in the blended bone frame near folds.
+    # Keep unaffected vertices anchored and do not use the pole as a target.
+    import numpy as np
+    rest=np.array([v.co[:] for v in body.data.vertices])
+    body.data.calc_loop_triangles()
+    tri=np.array([t.vertices[:] for t in body.data.loop_triangles])
+    edges=np.unique(np.sort(np.vstack([tri[:,[0,1]],tri[:,[1,2]],tri[:,[2,0]]]),axis=1),axis=0)
+    x,y,z=rest.T
+    zone=((z>.14)&(z<.82)&(abs(x)<.20))|((z>.7)&(z<.99)&(abs(x)<.21))|((z>1.04)&(z<1.44)&(abs(x)<.27))|((z>.98)&(z<1.14)&(x<-.175))
+    edges=edges[zone[edges].any(axis=1)]
+    ids,links=np.unique(edges.ravel(),return_inverse=True)
+    i,j=links.reshape(-1,2).T
+    weights=[]
+    for n in ids:
+        v=body.data.vertices[int(n)]
+        groups=sorted([(g.weight,g.group) for g in v.groups if g.group in matrices],reverse=True)[:4]
+        weights.append(sum(np.array(matrices[g])*w for w,g in groups)/sum(w for w,g in groups))
+    skin=np.array(weights)
+    m=skin[:,:3,:3]
+    p=np.array([key.data[int(n)].co[:] for n in ids])
+    start=np.einsum('ijk,ik->ij',m,p)+skin[:,:3,3]
+    d=rest[ids[i]]-rest[ids[j]]
+    length=np.linalg.norm(d,axis=1)
+    u,_,v=np.linalg.svd(m)
+    rotation=u@v
+    target=np.einsum('ijk,ik->ij',(rotation[i]+rotation[j])*.5,d)
+    ratio=np.linalg.norm(start[i]-start[j],axis=1)/length
+    bad=(ratio<.58)|(ratio>1.85)|(np.sum((start[i]-start[j])*target,axis=1)<0)
+    fade=np.zeros(len(ids))
+    fade[i[bad]]=fade[j[bad]]=1
+    for _ in range(4):
+        spread=np.maximum(fade[i],fade[j])*.87
+        np.maximum.at(fade,i,spread)
+        np.maximum.at(fade,j,spread)
+    # Only relax the folds here. Keep the shafts for the continuous blend below.
+    fade[~zone[ids]|((z[ids]>=.56)&(z[ids]<=.70))|(z[ids]<=.34)]=0
+    fade[(z[ids]<.56)&(x[ids]>0)]*=.45
+    fade[(z[ids]>1.03)&(x[ids]<0)]*=.18
+    fade[(z[ids]>.70)&(z[ids]<1)&(y[ids]>.04)]*=.19
+    fade[(z[ids]>1.28)&(z[ids]<1.36)&(y[ids]<-.015)&(abs(x[ids])<.145)]=0
+    w=1/length**1.5
+    degree=np.bincount(links,weights=np.repeat(w,2))
+    def restore(current):
+        # Estimate the missing support along both rigid links of the hinge.
+        change=np.zeros_like(current)
+        for side,arm in [('L',False),('R',False),('R',True),('L',True)]:
+            names=('upper_arm','forearm','hand') if arm else ('thigh','shin','foot')
+            a,b,c=[np.array(point(k+'.'+side))*.001 for k in names]
+            u,v=a-b,c-b
+            u/=np.linalg.norm(u)
+            v/=np.linalg.norm(v)
+            r=current-b
+            du,dv=r@u,r@v
+            # Smooth maximum avoids a discontinuity across the bisector.
+            alpha=np.clip(.5+(du-dv)/.085,0,1)
+            radial=r-np.maximum(du,0)[:,None]*alpha[:,None]*u-np.maximum(dv,0)[:,None]*(1-alpha[:,None])*v
+            dist=np.maximum(1e-8,np.linalg.norm(radial,axis=1))
+            if not arm:
+                area=((x[ids]<0) if side=='R' else (x[ids]>0))&(z[ids]<.56)
+                radius=.05
+            elif side=='R':
+                area=(x[ids]<-.18)&(z[ids]<1.22)&(z[ids]>.98)
+                radius=.035
+            else:
+                area=(x[ids]>.125)&(z[ids]>1.09)&(z[ids]<1.38)
+                radius=.039
+            taper=np.clip((.115-np.maximum(du,dv))/.05,0,1)
+            if arm and side=='L': taper=np.clip((du-.092)/.07,0,1)*np.clip((.25-du)/.06,0,1)
+            amount=area*taper*np.clip(radius-dist,0,.022)*np.clip((dist-.009)/.012,0,1)
+            if not arm or side=='R':
+                amount*=np.clip((.04-np.minimum(du,dv))/.034,0,1)
+                outside=-(u+v)/np.linalg.norm(u+v)
+                # The hinge must stay behind the outer surface as it bends.
+                across=np.linalg.norm(r-np.outer(r@outside,outside),axis=1)
+                blend=np.clip(1-(across/(.069 if arm else .089))**2,0,1)
+                gap=np.clip((.032 if arm else .044)-r@outside,0,.045)
+                front=np.clip(1+(r@outside)/.035,0,1)
+                change+=np.outer(blend*gap*area*front*(.45 if arm else .78),outside)
+            if arm:
+                # Taper from deltoid into shaft. Avoid the axillary crease.
+                reach=np.linalg.norm(a-b)-du
+                dome=np.clip((.175-reach)/.14,0,1)*np.clip((reach+.015)/.052,0,1)
+                surface=np.clip((abs(x[ids])-.153)/.038,0,1)*np.clip((z[ids]-1.12)/.05,0,1)
+                shoulder=np.clip(.053-dist,0,.026)*surface*dome*(.45 if side=='L' else 1)
+                amount=np.maximum(amount,shoulder*(x[ids]>0 if side=='L' else x[ids]<0))
+            change+=radial*(amount/dist)[:,None]
+        for _ in range(9):
+            edge=(change[j]-change[i])*w[:,None]
+            step=np.zeros_like(change)
+            np.add.at(step,i,edge)
+            np.add.at(step,j,-edge)
+            change+=.42*step/degree[:,None]
+        # Leave loaded surface points in place at the knee hook.
+        contact=(z[ids]<.56)&(x[ids]>0)
+        change[contact]*=np.clip((np.linalg.norm(current[contact,:2],axis=1)-.047)/.05,0,1)[:,None]
+        return change*zone[ids,None]*1.24
+    current=start.copy()
+    for step_index in range(36):
+        if step_index==22: current+=restore(current)
+        edges_now=current[i]-current[j]
+        size=np.maximum(np.linalg.norm(edges_now,axis=1),1.e-9)
+        ratio=size/length
+        strain=np.clip(ratio,.47,1.9)/ratio-1
+        correction=edges_now*((strain-(.36 if step_index<24 else 0))*w)[:,None]
+        step=np.zeros_like(current)
+        np.add.at(step,i,correction)
+        np.add.at(step,j,-correction)
+        current+=.78*step*(fade/degree)[:,None]
+    # Curvature fairing. Keep joint contact patches and garment anchors fixed.
+    def ramp(v):
+        t=np.clip(v,0,1)
+        return t*t*(3-2*t)
+    xx,yy,zz=rest[ids].T
+    # Blend back to the original binding continuously along the shafts.
+    leg_weight=ramp((zz-.23)/.092)*ramp((.77-zz)/.07)
+    movable=ramp((np.linalg.norm(current[:,:2],axis=1)-.047)/.065)
+    def lap(pos):
+        edge=(pos[j]-pos[i])*w[:,None]
+        step=np.zeros_like(pos)
+        np.add.at(step,i,edge)
+        np.add.at(step,j,-edge)
+        return step/degree[:,None]
+    delta=current-start
+    smooth=delta.copy()
+    for _ in range(13):
+        smooth+=.52*lap(smooth)
+    weight=leg_weight*movable*ramp((abs(zz-.45)-.035)/.075)
+    current+=(smooth-delta)*weight[:,None]
+    shoulder=ramp((abs(xx)-.126)/.055)*ramp((zz-1.08)/.07)*ramp((1.41-zz)/.07)
+    for _ in range(18):
+        current-=.35*lap(lap(current))*(movable*(leg_weight*.9+shoulder)*zone[ids])[:,None]
+    # Support the deltoid at the joint centre and along the shoulder blade.
+    chest=(pb['chest'].matrix @ pb['chest'].bone.matrix_local.inverted()).to_3x3()
+    up=np.array(chest @ Z)
+    for side in ('L','R'):
+        joint=np.array(point('upper_arm.'+side))*.001
+        clav=joint-np.array(pb['DEF-shoulder.'+side].head)
+        upper=np.array(point('forearm.'+side))*.001-joint
+        axis=clav/np.linalg.norm(clav)-upper/np.linalg.norm(upper)
+        axis/=np.linalg.norm(axis)
+        r=current-joint
+        h=r@axis
+        width=np.linalg.norm(r-np.outer(h,axis),axis=1)
+        dome=np.exp(-(width/.088)**2)*ramp((h+.048)/.05)
+        dome*=ramp((zz-1.11)/.11)*ramp((abs(xx)-.055)/.06)
+        current+=np.outer(dome*(.030 if side=='L' else .020),axis)
+        # Fill the transition from the shoulder blade to the lifted arm.
+        toward=clav/np.linalg.norm(clav)
+        along=r@toward
+        height=r@up
+        cap=np.exp(-((along+.032)/.088)**2)*np.exp(-((r@np.cross(up,toward))/.072)**2)
+        cap*=ramp((height+.016)/.05)*ramp((zz-1.18)/.06)*ramp((abs(xx)-.061)/.076)*(1-.55*ramp((-yy-.016)/.04))
+        current+=np.outer(cap*(.014 if scene.frame_current==13 else .020),up)
+    # Blend the posterior armpit into the back.
+    crease=np.linalg.norm((rest[ids]-np.array([-.138,-.022,1.213]))/[.076,.125,.082],axis=1)
+    for _ in range(24):
+        current+=.48*lap(current)*(ramp(1.35-crease))[:,None]
+    for _ in range(16):
+        edge=current[i]-current[j]
+        ratio=np.maximum(np.linalg.norm(edge,axis=1)/length,1e-8)
+        fix=edge*((np.clip(ratio,.44,2)/ratio-1)*w)[:,None]
+        step=np.zeros_like(current)
+        np.add.at(step,i,fix)
+        np.add.at(step,j,-fix)
+        current+=.74*step*(zone[ids]*movable/degree)[:,None]
+    # Retain the local rest-edge directions through the armpit.
+    for _ in range(25):
+        edge=(current[j]-current[i]+target*.61)*w[:,None]
+        step=np.zeros_like(current)
+        np.add.at(step,i,edge)
+        np.add.at(step,j,-edge)
+        current+=.45*step*(ramp(1.05-crease)/degree)[:,None]
+    # Spread the compressed attachment along the chest's forward axis.
+    front=np.array(chest @ (-Y))
+    current+=np.outer(np.clip(-yy-.03,-.038,.038)*ramp(1.33-crease)*.49,front)
+    delta=np.einsum('ijk,ik->ij',np.linalg.inv(m),current-start)
+    for n,offset in zip(ids,delta):
+        if offset.any(): key.data[int(n)].co+=V(offset)
+
+
 def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_iterations=0):
     scene.frame_set(frame)
     name='Butterfly shoulder' if frame==12 else f'Arm contour {frame}'
@@ -717,7 +978,7 @@ def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_
     original=positions.copy()
     # Separate the inner upper arm from the chest before fairing the crease.
     outward=rotation('chest') @ X
-    offsets={12:(.030,0),13:(0,-.013),14:(0,-.036),16:(.027,0),19:(.036,0)}
+    offsets={12:(.030,0),14:(0,-.032),16:(.027,0),19:(.036,0)}
     for i in region:
         v=body.data.vertices[i]
         side='L' if v.co.x>0 else 'R'
@@ -741,6 +1002,7 @@ def arm_contour(frame, shoulders='', elbows='', iterations=12, wrists='', elbow_
             weight=max(0,1-d.length_squared/.095**2)**2
             positions[i]+=V((.10*d.x+.30*d.y,-.10*d.y,-.15*d.y))*weight
         key.data[i].co+=inv @ (positions[i]-original[i])
+    if frame in (13,14): relax_binding(key,matrices)
     sample_shape(key,frame)
     return key
 
@@ -752,7 +1014,7 @@ arm_contour(13,'LR','R')
 arm_contour(5,elbows='R',iterations=6)
 arm_contour(8,'R')
 arm_contour(4,elbows='L')
-arm_contour(14,'LR',wrists='L')
+arm_contour(14,'LR','R',wrists='L')
 arm_contour(16,'LR','L',iterations=12,elbow_iterations=17)
 arm_contour(19,'LR',iterations=16,wrists='L')
 arm_contour(20,'LR')
@@ -809,6 +1071,7 @@ flexion_binding(21)
 
 # Matrix assignment can leave unkeyed scale on the controls of the last sample.
 for k in controls: pb[k].scale=(1,1,1)
+rig['hingeFrames']=hinge_frames()
 # glTF TRS loses shear between scaled Rigify spine segments in this twist.
 # Preserve their local transforms on the armature for the gallery player.
 scene.frame_set(22)
@@ -816,19 +1079,4 @@ spine=[pb['DEF-spine'+suffix].matrix for suffix in ('','.001','.002','.003','.00
 rig['spineMatrices']={'22':[v for a,b in zip(spine,spine[1:])
                           for column in (a.inverted() @ b).col for v in column]}
 scene.frame_set(3)
-output = src.parent
-bpy.ops.object.select_all(action='DESELECT')
-bpy.context.view_layer.objects.active=rig
-rig.select_set(True)
-body.select_set(True)
-for obj in scene.objects:
-    if obj.name.startswith(body.name+'.eye.'): obj.select_set(True)
-bpy.context.preferences.filepaths.save_version = 0
-bpy.context.preferences.filepaths.file_preview_type = 'NONE'
-if '--save-blend' in sys.argv:
-    bpy.ops.wm.save_as_mainfile(filepath=str(src/'RealisticFemale.blend'),compress=True)
-bpy.ops.export_scene.gltf(
-    filepath=str(output/'RealisticFemale.glb'), export_format='GLB', use_selection=True,
-    export_extras=True, export_def_bones=True, export_animations=True, export_animation_mode='SCENE',
-    export_frame_range=True, export_force_sampling=True, export_rest_position_armature=True,
-    export_optimize_animation_size=False, export_influence_nb=4, export_materials='EXPORT')
+publish(shared=False)

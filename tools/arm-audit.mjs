@@ -17,10 +17,11 @@ function prepareContour(rig,side) {
             for (let k=1;k<4;k++)
                 if (skinWeight.getComponent(i,k)>skinWeight.getComponent(i,slot)) slot=k;
             const bone=mesh.skeleton.bones[skinIndex.getComponent(i,slot)].name;
-            if (!bone.startsWith('DEF-upper_arm'+side) && !bone.startsWith('DEF-forearm'+side)) continue;
+            const upper=bone.startsWith('DEF-upper_arm'+side)||bone==='DEF-deltoid_support'+side;
+            if (!upper && !bone.startsWith('DEF-forearm'+side) && bone!=='DEF-elbow_support'+side) continue;
             const rest=new Vector3().fromBufferAttribute(position,i);
             const near=rest.distanceTo(elbow)<.060;
-            if (near || rest.sub(shoulder).dot(axis)<.245) samples.push({mesh,i,near,upper:bone.startsWith('DEF-upper')});
+            if (near || rest.sub(shoulder).dot(axis)<.245) samples.push({mesh,i,near,upper});
         }
     }
     return row=>{

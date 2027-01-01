@@ -20,14 +20,14 @@ Ziehen dreht die Ansicht. Mit der rechten Maustaste lässt sie sich verschieben.
 
 ## Modell erzeugen und prüfen
 
-Die Rigify-Vorlage basiert auf Realistic Female aus [Blender Human Base Meshes 1.4.1](https://www.blender.org/download/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip/). Die Website lädt die fertige GLB. Für Änderungen am Rig werden Blender 5.1 und für die Tests Node.js 24 benötigt.
+Die Rigify-Vorlage basiert auf Realistic Female aus [Blender Human Base Meshes 1.4.1](https://www.blender.org/download/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip/). Die Website lädt die fertige GLB. Für neue Bewegungen zuerst das [gemeinsame Rig prüfen](data/README.md#gemeinsames-rig). Der folgende Aufruf reproduziert die bisherige Galerie mit ihren Formschlüsseln. Für Änderungen am Rig werden Blender 5.1 und für die Tests Node.js 24 benötigt.
 
 ```powershell
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 assets/models/blender/RigifyBase.blend --python assets/models/blender/build-gallery.py
 node --test
 ```
 
-Der Export überschreibt die GLB. Für eine lokal bearbeitbare Kopie der vollständigen Szene `-- --save-blend` an den Blender-Aufruf anhängen. Dauerhafte Änderungen gehören in die Rigify-Vorlage oder die Python-Skripte.
+Blender prüft den temporären Export mit Node.js und ersetzt die GLB erst nach erfolgreicher Prüfung. [Bewegungsgrenzen und Hautbindung](data/README.md#bewegungsgrenzen-und-hautbindung) gelten auch für geänderte Posen. Für eine lokal bearbeitbare Kopie der vollständigen Szene `-- --save-blend` an den Blender-Aufruf anhängen. Dauerhafte Änderungen gehören in die Rigify-Vorlage oder die Python-Skripte.
 
 ## Haare
 
